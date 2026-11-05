@@ -7,8 +7,8 @@
   --line: #d8e2e4;
   --soft: #f3f7f6;
   --shadow: 0 22px 50px rgba(0, 43, 69, 0.16);
-  --font-body: "Montserrat", "Segoe UI", Arial, sans-serif;
-  --font-display: "Montserrat", "Segoe UI", Arial, sans-serif;
+  --font-body: "Poppins", "Segoe UI", Arial, sans-serif;
+  --font-display: "Poppins", "Segoe UI", Arial, sans-serif;
 }
 
 * {
