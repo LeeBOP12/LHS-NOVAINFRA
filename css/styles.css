@@ -7,8 +7,8 @@
   --line: #d8e2e4;
   --soft: #f3f7f6;
   --shadow: 0 22px 50px rgba(0, 43, 69, 0.16);
-  --font-body: "Aptos", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Aptos Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Montserrat", "Segoe UI", Arial, sans-serif;
+  --font-display: "Montserrat", "Segoe UI", Arial, sans-serif;
 }
 
 * {
@@ -101,22 +101,12 @@ svg {
   outline: none;
 }
 
-.logo-card::after {
-  content: "";
-  width: 2px;
-  height: 54px;
-  margin-left: clamp(14px, 1.8vw, 30px);
-  background: linear-gradient(180deg, transparent, var(--green), transparent);
-  opacity: 0.9;
-}
-
 .brand img {
   height: auto;
   max-width: none;
   object-fit: contain;
   object-position: left center;
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.36)) saturate(1.16) contrast(1.08);
-  transition: width 0.3s ease, filter 0.3s ease;
+  transition: width 0.3s ease;
 }
 
 .brand-symbol {
@@ -124,7 +114,7 @@ svg {
 }
 
 .brand-wordmark {
-  width: clamp(218px, 15.4vw, 304px);
+  width: clamp(230px, 18vw, 340px);
 }
 
 .site-header.is-scrolled .brand-symbol {
@@ -132,20 +122,12 @@ svg {
 }
 
 .site-header.is-scrolled .brand-wordmark {
-  width: clamp(184px, 12.5vw, 238px);
+  width: clamp(200px, 14vw, 260px);
 }
 
 .site-header.is-scrolled .logo-card {
   gap: 9px;
   padding: 3px 9px;
-}
-
-.site-header.is-scrolled .brand img {
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.24));
-}
-
-.site-header.is-scrolled .logo-card::after {
-  height: 42px;
 }
 
 .site-header.is-scrolled .site-nav {
@@ -2108,6 +2090,24 @@ body.modal-open {
   line-height: 1.55;
 }
 
+.form-whatsapp-link {
+  width: fit-content;
+  color: var(--green);
+  font-weight: 800;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.form-whatsapp-link:hover {
+  color: var(--navy);
+  transform: translateX(3px);
+}
+
+.form-whatsapp-link:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+
 .site-footer {
   position: relative;
   overflow: hidden;
@@ -2711,6 +2711,14 @@ body.modal-open {
 }
 
 @media (max-width: 1100px) {
+  .brand-wordmark {
+    width: clamp(218px, 20vw, 260px);
+  }
+
+  .site-header.is-scrolled .brand-wordmark {
+    width: clamp(190px, 18vw, 230px);
+  }
+
   .services-interactive {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2733,6 +2741,14 @@ body.modal-open {
 }
 
 @media (max-width: 900px) {
+  .brand-wordmark {
+    width: clamp(220px, 30vw, 270px);
+  }
+
+  .site-header.is-scrolled .brand-wordmark {
+    width: clamp(190px, 25vw, 230px);
+  }
+
   .site-nav {
     position: absolute;
     top: 100%;
@@ -3072,10 +3088,6 @@ body.modal-open {
     padding: 3px 5px;
   }
 
-  .logo-card::after {
-    display: none;
-  }
-
   .hero,
   .section {
     padding-left: 5vw;
@@ -3352,7 +3364,7 @@ body.modal-open {
   }
 
   .brand-wordmark {
-    width: clamp(176px, 12.4vw, 236px);
+    width: clamp(218px, 16vw, 300px);
   }
 
   .hero {

@@ -234,12 +234,10 @@ if (contactForm) {
     event.preventDefault();
 
     const formData = new FormData(contactForm);
-    const whatsappNumber = contactForm.dataset.whatsapp || "";
-    const cleanNumber = whatsappNumber.replace(/\D/g, "");
+    const emailRecipient = contactForm.dataset.email || "proyectos@lhsnovainfra.com";
     const ubicacion = String(formData.get("ubicacion") || "").trim();
     const messageLines = [
-      "Hola, vengo desde la web de LHS NOVA INFRA.",
-      "Quisiera coordinar una consulta técnica.",
+      "Consulta enviada desde la web de LHS NOVA INFRA.",
       "",
       `Nombre: ${formData.get("nombre")}`,
       `Contacto: ${formData.get("contacto")}`,
@@ -253,12 +251,9 @@ if (contactForm) {
 
     messageLines.push(`Mensaje: ${formData.get("mensaje")}`);
 
-    const message = messageLines.join("\n");
+    const subject = `Consulta web LHS NovaInfra | ${formData.get("nombre")}`;
+    const mailtoUrl = `mailto:${emailRecipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(messageLines.join("\n"))}`;
 
-    const whatsappUrl = whatsappNumber.includes("X") || cleanNumber.length < 8
-      ? `https://wa.me/?text=${encodeURIComponent(message)}`
-      : `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
-
-    window.open(whatsappUrl, "_blank", "noopener");
+    window.location.href = mailtoUrl;
   });
 }

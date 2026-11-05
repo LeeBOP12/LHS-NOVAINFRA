@@ -78,7 +78,7 @@ Controla:
 - carruseles;
 - puzzle de preguntas;
 - carrusel automático del equipo;
-- formulario hacia WhatsApp.
+- formulario que prepara un correo y ofrece WhatsApp como alternativa.
 
 También importa el módulo del modal:
 
@@ -216,19 +216,21 @@ assets/docs/brochure-lhs-novainfra.pdf
 
 Si mantienes ese nombre, no necesitas cambiar rutas.
 
-### Cambiar WhatsApp
+### Destino del formulario de contacto
 
-Editar en `index.html`:
+El formulario prepara un correo dirigido a `proyectos@lhsnovainfra.com`. Al enviarlo, abre la aplicación de correo configurada en el dispositivo con los campos del formulario en el asunto y el mensaje. El visitante debe revisar el borrador y pulsar Enviar.
+
+El destinatario se define en `index.html`:
 
 ```html
-<form class="contact-form contact-form-panel" data-whatsapp="51918779144">
+<form class="contact-form contact-form-panel" data-email="proyectos@lhsnovainfra.com">
 ```
 
-Usar número con código de país y sin espacios.
+Esta solución funciona sin servidor. Para que la web envíe el formulario directamente sin abrir una aplicación de correo, se necesitaría conectar un servicio de formularios o un backend.
 
 ### Cambiar redes sociales
 
-Facebook e Instagram ya enlazan a las cuentas oficiales confirmadas. LinkedIn sigue como enlace provisional a contacto hasta recibir su URL. WhatsApp se mantiene como botón flotante y como destino del formulario:
+Facebook e Instagram ya enlazan a las cuentas oficiales confirmadas. LinkedIn sigue como enlace provisional a contacto hasta recibir su URL. WhatsApp se mantiene como botón flotante y como alternativa desde el formulario:
 
 ```html
 <a class="social-link" href="#contacto" aria-label="LinkedIn pendiente">
