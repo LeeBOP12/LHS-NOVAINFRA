@@ -7,6 +7,8 @@
   --line: #d8e2e4;
   --soft: #f3f7f6;
   --shadow: 0 22px 50px rgba(0, 43, 69, 0.16);
+  --font-body: "Aptos", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Aptos Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
 * {
@@ -19,10 +21,14 @@ html {
 
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
   color: var(--ink);
   background: var(--white);
   overflow-x: hidden;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
 }
 
 a {
@@ -77,8 +83,22 @@ svg {
   flex: 0 0 auto;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 0;
+  gap: 12px;
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 7px;
+  background:
+    radial-gradient(circle at 18% 50%, rgba(46, 125, 50, 0.2), transparent 40%),
+    linear-gradient(110deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.018));
+  box-shadow: 0 8px 24px rgba(0, 16, 28, 0.2), inset 0 1px rgba(255, 255, 255, 0.08);
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.logo-card:hover,
+.logo-card:focus-visible {
+  border-color: rgba(157, 219, 141, 0.5);
+  box-shadow: 0 12px 28px rgba(0, 16, 28, 0.26), 0 0 22px rgba(46, 125, 50, 0.12);
+  outline: none;
 }
 
 .logo-card::after {
@@ -100,19 +120,24 @@ svg {
 }
 
 .brand-symbol {
-  width: clamp(128px, 8.6vw, 170px);
+  width: clamp(132px, 8.9vw, 178px);
 }
 
 .brand-wordmark {
-  width: clamp(210px, 15vw, 290px);
+  width: clamp(218px, 15.4vw, 304px);
 }
 
 .site-header.is-scrolled .brand-symbol {
-  width: clamp(92px, 6.2vw, 118px);
+  width: clamp(94px, 6.3vw, 120px);
 }
 
 .site-header.is-scrolled .brand-wordmark {
-  width: clamp(178px, 12.2vw, 230px);
+  width: clamp(184px, 12.5vw, 238px);
+}
+
+.site-header.is-scrolled .logo-card {
+  gap: 9px;
+  padding: 3px 9px;
 }
 
 .site-header.is-scrolled .brand img {
@@ -335,16 +360,24 @@ p {
   margin-top: 0;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 750;
+  text-wrap: balance;
+}
+
 h1 {
   max-width: 780px;
   margin-bottom: 16px;
   font-size: clamp(2.35rem, 5.1vw, 4.55rem);
-  line-height: 1;
+  line-height: 1.04;
 }
 
 h2 {
   font-size: clamp(1.8rem, 3.35vw, 3rem);
-  line-height: 1.08;
+  line-height: 1.1;
 }
 
 h3 {
@@ -3036,6 +3069,7 @@ body.modal-open {
 
   .logo-card {
     gap: 7px;
+    padding: 3px 5px;
   }
 
   .logo-card::after {
@@ -3314,11 +3348,11 @@ body.modal-open {
   }
 
   .brand-symbol {
-    width: clamp(94px, 6.8vw, 128px);
+    width: clamp(96px, 6.8vw, 130px);
   }
 
   .brand-wordmark {
-    width: clamp(170px, 12.2vw, 230px);
+    width: clamp(176px, 12.4vw, 236px);
   }
 
   .hero {

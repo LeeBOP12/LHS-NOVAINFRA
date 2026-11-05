@@ -221,20 +221,20 @@ Si mantienes ese nombre, no necesitas cambiar rutas.
 Editar en `index.html`:
 
 ```html
-<form class="contact-form contact-form-panel" data-whatsapp="51997009376">
+<form class="contact-form contact-form-panel" data-whatsapp="51918779144">
 ```
 
 Usar número con código de país y sin espacios.
 
 ### Cambiar redes sociales
 
-Por ahora el footer tiene íconos referenciales con enlaces temporales a contacto. Las redes preparadas son LinkedIn, Facebook e Instagram. WhatsApp se mantiene como botón flotante para evitar duplicar el mismo canal:
+Facebook e Instagram ya enlazan a las cuentas oficiales confirmadas. LinkedIn sigue como enlace provisional a contacto hasta recibir su URL. WhatsApp se mantiene como botón flotante y como destino del formulario:
 
 ```html
 <a class="social-link" href="#contacto" aria-label="LinkedIn pendiente">
 ```
 
-Cuando el cliente confirme sus redes, reemplazar cada `href="#contacto"` por el enlace real de la red correspondiente. Recomendación:
+Cuando el cliente confirme LinkedIn, reemplazar el `href="#contacto"` de ese icono por su URL oficial. Recomendación:
 
 - guardar los logos en `assets/images/` o crear `assets/icons/` si serán varios;
 - usar archivos `.svg` oficiales cuando existan;
@@ -282,32 +282,36 @@ Importante:
 - publicar desde la raíz del proyecto;
 - probar con Live Server o servidor local, no solo con doble clic al HTML.
 
+## Datos confirmados por el cliente
+
+- WhatsApp: `+51 918 779 144`.
+- Teléfono: `+51 910 326 494`.
+- Correos: `lhsnovainfra@gmail.com` y `proyectos@lhsnovainfra.com`.
+- Dirección: Cal. 6, Mza. C, Lote 5, Alameda 1, Lurigancho, Lima.
+- RUC: `20616696336`.
+- Facebook: `https://www.facebook.com/share/1KS5e29gyu/`.
+- Instagram: `https://www.instagram.com/proyectos.novainfra/`.
+
 ## Datos que faltan pedir al cliente
 
 Estos datos reemplazan placeholders o información provisional de la web.
 
 ### Identidad y marca
 
-- Logo final en buena calidad, idealmente PNG transparente y SVG si lo tienen.
-- Confirmar paleta oficial: azul `#002B45`, verde `#2E7D32` y blanco `#FFFFFF`.
+- Confirmar si el logo y la paleta actual son los definitivos: azul `#002B45`, verde `#2E7D32` y blanco `#FFFFFF`.
 - Confirmar si el nombre se escribe siempre como `LHS NOVA INFRA` o `LHS NOVAINFRA`.
 - Favicon o isotipo para la pestaña del navegador.
 
 ### Contacto real
 
-- WhatsApp empresarial con código de país.
-- Correo corporativo.
-- Dirección fiscal o dirección comercial que sí pueda publicarse.
 - Horario de atención.
 - Persona o área que recibirá los mensajes del formulario.
 
 ### Redes sociales
 
-- Redes que sí usarán: LinkedIn, Facebook e Instagram.
-- WhatsApp empresarial para el botón flotante y el formulario de contacto.
-- URL exacta de cada perfil.
-- Confirmar si ya se pueden mostrar públicamente.
-- Logos oficiales o autorización para usar los íconos oficiales de cada red.
+- URL oficial de LinkedIn y confirmar si se publicará.
+- Confirmar que Facebook e Instagram se pueden mostrar públicamente.
+- Confirmar las redes adicionales que sí usarán, si las hubiera.
 
 ### Clientes y proyectos
 
@@ -342,7 +346,7 @@ Estos datos reemplazan placeholders o información provisional de la web.
 
 ### Prioridad alta
 
-- Confirmar WhatsApp, correo, dirección y redes oficiales.
+- Confirmar LinkedIn, horario y responsable de atender mensajes.
 - Reemplazar clientes placeholder por logos reales.
 - Reemplazar imágenes referenciales por fotos reales cuando existan.
 - Revisar el brochure final.
