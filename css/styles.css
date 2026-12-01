@@ -649,13 +649,6 @@ h3 {
   padding: 80px 6vw;
 }
 
-.service-page-footer {
-  padding: 22px 6vw;
-  background: #001e30;
-  color: #d9e8e6;
-  font-size: 0.85rem;
-}
-
 @media (max-width: 760px) {
   .service-page-layout {
     grid-template-columns: minmax(0, 1fr);
