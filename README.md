@@ -16,7 +16,7 @@ LHS NOVAINFRA/
 ├── README.md
 ├── assets/
 │   ├── docs/
-│   │   └── brochure-lhs-novainfra.pdf
+│   │   └── brochure-lhs-novainfra-2026.pdf
 │   ├── icons/
 │   ├── images/
 │   └── videos/
@@ -211,7 +211,7 @@ Editar en `index.html`:
 Reemplazar:
 
 ```text
-assets/docs/brochure-lhs-novainfra.pdf
+assets/docs/brochure-lhs-novainfra-2026.pdf
 ```
 
 Si mantienes ese nombre, no necesitas cambiar rutas.
@@ -306,7 +306,7 @@ Estos datos reemplazan placeholders o información provisional de la web.
 
 ### Contacto real
 
-- Horario de atención.
+- Confirmar el horario provisional: lunes a viernes, de 9:00 a. m. a 6:00 p. m.
 - Persona o área que recibirá los mensajes del formulario.
 
 ### Redes sociales
@@ -338,7 +338,7 @@ Estos datos reemplazan placeholders o información provisional de la web.
 
 ### Documentos y publicación
 
-- Brochure PDF final.
+- Mantener actualizado el brochure PDF de 2026 cuando el cliente entregue una nueva versión.
 - Dominio deseado, por ejemplo `lhsnovainfra.com`.
 - Hosting elegido o presupuesto para hosting.
 - Confirmar si desean correo corporativo con dominio propio.
@@ -351,7 +351,7 @@ Estos datos reemplazan placeholders o información provisional de la web.
 - Confirmar LinkedIn, horario y responsable de atender mensajes.
 - Reemplazar clientes placeholder por logos reales.
 - Reemplazar imágenes referenciales por fotos reales cuando existan.
-- Revisar el brochure final.
+- Confirmar los cargos de dirección de la web frente al organigrama del brochure.
 
 ### Prioridad media
 

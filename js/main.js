@@ -150,17 +150,22 @@ if (questionPuzzle) {
 
 const peopleCarousel = document.querySelector(".people-carousel");
 const peopleTrack = document.querySelector(".people-track");
+const peoplePrevious = document.querySelector(".people-prev");
+const peopleNext = document.querySelector(".people-next");
+const peoplePause = document.querySelector(".people-pause");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let peopleAnimationFrame;
 let lastPeopleFrame;
 let peoplePausedByUser = false;
+let peoplePlaybackPaused = reduceMotion.matches;
 let peopleResumeTimer;
 
 function normalizePeopleScroll() {
   if (!peopleCarousel || !peopleTrack) return;
 
-  const loopPoint = peopleTrack.scrollWidth / 2;
-  if (peopleCarousel.scrollLeft >= loopPoint) {
-    peopleCarousel.scrollLeft -= loopPoint;
+  const maxScroll = peopleCarousel.scrollWidth - peopleCarousel.clientWidth;
+  if (maxScroll > 0 && peopleCarousel.scrollLeft >= maxScroll - 1) {
+    peopleCarousel.scrollLeft = 0;
   }
 }
 
@@ -171,7 +176,7 @@ function animatePeopleCarousel(timestamp) {
   const delta = Math.min(timestamp - lastPeopleFrame, 48);
   lastPeopleFrame = timestamp;
 
-  if (!peoplePausedByUser) {
+  if (!peoplePausedByUser && !peoplePlaybackPaused && !document.hidden) {
     peopleCarousel.scrollLeft += delta * 0.055;
     normalizePeopleScroll();
   }
@@ -213,6 +218,29 @@ function pausePeopleForManualScroll() {
 
 if (peopleCarousel) {
   startPeopleCarousel();
+  if (peoplePause && peoplePlaybackPaused) {
+    peoplePause.textContent = "Reproducir";
+  }
+  peoplePause?.addEventListener("click", () => {
+    peoplePlaybackPaused = !peoplePlaybackPaused;
+    peoplePause.textContent = peoplePlaybackPaused ? "Reproducir" : "Pausar";
+    lastPeopleFrame = 0;
+  });
+  function movePeopleCarousel(direction) {
+    const card = peopleTrack?.querySelector(".people-card");
+    const gap = parseFloat(getComputedStyle(peopleTrack).gap) || 0;
+    const distance = (card?.getBoundingClientRect().width || peopleCarousel.clientWidth) + gap;
+    const maxScroll = peopleCarousel.scrollWidth - peopleCarousel.clientWidth;
+    let target = peopleCarousel.scrollLeft + direction * distance;
+    if (direction > 0 && peopleCarousel.scrollLeft >= maxScroll - 1) target = 0;
+    if (direction < 0 && peopleCarousel.scrollLeft <= 1) target = maxScroll;
+    pausePeopleForManualScroll();
+    peopleCarousel.scrollTo({ left: target, behavior: reduceMotion.matches ? "auto" : "smooth" });
+  }
+  peoplePrevious?.addEventListener("click", () => movePeopleCarousel(-1));
+  peopleNext?.addEventListener("click", () => movePeopleCarousel(1));
+  peopleCarousel.addEventListener("pointerenter", pausePeopleCarousel);
+  peopleCarousel.addEventListener("pointerleave", () => resumePeopleCarousel());
   peopleCarousel.addEventListener("focusin", pausePeopleCarousel);
   peopleCarousel.addEventListener("focusout", () => resumePeopleCarousel());
   peopleCarousel.addEventListener("touchstart", pausePeopleCarousel, { passive: true });
