@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conoce las actividades y especialidades de los servicios de LHS NovaInfra.">
+  <title>Servicios | LHS NovaInfra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="service-page">
+  <header class="service-page-header">
+    <a class="service-page-brand" href="index.html#inicio" aria-label="LHS NovaInfra, ir al inicio">
+      <img src="assets/images/logo-lhs-symbol.png" alt="" width="924" height="551">
+      <img src="assets/images/logo-lhs-header-clean.png" alt="LHS NovaInfra" width="1396" height="127">
+    </a>
+    <a class="service-page-home" href="index.html#servicios">Nuestros servicios</a>
+  </header>
+
+  <main id="service-page-content" class="service-page-content" hidden>
+    <section class="service-page-hero" aria-labelledby="service-page-title">
+      <img class="service-page-hero-image" id="service-page-image" alt="">
+      <div class="service-page-hero-content">
+        <a class="service-page-back" href="index.html#servicios">← Volver a servicios</a>
+        <p class="eyebrow">Servicios destacados</p>
+        <h1 id="service-page-title"></h1>
+        <p id="service-page-description"></p>
+        <a class="button primary" href="index.html#contacto">Solicitar este servicio</a>
+      </div>
+    </section>
+
+    <div class="service-page-layout">
+      <nav class="service-page-nav" aria-label="Categorías del servicio">
+        <p>Explorar categorías</p>
+        <div id="service-page-navigation"></div>
+      </nav>
+      <div class="service-page-groups" id="service-page-groups"></div>
+    </div>
+
+    <section class="service-page-contact">
+      <div>
+        <p class="eyebrow">Conversemos</p>
+        <h2>Hablemos de tu proyecto.</h2>
+        <p>Cuéntanos qué necesitas y coordinemos una primera conversación.</p>
+      </div>
+      <a class="button primary" href="index.html#contacto">Ir a contacto</a>
+    </section>
+  </main>
+
+  <main id="service-page-error" class="service-page-error" hidden>
+    <p class="eyebrow">Servicios destacados</p>
+    <h1>No encontramos este servicio.</h1>
+    <p>Vuelve al listado para elegir el servicio que deseas consultar.</p>
+    <a class="button primary" href="index.html#servicios">Ver servicios</a>
+  </main>
+  <noscript>
+    <div class="service-page-error">
+      <p>Para consultar el detalle, activa JavaScript o vuelve al listado de servicios.</p>
+      <a class="button primary" href="index.html#servicios">Ver servicios</a>
+    </div>
+  </noscript>
+  <footer class="service-page-footer">© 2026 LHS NOVA INFRA · Ingeniería con visión técnica, sostenible y confiable.</footer>
+  <script type="module" src="js/service-detail.js"></script>
+</body>
+</html>

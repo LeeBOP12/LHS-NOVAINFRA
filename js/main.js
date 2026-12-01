@@ -1,5 +1,3 @@
-import './modules/service-modal.js';
-
 const navToggle = document.querySelector(".nav-toggle");
 const siteNav = document.querySelector(".site-nav");
 const siteHeader = document.querySelector(".site-header");

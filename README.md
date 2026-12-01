@@ -1,6 +1,6 @@
 # LHS NOVA INFRA - Sitio web corporativo
 
-Sitio web corporativo one page para LHS NOVA INFRA, desarrollado con HTML, CSS y JavaScript puro.
+Sitio web corporativo para LHS NOVA INFRA, desarrollado con HTML, CSS y JavaScript puro. La página principal reúne las secciones de la empresa y una página reutilizable muestra los detalles de cada servicio.
 
 No usa React, Angular, Vue, Bootstrap ni Tailwind. La idea es mantener una web clara, profesional, rápida y fácil de mantener.
 
@@ -13,6 +13,7 @@ Presentar la empresa, sus servicios, áreas principales, enfoque técnico, proye
 ```text
 LHS NOVAINFRA/
 ├── index.html
+├── servicio.html
 ├── README.md
 ├── assets/
 │   ├── docs/
@@ -24,6 +25,7 @@ LHS NOVAINFRA/
 │   └── styles.css
 └── js/
     ├── main.js
+    ├── service-detail.js
     └── modules/
         └── service-modal.js
 ```
@@ -44,10 +46,13 @@ Contiene la estructura general de la web:
 - clientes;
 - equipo;
 - contacto;
-- footer;
-- estructura HTML del modal reutilizable.
+- footer.
 
-La web sigue siendo una sola página. No existen archivos como `servicios.html` o `contacto.html`.
+Cada tarjeta de servicio enlaza a `servicio.html` con su clave en la dirección.
+
+### `servicio.html` y `js/service-detail.js`
+
+La página reutilizable muestra la imagen, descripción y categorías del servicio seleccionado. La navegación permite ir a cada categoría y regresar al listado o al formulario de contacto.
 
 ### `css/styles.css`
 
@@ -57,7 +62,7 @@ Contiene el diseño visual:
 - layout responsive;
 - tarjetas;
 - carruseles;
-- modal;
+- página de detalles de servicios;
 - formulario;
 - footer;
 - animaciones;
@@ -80,13 +85,7 @@ Controla:
 - carrusel automático del equipo;
 - formulario que prepara un correo y ofrece WhatsApp como alternativa.
 
-También importa el módulo del modal:
-
-```js
-import './modules/service-modal.js';
-```
-
-Por eso el script en `index.html` debe estár así:
+El script en `index.html` se carga así:
 
 ```html
 <script type="module" src="js/main.js"></script>
@@ -94,50 +93,17 @@ Por eso el script en `index.html` debe estár así:
 
 ### `js/modules/service-modal.js`
 
-Contiene todo lo relacionado con el modal de servicios:
+Conserva los datos de los servicios y los iconos de las categorías:
 
 - datos de cada servicio;
 - subtitulos y actividades internas;
-- iconos SVG del modal;
-- apertura del modal;
-- cierre con X;
-- cierre con clic fuera;
-- cierre con tecla Escape;
-- bloqueo de scroll del body mientras el modal está abierto.
+- iconos SVG de las categorías.
 
-## Modal de servicios
+## Detalles de servicios
 
-La web usa un solo modal reutilizable.
+Se usa una sola página `servicio.html` para los seis servicios. Por ejemplo, `servicio.html?servicio=consultoria` muestra Ingeniería, consultoría y topografía. Si la clave no existe, la página ofrece volver al listado.
 
-La estructura está en `index.html`:
-
-```html
-<div class="service-modal" hidden aria-hidden="true">
-  ...
-</div>
-```
-
-El diseño está en:
-
-```text
-css/styles.css
-```
-
-La información dinamica está en:
-
-```text
-js/modules/service-modal.js
-```
-
-No se crearon modales separados como:
-
-```text
-modals/bim.html
-modals/mantenimiento.html
-modals/ambiental.html
-```
-
-No son necesarios porque todos los servicios comparten la misma estructura visual.
+El archivo `js/service-detail.js` lee la clave, selecciona la imagen y muestra las categorías e ítems definidos en `js/modules/service-modal.js`. El nombre de este último se conserva por compatibilidad con la estructura anterior.
 
 ## Cómo agregar o editar un servicio
 
@@ -172,12 +138,12 @@ consultoria: {
 }
 ```
 
-La clave debe coincidir con el atributo `data-service` de la tarjeta en `index.html`.
+La clave debe coincidir con el parámetro `servicio` del enlace de la tarjeta en `index.html` y con la imagen de `js/service-detail.js`.
 
 Ejemplo:
 
 ```html
-<article class="service-card" data-service="consultoria">
+<a class="service-card" href="servicio.html?servicio=consultoria">
 ```
 
 Debe existir:
@@ -245,21 +211,11 @@ Cuando el cliente confirme LinkedIn, reemplazar el `href="#contacto"` de ese ico
 
 ## Decisiones técnicas
 
-### Por qué se modularizo solo el modal
+### Organización de los servicios
 
-`main.js` ya tenia varias responsabilidades. La parte más grande y separable era el modal de servicios, porque mezcla datos, renderizado, apertura, cierre y eventos.
+La información de los seis servicios está en un solo módulo. La página de detalles reutiliza esos datos y muestra solo las actividades disponibles; los servicios que aún tienen 15 ítems se completarán cuando el cliente entregue los restantes.
 
-Por eso se movio a:
-
-```text
-js/modules/service-modal.js
-```
-
-No se dividio todo el JavaScript porque todavía no era necesario y crearia más archivos sin aportar mucho.
-
-### Por qué no se dividio `index.html`
-
-La web funciona bien como one page. No conviene crear páginas separadas hasta que el contenido crezca bastante.
+`index.html` conserva las secciones principales y `servicio.html` ofrece una vista más amplia para leer cada servicio. La misma página sirve para los seis, sin duplicar su contenido.
 
 ### Por qué no se dividio `styles.css`
 
@@ -279,7 +235,7 @@ Compatible con:
 
 Importante:
 
-- subir `index.html`, `css/`, `js/` y `assets/`;
+- subir `index.html`, `servicio.html`, `css/`, `js/` y `assets/`;
 - conservar las rutas relativas;
 - publicar desde la raíz del proyecto;
 - probar con Live Server o servidor local, no solo con doble clic al HTML.
@@ -363,13 +319,14 @@ Estos datos reemplazan placeholders o información provisional de la web.
 
 - Dividir CSS si el proyecto crece más.
 - Crear más módulos JS solo si aparecen nuevas funciones grandes.
-- Crear páginas internas solo si la web deja de funcionar bien como one page.
+- Evaluar páginas adicionales solo cuando el contenido lo justifique.
 
 ## Validación rápida
 
 ```bash
 node --check js/main.js
 node --check js/modules/service-modal.js
+node --check js/service-detail.js
 ```
 
 ## Git
@@ -377,5 +334,5 @@ node --check js/modules/service-modal.js
 ```bash
 git status
 git add .
-git commit -m "Mejora estructura y modulariza modal de servicios"
+git commit -m "Mejora los detalles de servicios"
 ```
