@@ -94,7 +94,9 @@ El script en `index.html` se carga así:
 
 ### Equipo y confianza
 
-La sección presenta los cargos en tarjetas horizontales con imágenes referenciales. El carrusel avanza lentamente y cuenta con controles para detenerlo o desplazarse; si el dispositivo solicita movimiento reducido, comienza pausado.
+La sección presenta una tarjeta por cargo con imágenes referenciales. El carrusel avanza lentamente y cuenta con controles para detenerlo o desplazarse; si el dispositivo solicita movimiento reducido, comienza pausado.
+
+Para actualizar un integrante, busca su cargo en `index.html` dentro de `#equipo`. Cuando el cliente proporcione su nombre y autorice la fotografía, agrega el nombre como `<p class="people-name">Nombre confirmado</p>` antes del cargo y actualiza el `src` y el texto alternativo de la imagen. Retira la etiqueta «Imagen referencial» solo cuando corresponda.
 
 ### `js/modules/navigation.js`
 
