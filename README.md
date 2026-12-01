@@ -53,7 +53,7 @@ Cada tarjeta de servicio enlaza a `servicio.html` con su clave en la dirección.
 
 ### `servicio.html` y `js/service-detail.js`
 
-La página reutilizable muestra la imagen, descripción y categorías del servicio seleccionado. La navegación permite ir a cada categoría y regresar al listado o al formulario de contacto.
+La página reutilizable muestra la imagen, descripción y categorías del servicio seleccionado. La navegación permite ir a cada categoría y regresar al listado o al formulario de contacto. Al solicitar un servicio, el formulario selecciona la opción correspondiente. La descripción para buscadores se actualiza con los datos existentes del servicio; aún depende de JavaScript.
 
 ### `css/styles.css`
 
@@ -91,6 +91,10 @@ El script en `index.html` se carga así:
 ```html
 <script type="module" src="js/main.js"></script>
 ```
+
+### Equipo y confianza
+
+La sección mantiene los cargos fijos para facilitar su lectura y una galería de imágenes referenciales con controles de avance y pausa. Si el dispositivo solicita movimiento reducido, la galería comienza pausada.
 
 ### `js/modules/navigation.js`
 

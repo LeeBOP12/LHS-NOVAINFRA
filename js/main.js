@@ -128,111 +128,54 @@ if (questionPuzzle) {
 }
 
 const peopleCarousel = document.querySelector(".people-carousel");
-const peopleTrack = document.querySelector(".people-track");
-const peoplePrevious = document.querySelector(".people-prev");
-const peopleNext = document.querySelector(".people-next");
-const peoplePause = document.querySelector(".people-pause");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-let peopleAnimationFrame;
-let lastPeopleFrame;
-let peoplePausedByUser = false;
-let peoplePlaybackPaused = reduceMotion.matches;
-let peopleResumeTimer;
-
-function normalizePeopleScroll() {
-  if (!peopleCarousel || !peopleTrack) return;
-
-  const maxScroll = peopleCarousel.scrollWidth - peopleCarousel.clientWidth;
-  if (maxScroll > 0 && peopleCarousel.scrollLeft >= maxScroll - 1) {
-    peopleCarousel.scrollLeft = 0;
-  }
-}
-
-function animatePeopleCarousel(timestamp) {
-  if (!peopleCarousel || !peopleTrack) return;
-
-  if (!lastPeopleFrame) lastPeopleFrame = timestamp;
-  const delta = Math.min(timestamp - lastPeopleFrame, 48);
-  lastPeopleFrame = timestamp;
-
-  if (!peoplePausedByUser && !peoplePlaybackPaused && !document.hidden) {
-    peopleCarousel.scrollLeft += delta * 0.055;
-    normalizePeopleScroll();
-  }
-
-  peopleAnimationFrame = requestAnimationFrame(animatePeopleCarousel);
-}
-
-function startPeopleCarousel() {
-  if (!peopleCarousel || peopleAnimationFrame) return;
-  peopleAnimationFrame = requestAnimationFrame(animatePeopleCarousel);
-}
-
-function pausePeopleCarousel() {
-  peoplePausedByUser = true;
-  clearTimeout(peopleResumeTimer);
-}
-
-function resumePeopleCarousel(delay = 1400) {
-  clearTimeout(peopleResumeTimer);
-  peopleResumeTimer = window.setTimeout(() => {
-    peoplePausedByUser = false;
-    lastPeopleFrame = 0;
-  }, delay);
-}
-
-function stopPeopleCarousel() {
-  clearTimeout(peopleResumeTimer);
-
-  if (peopleAnimationFrame) {
-    cancelAnimationFrame(peopleAnimationFrame);
-    peopleAnimationFrame = undefined;
-  }
-}
-
-function pausePeopleForManualScroll() {
-  pausePeopleCarousel();
-  resumePeopleCarousel(2400);
-}
 
 if (peopleCarousel) {
-  startPeopleCarousel();
-  if (peoplePause && peoplePlaybackPaused) {
-    peoplePause.textContent = "Reproducir";
-  }
-  peoplePause?.addEventListener("click", () => {
-    peoplePlaybackPaused = !peoplePlaybackPaused;
-    peoplePause.textContent = peoplePlaybackPaused ? "Reproducir" : "Pausar";
-    lastPeopleFrame = 0;
-  });
-  function movePeopleCarousel(direction) {
-    const card = peopleTrack?.querySelector(".people-card");
-    const gap = parseFloat(getComputedStyle(peopleTrack).gap) || 0;
-    const distance = (card?.getBoundingClientRect().width || peopleCarousel.clientWidth) + gap;
-    const maxScroll = peopleCarousel.scrollWidth - peopleCarousel.clientWidth;
-    let target = peopleCarousel.scrollLeft + direction * distance;
-    if (direction > 0 && peopleCarousel.scrollLeft >= maxScroll - 1) target = 0;
-    if (direction < 0 && peopleCarousel.scrollLeft <= 1) target = maxScroll;
-    pausePeopleForManualScroll();
-    peopleCarousel.scrollTo({ left: target, behavior: reduceMotion.matches ? "auto" : "smooth" });
-  }
-  peoplePrevious?.addEventListener("click", () => movePeopleCarousel(-1));
-  peopleNext?.addEventListener("click", () => movePeopleCarousel(1));
-  peopleCarousel.addEventListener("pointerenter", pausePeopleCarousel);
-  peopleCarousel.addEventListener("pointerleave", () => resumePeopleCarousel());
-  peopleCarousel.addEventListener("focusin", pausePeopleCarousel);
-  peopleCarousel.addEventListener("focusout", () => resumePeopleCarousel());
-  peopleCarousel.addEventListener("touchstart", pausePeopleCarousel, { passive: true });
-  peopleCarousel.addEventListener("touchend", () => resumePeopleCarousel());
-  peopleCarousel.addEventListener("pointerdown", pausePeopleCarousel);
-  peopleCarousel.addEventListener("pointerup", () => resumePeopleCarousel());
-  peopleCarousel.addEventListener("pointercancel", () => resumePeopleCarousel());
-  peopleCarousel.addEventListener("wheel", pausePeopleForManualScroll, { passive: true });
-}
+  const slides = Array.from(peopleCarousel.querySelectorAll(".people-slide"));
+  const previous = peopleCarousel.querySelector(".people-prev");
+  const next = peopleCarousel.querySelector(".people-next");
+  const pause = peopleCarousel.querySelector(".people-pause");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let activeSlide = 0;
+  let paused = reduceMotion.matches;
 
-window.addEventListener("beforeunload", () => {
-  stopPeopleCarousel();
-});
+  function updatePauseButton() {
+    pause.textContent = paused ? "Reproducir" : "Pausar";
+  }
+
+  function showSlide(index) {
+    activeSlide = (index + slides.length) % slides.length;
+    slides.forEach((slide, slideIndex) => { slide.hidden = slideIndex !== activeSlide; });
+  }
+
+  function moveSlide(direction) {
+    paused = true;
+    updatePauseButton();
+    showSlide(activeSlide + direction);
+  }
+
+  previous.addEventListener("click", () => moveSlide(-1));
+  next.addEventListener("click", () => moveSlide(1));
+  pause.addEventListener("click", () => {
+    paused = !paused;
+    updatePauseButton();
+  });
+  peopleCarousel.addEventListener("focusin", (event) => {
+    if (event.target.matches(":focus-visible")) {
+      paused = true;
+      updatePauseButton();
+    }
+  });
+  reduceMotion.addEventListener("change", (event) => {
+    if (event.matches) {
+      paused = true;
+      updatePauseButton();
+    }
+  });
+  window.setInterval(() => {
+    if (!paused && !document.hidden && !peopleCarousel.matches(":hover")) showSlide(activeSlide + 1);
+  }, 7000);
+  updatePauseButton();
+}
 
 const contactForm = document.querySelector(".contact-form");
 
