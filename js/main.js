@@ -1,6 +1,5 @@
-const navToggle = document.querySelector(".nav-toggle");
-const siteNav = document.querySelector(".site-nav");
-const siteHeader = document.querySelector(".site-header");
+import "./modules/navigation.js";
+
 const hero = document.querySelector(".hero");
 const heroContent = document.querySelector(".hero-content");
 const heroVideo = document.querySelector(".hero-video");
@@ -20,27 +19,9 @@ document.addEventListener("visibilitychange", () => {
 });
 document.addEventListener("click", playHeroVideo, { once: true });
 
-if (navToggle && siteNav) {
-  navToggle.addEventListener("click", () => {
-    const isOpen = siteNav.classList.toggle("is-open");
-    navToggle.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  siteNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      siteNav.classList.remove("is-open");
-      navToggle.setAttribute("aria-expanded", "false");
-    });
-  });
-}
-
 function updateScrollEffects() {
   const scrollTop = window.scrollY;
   const progress = Math.min(scrollTop / 420, 1);
-
-  if (siteHeader) {
-    siteHeader.classList.toggle("is-scrolled", scrollTop > 45);
-  }
 
   if (heroContent) {
     const scale = 1 - progress * 0.05;

@@ -27,6 +27,7 @@ LHS NOVAINFRA/
     ├── main.js
     ├── service-detail.js
     └── modules/
+        ├── navigation.js
         └── service-modal.js
 ```
 
@@ -90,6 +91,10 @@ El script en `index.html` se carga así:
 ```html
 <script type="module" src="js/main.js"></script>
 ```
+
+### `js/modules/navigation.js`
+
+Controla el menú adaptable y la barra de navegación compartidos por ambas páginas.
 
 ### `js/modules/service-modal.js`
 

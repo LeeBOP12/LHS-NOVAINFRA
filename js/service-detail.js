@@ -1,3 +1,4 @@
+import "./modules/navigation.js";
 import { serviceDetails, createServiceGroupIcon } from "./modules/service-modal.js";
 
 // Las claves coinciden con los enlaces de las tarjetas en index.html.

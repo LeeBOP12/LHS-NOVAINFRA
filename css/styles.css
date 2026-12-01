@@ -455,42 +455,14 @@ h3 {
   background: var(--soft);
 }
 
-.service-page-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 12px 6vw;
-  background: var(--navy);
-  color: var(--white);
+.service-page .site-header {
+  position: sticky;
 }
 
-.service-page-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-
-.service-page-brand img {
-  display: block;
-  height: auto;
-}
-
-.service-page-brand img:first-child {
-  width: clamp(62px, 7vw, 100px);
-}
-
-.service-page-brand img:last-child {
-  width: clamp(150px, 16vw, 240px);
-}
-
-.service-page-home,
 .service-page-back {
   font-weight: 700;
 }
 
-.service-page-home:hover,
 .service-page-back:hover {
   text-decoration: underline;
 }
@@ -562,7 +534,7 @@ h3 {
 
 .service-page-nav {
   position: sticky;
-  top: 24px;
+  top: 110px;
   padding: 22px;
   border: 1px solid var(--line);
   background: var(--white);
@@ -593,7 +565,7 @@ h3 {
 }
 
 .service-page-group {
-  scroll-margin-top: 24px;
+  scroll-margin-top: 110px;
   min-width: 0;
   padding: clamp(22px, 3vw, 36px);
   border: 1px solid var(--line);
@@ -706,21 +678,8 @@ h3 {
 }
 
 @media (max-width: 560px) {
-  .service-page-header {
-    padding: 10px 5vw;
-  }
-
-  .service-page-brand img:first-child {
-    width: 48px;
-  }
-
-  .service-page-brand img:last-child {
-    width: min(36vw, 150px);
-  }
-
-  .service-page-home {
-    font-size: 0.8rem;
-    text-align: right;
+  .service-page-group {
+    scroll-margin-top: 90px;
   }
 
   .service-page-hero {
