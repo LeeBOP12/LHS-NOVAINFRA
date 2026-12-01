@@ -130,31 +130,85 @@ if (questionPuzzle) {
 const peopleCarousel = document.querySelector(".people-carousel");
 
 if (peopleCarousel) {
-  const slides = Array.from(peopleCarousel.querySelectorAll(".people-slide"));
+  const images = [
+    "assets/images/supervision-obra-peru.png",
+    "assets/images/equipo-ingenieria-peru.png",
+    "assets/images/nosotros-bim-coordinacion-peru.png",
+    "assets/images/bim-tecnologia-peru.png",
+    "assets/images/diseno-construccion-peru.png",
+    "assets/images/electromecanica-mantenimiento-peru.png",
+    "assets/images/seguridad-calidad-peru.png",
+  ];
+  const photos = Array.from(peopleCarousel.querySelectorAll(".team-photo"));
   const previous = peopleCarousel.querySelector(".people-prev");
   const next = peopleCarousel.querySelector(".people-next");
   const pause = peopleCarousel.querySelector(".people-pause");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let activeSlide = 0;
+  let activeIndex = 0;
   let paused = reduceMotion.matches;
+  let changing = false;
+  let inView = false;
 
   function updatePauseButton() {
-    pause.textContent = paused ? "Reproducir" : "Pausar";
+    pause.setAttribute("aria-label", paused ? "Reproducir imágenes" : "Pausar imágenes");
+    pause.querySelector("span").textContent = paused ? "▶" : "❚❚";
   }
 
-  function showSlide(index) {
-    activeSlide = (index + slides.length) % slides.length;
-    slides.forEach((slide, slideIndex) => { slide.hidden = slideIndex !== activeSlide; });
+  function preloadImage(src) {
+    return new Promise((resolve) => {
+      const image = new Image();
+      image.onload = () => resolve(true);
+      image.onerror = () => resolve(false);
+      image.src = src;
+    });
   }
 
-  function moveSlide(direction) {
+  async function showImages(direction, automatic = false) {
+    if (changing) return;
+    changing = true;
+    const nextIndex = (activeIndex + direction + images.length) % images.length;
+    const sources = photos.map((_, index) => images[(nextIndex + index) % images.length]);
+    const loaded = await Promise.all(sources.map(preloadImage));
+    if (loaded.some((success) => !success) || (automatic && paused)) {
+      changing = false;
+      return;
+    }
+
+    if (reduceMotion.matches) {
+      photos.forEach((photo, index) => { photo.querySelector(".team-photo-current").src = sources[index]; });
+      activeIndex = nextIndex;
+      changing = false;
+      return;
+    }
+
+    photos.forEach((photo, index) => {
+      const overlay = photo.querySelector(".team-photo-next");
+      overlay.src = sources[index];
+      overlay.hidden = false;
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      photos.forEach((photo) => photo.querySelector(".team-photo-next").classList.add("is-visible"));
+    }));
+    window.setTimeout(() => {
+      photos.forEach((photo, index) => {
+        photo.querySelector(".team-photo-current").src = sources[index];
+        const overlay = photo.querySelector(".team-photo-next");
+        overlay.hidden = true;
+        overlay.classList.remove("is-visible");
+      });
+      activeIndex = nextIndex;
+      changing = false;
+    }, 700);
+  }
+
+  function moveImages(direction) {
     paused = true;
     updatePauseButton();
-    showSlide(activeSlide + direction);
+    showImages(direction);
   }
 
-  previous.addEventListener("click", () => moveSlide(-1));
-  next.addEventListener("click", () => moveSlide(1));
+  previous.addEventListener("click", () => moveImages(-1));
+  next.addEventListener("click", () => moveImages(1));
   pause.addEventListener("click", () => {
     paused = !paused;
     updatePauseButton();
@@ -171,8 +225,11 @@ if (peopleCarousel) {
       updatePauseButton();
     }
   });
+  new IntersectionObserver((entries) => {
+    inView = entries[0].isIntersecting;
+  }, { threshold: 0.05 }).observe(peopleCarousel);
   window.setInterval(() => {
-    if (!paused && !document.hidden && !peopleCarousel.matches(":hover")) showSlide(activeSlide + 1);
+    if (!paused && inView && !document.hidden && !peopleCarousel.matches(":hover")) showImages(1, true);
   }, 7000);
   updatePauseButton();
 }
