@@ -468,61 +468,122 @@
 
     <section class="section team" id="equipo">
       <div class="team-heading reveal">
-        <p class="eyebrow">Equipo y confianza</p>
-        <h2>Dirección y especialidades que trabajan juntas.</h2>
+        <div>
+          <p class="eyebrow">Equipo y confianza</p>
+          <h2>Dirección y especialidades que trabajan juntas.</h2>
+        </div>
         <p>Un equipo preparado para coordinar, supervisar y tomar decisiones con orden, seguridad y visión técnica en cada etapa del proyecto.</p>
       </div>
 
-      <div class="people-carousel" id="people-carousel" role="region" aria-label="Equipo y galería de imágenes referenciales">
-        <div class="team-block-heading">
-          <p class="eyebrow">Equipo clave</p>
-          <h3>Dirección</h3>
-          <p>Las imágenes son referenciales y no identifican a quienes ocupan los cargos.</p>
+      <div class="team-carousel-bar">
+        <div>
+          <p class="team-carousel-label">Equipo clave · Dirección / Nuestro equipo · Especialidades</p>
+          <p class="team-carousel-note">Conoce las especialidades que acompañan cada proyecto. Las imágenes son referenciales y no identifican a quienes ocupan los cargos.</p>
         </div>
-        <div class="people-controls" aria-label="Controles de las imágenes">
-          <button class="people-prev" type="button" aria-controls="people-carousel" aria-label="Imágenes anteriores">&#8592;</button>
-          <button class="people-pause" type="button" aria-controls="people-carousel" aria-label="Pausar imágenes"><span aria-hidden="true">&#10074;&#10074;</span></button>
-          <button class="people-next" type="button" aria-controls="people-carousel" aria-label="Imágenes siguientes">&#8594;</button>
+        <div class="people-controls" aria-label="Controles del carrusel de equipo">
+          <button class="people-prev" type="button" aria-controls="people-carousel" aria-label="Tarjetas anteriores">&#8592;</button>
+          <button class="people-pause" type="button" aria-controls="people-carousel" aria-label="Pausar carrusel"><span aria-hidden="true">&#10074;&#10074;</span></button>
+          <button class="people-next" type="button" aria-controls="people-carousel" aria-label="Tarjetas siguientes">&#8594;</button>
         </div>
-        <div class="team-card-grid">
-          <article class="team-card">
-            <div class="team-photo"><img class="team-photo-current" src="assets/images/supervision-obra-peru.png" alt="" loading="lazy" decoding="async"><img class="team-photo-next" alt="" hidden><span>Imagen referencial</span></div>
-            <div class="team-card-body"><p class="eyebrow">Equipo clave · Dirección</p><h4>Gerente de proyecto</h4></div>
-          </article>
-          <article class="team-card">
-            <div class="team-photo"><img class="team-photo-current" src="assets/images/equipo-ingenieria-peru.png" alt="" loading="lazy" decoding="async"><img class="team-photo-next" alt="" hidden><span>Imagen referencial</span></div>
-            <div class="team-card-body"><p class="eyebrow">Equipo clave · Dirección</p><h4>Gerente general</h4></div>
-          </article>
-          <article class="team-card">
-            <div class="team-photo"><img class="team-photo-current" src="assets/images/nosotros-bim-coordinacion-peru.png" alt="" loading="lazy" decoding="async"><img class="team-photo-next" alt="" hidden><span>Imagen referencial</span></div>
-            <div class="team-card-body"><p class="eyebrow">Equipo clave · Dirección</p><h4>Gerente de administración y finanzas</h4></div>
-          </article>
-        </div>
-
-        <div class="team-block-heading team-specialties-heading">
-          <p class="eyebrow">Especialidades</p>
-          <h3>Nuestro equipo</h3>
-          <p>Conoce las especialidades que acompañan cada proyecto.</p>
-        </div>
-        <div class="team-card-grid">
-          <article class="team-card">
-            <div class="team-photo"><img class="team-photo-current" src="assets/images/bim-tecnologia-peru.png" alt="" loading="lazy" decoding="async"><img class="team-photo-next" alt="" hidden><span>Imagen referencial</span></div>
-            <div class="team-card-body"><p class="eyebrow">Nuestro equipo</p><h4>Gestión y coordinación</h4><ul>
-              <li>Jefe de Proyectos</li><li>Administradora</li><li>Especialista en Costos, Presupuestos y Licitaciones</li><li>Coordinador / Especialista BIM</li><li>Especialista en Sistemas</li>
-            </ul></div>
-          </article>
-          <article class="team-card">
-            <div class="team-photo"><img class="team-photo-current" src="assets/images/diseno-construccion-peru.png" alt="" loading="lazy" decoding="async"><img class="team-photo-next" alt="" hidden><span>Imagen referencial</span></div>
-            <div class="team-card-body"><p class="eyebrow">Nuestro equipo</p><h4>Ingeniería y diseño</h4><ul>
-              <li>Especialista en Estructuras</li><li>Especialista en Arquitectura y Urbanismo</li><li>Especialista en Geotecnia, Suelos y Geomecánica</li><li>Especialista en Topografía, Geodesia y Fotogrametría con Drones</li><li>Especialista en Ingeniería Ambiental</li>
-            </ul></div>
-          </article>
-          <article class="team-card">
-            <div class="team-photo"><img class="team-photo-current" src="assets/images/electromecanica-mantenimiento-peru.png" alt="" loading="lazy" decoding="async"><img class="team-photo-next" alt="" hidden><span>Imagen referencial</span></div>
-            <div class="team-card-body"><p class="eyebrow">Nuestro equipo</p><h4>Obra y operación</h4><ul>
-              <li>Residente General</li><li>Especialista en Instalaciones Sanitarias</li><li>Especialista Electromecánico</li><li>Especialista en Mantenimiento de Infraestructura</li><li>Especialista en Seguridad</li><li>Especialista en Control de Calidad</li>
-            </ul></div>
-          </article>
+      </div>
+      <div class="people-fade-shell">
+        <div class="people-carousel" id="people-carousel" role="region" aria-label="Tarjetas de dirección y especialidades" tabindex="0">
+          <div class="people-track">
+            <article class="people-card">
+              <div class="team-photo">
+                <img src="assets/images/supervision-obra-peru.png" alt="" loading="lazy" decoding="async">
+                <span>Imagen referencial</span>
+              </div>
+              <div class="people-card-body">
+                <p class="eyebrow">Equipo clave · Dirección</p>
+                <h3>Gerente de proyecto</h3>
+              </div>
+            </article>
+            <article class="people-card">
+              <div class="team-photo">
+                <img src="assets/images/equipo-ingenieria-peru.png" alt="" loading="lazy" decoding="async">
+                <span>Imagen referencial</span>
+              </div>
+              <div class="people-card-body">
+                <p class="eyebrow">Equipo clave · Dirección</p>
+                <h3>Gerente general</h3>
+              </div>
+            </article>
+            <article class="people-card">
+              <div class="team-photo">
+                <img src="assets/images/nosotros-bim-coordinacion-peru.png" alt="" loading="lazy" decoding="async">
+                <span>Imagen referencial</span>
+              </div>
+              <div class="people-card-body">
+                <p class="eyebrow">Equipo clave · Dirección</p>
+                <h3>Gerente de administración y finanzas</h3>
+              </div>
+            </article>
+            <article class="people-card">
+              <div class="team-photo">
+                <img src="assets/images/bim-tecnologia-peru.png" alt="" loading="lazy" decoding="async">
+                <span>Imagen referencial</span>
+              </div>
+              <div class="people-card-body">
+                <p class="eyebrow">Nuestro equipo · Especialidades</p>
+                <h3>Gestión y coordinación</h3>
+                <ul>
+                  <li>Jefe de Proyectos</li>
+                  <li>Administradora</li>
+                  <li>Especialista en Costos, Presupuestos y Licitaciones</li>
+                  <li>Coordinador / Especialista BIM</li>
+                </ul>
+              </div>
+            </article>
+            <article class="people-card">
+              <div class="team-photo">
+                <img src="assets/images/diseno-construccion-peru.png" alt="" loading="lazy" decoding="async">
+                <span>Imagen referencial</span>
+              </div>
+              <div class="people-card-body">
+                <p class="eyebrow">Nuestro equipo · Especialidades</p>
+                <h3>Ingeniería y diseño</h3>
+                <ul>
+                  <li>Especialista en Estructuras</li>
+                  <li>Especialista en Arquitectura y Urbanismo</li>
+                  <li>Especialista en Geotecnia, Suelos y Geomecánica</li>
+                  <li>Especialista en Topografía, Geodesia y Fotogrametría con Drones</li>
+                </ul>
+              </div>
+            </article>
+            <article class="people-card">
+              <div class="team-photo">
+                <img src="assets/images/electromecanica-mantenimiento-peru.png" alt="" loading="lazy" decoding="async">
+                <span>Imagen referencial</span>
+              </div>
+              <div class="people-card-body">
+                <p class="eyebrow">Nuestro equipo · Especialidades</p>
+                <h3>Instalaciones y operación</h3>
+                <ul>
+                  <li>Especialista en Sistemas</li>
+                  <li>Especialista en Instalaciones Sanitarias</li>
+                  <li>Especialista Electromecánico</li>
+                  <li>Especialista en Mantenimiento de Infraestructura</li>
+                </ul>
+              </div>
+            </article>
+            <article class="people-card">
+              <div class="team-photo">
+                <img src="assets/images/seguridad-calidad-peru.png" alt="" loading="lazy" decoding="async">
+                <span>Imagen referencial</span>
+              </div>
+              <div class="people-card-body">
+                <p class="eyebrow">Nuestro equipo · Especialidades</p>
+                <h3>Obra y cumplimiento</h3>
+                <ul>
+                  <li>Residente General</li>
+                  <li>Especialista en Ingeniería Ambiental</li>
+                  <li>Especialista en Seguridad</li>
+                  <li>Especialista en Control de Calidad</li>
+                </ul>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
 

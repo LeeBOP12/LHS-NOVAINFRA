@@ -94,7 +94,7 @@ El script en `index.html` se carga así:
 
 ### Equipo y confianza
 
-La sección mantiene los cargos fijos para facilitar su lectura y una galería de imágenes referenciales con controles de avance y pausa. Si el dispositivo solicita movimiento reducido, la galería comienza pausada.
+La sección presenta los cargos en tarjetas horizontales con imágenes referenciales. El carrusel avanza lentamente y cuenta con controles para detenerlo o desplazarse; si el dispositivo solicita movimiento reducido, comienza pausado.
 
 ### `js/modules/navigation.js`
 

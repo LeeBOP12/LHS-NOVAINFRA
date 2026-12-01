@@ -130,108 +130,104 @@ if (questionPuzzle) {
 const peopleCarousel = document.querySelector(".people-carousel");
 
 if (peopleCarousel) {
-  const images = [
-    "assets/images/supervision-obra-peru.png",
-    "assets/images/equipo-ingenieria-peru.png",
-    "assets/images/nosotros-bim-coordinacion-peru.png",
-    "assets/images/bim-tecnologia-peru.png",
-    "assets/images/diseno-construccion-peru.png",
-    "assets/images/electromecanica-mantenimiento-peru.png",
-    "assets/images/seguridad-calidad-peru.png",
-  ];
-  const photos = Array.from(peopleCarousel.querySelectorAll(".team-photo"));
-  const previous = peopleCarousel.querySelector(".people-prev");
-  const next = peopleCarousel.querySelector(".people-next");
-  const pause = peopleCarousel.querySelector(".people-pause");
+  const track = peopleCarousel.querySelector(".people-track");
+  const cards = Array.from(track.children);
+  cards.forEach((card, index) => card.classList.toggle("is-offset", index % 2 === 1));
+  const controls = document.querySelector(".people-controls");
+  const previous = controls.querySelector(".people-prev");
+  const next = controls.querySelector(".people-next");
+  const pause = controls.querySelector(".people-pause");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let activeIndex = 0;
+  const copies = cards.map((card) => {
+    const copy = card.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    copy.setAttribute("inert", "");
+    track.appendChild(copy);
+    return copy;
+  });
   let paused = reduceMotion.matches;
-  let changing = false;
   let inView = false;
+  let loopDistance = 0;
+  let position = 0;
+  let lastFrame = 0;
+  let manualTimer;
 
   function updatePauseButton() {
-    pause.setAttribute("aria-label", paused ? "Reproducir imágenes" : "Pausar imágenes");
+    pause.setAttribute("aria-label", paused ? "Reproducir carrusel" : "Pausar carrusel");
     pause.querySelector("span").textContent = paused ? "▶" : "❚❚";
   }
 
-  function preloadImage(src) {
-    return new Promise((resolve) => {
-      const image = new Image();
-      image.onload = () => resolve(true);
-      image.onerror = () => resolve(false);
-      image.src = src;
-    });
+  function measureLoop() {
+    loopDistance = copies[0].offsetLeft - cards[0].offsetLeft;
+    position = peopleCarousel.scrollLeft;
   }
 
-  async function showImages(direction, automatic = false) {
-    if (changing) return;
-    changing = true;
-    const nextIndex = (activeIndex + direction + images.length) % images.length;
-    const sources = photos.map((_, index) => images[(nextIndex + index) % images.length]);
-    const loaded = await Promise.all(sources.map(preloadImage));
-    if (loaded.some((success) => !success) || (automatic && paused)) {
-      changing = false;
-      return;
+  function normalizeScroll() {
+    if (loopDistance && peopleCarousel.scrollLeft >= loopDistance) {
+      peopleCarousel.scrollLeft -= loopDistance;
     }
-
-    if (reduceMotion.matches) {
-      photos.forEach((photo, index) => { photo.querySelector(".team-photo-current").src = sources[index]; });
-      activeIndex = nextIndex;
-      changing = false;
-      return;
-    }
-
-    photos.forEach((photo, index) => {
-      const overlay = photo.querySelector(".team-photo-next");
-      overlay.src = sources[index];
-      overlay.hidden = false;
-    });
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      photos.forEach((photo) => photo.querySelector(".team-photo-next").classList.add("is-visible"));
-    }));
-    window.setTimeout(() => {
-      photos.forEach((photo, index) => {
-        photo.querySelector(".team-photo-current").src = sources[index];
-        const overlay = photo.querySelector(".team-photo-next");
-        overlay.hidden = true;
-        overlay.classList.remove("is-visible");
-      });
-      activeIndex = nextIndex;
-      changing = false;
-    }, 700);
+    position = peopleCarousel.scrollLeft;
   }
 
-  function moveImages(direction) {
+  function pauseForInteraction() {
     paused = true;
     updatePauseButton();
-    showImages(direction);
   }
 
-  previous.addEventListener("click", () => moveImages(-1));
-  next.addEventListener("click", () => moveImages(1));
+  function moveCards(direction) {
+    pauseForInteraction();
+    clearTimeout(manualTimer);
+    if (direction < 0 && peopleCarousel.scrollLeft < 1) {
+      peopleCarousel.scrollLeft += loopDistance;
+    }
+    const gap = parseFloat(getComputedStyle(track).gap) || 0;
+    const distance = cards[0].getBoundingClientRect().width + gap;
+    const current = peopleCarousel.scrollLeft / distance;
+    const target = direction > 0 ? Math.floor(current + 0.01) + 1 : Math.ceil(current - 0.01) - 1;
+    peopleCarousel.scrollTo({
+      left: target * distance,
+      behavior: reduceMotion.matches ? "auto" : "smooth",
+    });
+    manualTimer = window.setTimeout(normalizeScroll, reduceMotion.matches ? 0 : 700);
+  }
+
+  previous.addEventListener("click", () => moveCards(-1));
+  next.addEventListener("click", () => moveCards(1));
   pause.addEventListener("click", () => {
     paused = !paused;
+    position = peopleCarousel.scrollLeft;
+    lastFrame = 0;
     updatePauseButton();
   });
-  peopleCarousel.addEventListener("focusin", (event) => {
-    if (event.target.matches(":focus-visible")) {
-      paused = true;
-      updatePauseButton();
-    }
+  controls.addEventListener("focusin", (event) => {
+    if (event.target.matches(":focus-visible")) pauseForInteraction();
   });
+  peopleCarousel.addEventListener("focusin", pauseForInteraction);
+  peopleCarousel.addEventListener("pointerdown", pauseForInteraction);
+  peopleCarousel.addEventListener("wheel", pauseForInteraction, { passive: true });
   reduceMotion.addEventListener("change", (event) => {
-    if (event.matches) {
-      paused = true;
-      updatePauseButton();
-    }
+    if (event.matches) pauseForInteraction();
   });
+  window.addEventListener("resize", measureLoop);
   new IntersectionObserver((entries) => {
     inView = entries[0].isIntersecting;
   }, { threshold: 0.05 }).observe(peopleCarousel);
-  window.setInterval(() => {
-    if (!paused && inView && !document.hidden && !peopleCarousel.matches(":hover")) showImages(1, true);
-  }, 7000);
+
+  function animate(timestamp) {
+    if (!lastFrame) lastFrame = timestamp;
+    const delta = Math.min(timestamp - lastFrame, 48);
+    lastFrame = timestamp;
+    if (!paused && inView && !document.hidden && !peopleCarousel.matches(":hover") && loopDistance) {
+      position += delta * 0.035;
+      if (position >= loopDistance) position -= loopDistance;
+      peopleCarousel.scrollLeft = position;
+    }
+    requestAnimationFrame(animate);
+  }
+
+  measureLoop();
   updatePauseButton();
+  requestAnimationFrame(animate);
 }
 
 const contactForm = document.querySelector(".contact-form");
