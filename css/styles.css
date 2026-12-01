@@ -2799,8 +2799,8 @@ body.modal-open {
 }
 
 @media (min-width: 561px) {
-  .team-carousel-bar {
-    padding-right: 70px;
+  .section.team {
+    padding-right: calc(6vw + 70px);
   }
 }
 

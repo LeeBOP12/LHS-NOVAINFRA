@@ -132,7 +132,6 @@ const peopleCarousel = document.querySelector(".people-carousel");
 if (peopleCarousel) {
   const track = peopleCarousel.querySelector(".people-track");
   const cards = Array.from(track.children);
-  cards.forEach((card, index) => card.classList.toggle("is-offset", index % 2 === 1));
   const controls = document.querySelector(".people-controls");
   const previous = controls.querySelector(".people-prev");
   const next = controls.querySelector(".people-next");
@@ -158,7 +157,13 @@ if (peopleCarousel) {
   }
 
   function measureLoop() {
+    const previousDistance = loopDistance;
+    const previousPosition = peopleCarousel.scrollLeft;
     loopDistance = copies[0].offsetLeft - cards[0].offsetLeft;
+    if (previousDistance && loopDistance) {
+      const progress = (previousPosition % previousDistance) / previousDistance;
+      peopleCarousel.scrollLeft = progress * loopDistance;
+    }
     position = peopleCarousel.scrollLeft;
   }
 
@@ -208,7 +213,11 @@ if (peopleCarousel) {
   reduceMotion.addEventListener("change", (event) => {
     if (event.matches) pauseForInteraction();
   });
-  window.addEventListener("resize", measureLoop);
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(measureLoop).observe(peopleCarousel);
+  } else {
+    window.addEventListener("resize", measureLoop);
+  }
   new IntersectionObserver((entries) => {
     inView = entries[0].isIntersecting;
   }, { threshold: 0.05 }).observe(peopleCarousel);
