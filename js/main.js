@@ -237,6 +237,12 @@ window.addEventListener("beforeunload", () => {
 const contactForm = document.querySelector(".contact-form");
 
 if (contactForm) {
+  // Solo se selecciona un servicio que ya existe entre las opciones del formulario.
+  const requestedService = new URLSearchParams(window.location.search).get("servicio");
+  const serviceSelect = contactForm.elements.servicio;
+  const matchedOption = Array.from(serviceSelect.options).find((option) => option.dataset.service === requestedService);
+  if (requestedService && matchedOption) matchedOption.selected = true;
+
   contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
 

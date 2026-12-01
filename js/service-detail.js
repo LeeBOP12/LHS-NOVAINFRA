@@ -20,6 +20,11 @@ if (!service) {
   error.hidden = false;
 } else {
   document.title = `${service.title} | LHS NovaInfra`;
+  document.querySelector('meta[name="description"]').content = `${service.title}. ${service.text}`;
+  const contactParams = new URLSearchParams({ servicio: serviceKey });
+  document.querySelectorAll("[data-service-contact]").forEach((link) => {
+    link.href = `index.html?${contactParams}#contacto`;
+  });
   document.querySelector("#service-page-title").textContent = service.title;
   document.querySelector("#service-page-description").textContent = service.text;
   document.querySelector("#service-page-image").src = serviceImages[serviceKey];
