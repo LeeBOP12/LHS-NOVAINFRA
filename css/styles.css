@@ -3833,3 +3833,14 @@ body.modal-open {
     scroll-behavior: auto;
   }
 }
+
+/* Espacio para los accesos flotantes en los detalles de servicios. */
+@media (max-width: 560px) {
+  .service-page .service-page-hero-content,
+  .service-page .service-page-layout,
+  .service-page .service-page-contact,
+  .service-page .service-page-error,
+  .service-page .site-footer {
+    padding-right: 88px;
+  }
+}
