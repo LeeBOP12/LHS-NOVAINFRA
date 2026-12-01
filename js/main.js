@@ -136,11 +136,18 @@ if (peopleCarousel) {
   const previous = controls.querySelector(".people-prev");
   const next = controls.querySelector(".people-next");
   const pause = controls.querySelector(".people-pause");
+  const filters = document.querySelector(".people-filters");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const copies = cards.map((card) => {
     const copy = card.cloneNode(true);
     copy.setAttribute("aria-hidden", "true");
     copy.setAttribute("inert", "");
+    track.appendChild(copy);
+    return copy;
+  });
+  const directionCopies = copies.slice(0, 3).map((card) => {
+    const copy = card.cloneNode(true);
+    copy.hidden = true;
     track.appendChild(copy);
     return copy;
   });
@@ -159,7 +166,8 @@ if (peopleCarousel) {
   function measureLoop() {
     const previousDistance = loopDistance;
     const previousPosition = peopleCarousel.scrollLeft;
-    loopDistance = copies[0].offsetLeft - cards[0].offsetLeft;
+    const firstVisible = cards.findIndex((card) => !card.hidden);
+    loopDistance = copies[firstVisible].offsetLeft - cards[firstVisible].offsetLeft;
     if (previousDistance && loopDistance) {
       const progress = (previousPosition % previousDistance) / previousDistance;
       peopleCarousel.scrollLeft = progress * loopDistance;
@@ -186,7 +194,7 @@ if (peopleCarousel) {
       peopleCarousel.scrollLeft += loopDistance;
     }
     const gap = parseFloat(getComputedStyle(track).gap) || 0;
-    const distance = cards[0].getBoundingClientRect().width + gap;
+    const distance = cards.find((card) => !card.hidden).getBoundingClientRect().width + gap;
     const current = peopleCarousel.scrollLeft / distance;
     const target = direction > 0 ? Math.floor(current + 0.01) + 1 : Math.ceil(current - 0.01) - 1;
     peopleCarousel.scrollTo({
@@ -198,6 +206,27 @@ if (peopleCarousel) {
 
   previous.addEventListener("click", () => moveCards(-1));
   next.addEventListener("click", () => moveCards(1));
+  filters.hidden = false;
+  filters.addEventListener("click", (event) => {
+    const selected = event.target.closest("button[data-group]");
+    if (!selected) return;
+    clearTimeout(manualTimer);
+    filters.querySelectorAll("button").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button === selected));
+    });
+    cards.forEach((card, index) => {
+      const group = card.querySelector(".eyebrow").textContent.trim().toLowerCase();
+      const hidden = selected.dataset.group !== "todos" && selected.dataset.group !== group;
+      card.hidden = hidden;
+      copies[index].hidden = hidden;
+    });
+    directionCopies.forEach((copy) => { copy.hidden = selected.dataset.group !== "dirección"; });
+    peopleCarousel.dataset.group = selected.dataset.group;
+    peopleCarousel.scrollLeft = 0;
+    position = 0;
+    loopDistance = 0;
+    measureLoop();
+  });
   pause.addEventListener("click", () => {
     paused = !paused;
     position = peopleCarousel.scrollLeft;
