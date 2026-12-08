@@ -88,45 +88,6 @@ function setupCarousel(carousel) {
 
 document.querySelectorAll(".carousel, .media-carousel").forEach(setupCarousel);
 
-const questionPuzzle = document.querySelector(".question-puzzle");
-
-if (questionPuzzle) {
-  const pieces = Array.from(questionPuzzle.querySelectorAll(".question-piece"));
-  const shapes = Array.from(questionPuzzle.querySelectorAll(".question-shape"));
-  let activeQuestion = null;
-
-  function setActiveQuestion(index) {
-    const nextActive = activeQuestion === index ? null : index;
-    activeQuestion = nextActive;
-    questionPuzzle.classList.toggle("has-active", nextActive !== null);
-
-    pieces.forEach((piece) => {
-      const pieceIndex = Number(piece.dataset.questionIndex);
-      const isActive = pieceIndex === nextActive;
-      piece.classList.toggle("is-active", isActive);
-      piece.setAttribute("aria-expanded", String(isActive));
-
-      const action = piece.querySelector(".question-action");
-      if (action) action.textContent = isActive ? "-" : "+";
-
-      const answer = piece.querySelector(".question-answer");
-      if (answer) answer.setAttribute("aria-hidden", String(!isActive));
-    });
-
-    shapes.forEach((shape) => {
-      const shapeIndex = Number(shape.dataset.shapeIndex);
-      shape.classList.toggle("is-active", shapeIndex === nextActive);
-    });
-  }
-
-  questionPuzzle.addEventListener("click", (event) => {
-    const selectedPiece = event.target.closest(".question-piece");
-    if (!selectedPiece || !questionPuzzle.contains(selectedPiece)) return;
-
-    setActiveQuestion(Number(selectedPiece.dataset.questionIndex));
-  });
-}
-
 const peopleCarousel = document.querySelector(".people-carousel");
 
 if (peopleCarousel) {
