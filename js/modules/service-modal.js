@@ -22,8 +22,8 @@ export const serviceDetails = {
       {
         title: "Consultoría",
         items: [
-          "Consultoría y asesoría especializada en ingeniería",
-          "Supervisión técnica y seguimiento de obras",
+          "Asesoría especializada en ingeniería",
+          "Supervisión técnica de obras",
           "Gerencia y dirección de proyectos",
           "Gestión de proyectos bajo modalidades EPCM / PMC",
           "Control de costos, plazos y programación",
@@ -171,7 +171,7 @@ industria: {
     {
       title: "Minería e hidrocarburos",
       items: [
-        "Infraestructura y facilidades para operaciones mineras.",
+        "Infraestructura para operaciones mineras",
         "Plantas de procesamiento y sistemas auxiliares.",
         "Obras civiles, estructuras y cimentaciones industriales.",
         "Sistemas de transporte, almacenamiento y manejo de materiales.",

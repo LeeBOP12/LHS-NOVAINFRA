@@ -817,13 +817,23 @@ h3 {
   background: var(--white);
   box-shadow: 0 8px 24px rgba(0, 43, 69, 0.06);
   padding: clamp(24px, 3vw, 34px);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
 }
 
 .faq-item:hover {
   transform: translateY(-3px);
-  border-color: rgba(46, 125, 50, 0.5);
+  border-color: var(--green);
+  background: var(--green);
   box-shadow: 0 12px 28px rgba(0, 43, 69, 0.12);
+}
+
+.faq-item:hover .faq-card-heading h3,
+.faq-item:hover .faq-answer {
+  color: var(--white);
+}
+
+.faq-item:hover .faq-icon {
+  background: var(--white);
 }
 
 .faq-card-heading {
