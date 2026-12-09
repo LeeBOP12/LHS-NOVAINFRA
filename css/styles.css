@@ -1831,11 +1831,6 @@ h3 {
   transform: translateY(-3px);
 }
 
-.social-link.linkedin:hover {
-  border-color: #0a66c2;
-  background: #0a66c2;
-}
-
 .social-link.facebook:hover {
   border-color: #1877f2;
   background: #1877f2;
@@ -1844,6 +1839,11 @@ h3 {
 .social-link.instagram:hover {
   border-color: #e4405f;
   background: linear-gradient(135deg, #f58529, #dd2a7b 48%, #8134af);
+}
+
+.social-link.tiktok:hover {
+  border-color: #111;
+  background: #111;
 }
 
 .footer-bottom {
@@ -2311,18 +2311,21 @@ h3 {
 .floating-socials {
   position: fixed;
   right: 24px;
-  top: calc(50% - 96px);
+  top: calc(50% - 28px);
   bottom: auto;
   z-index: 30;
-  display: grid;
-  gap: 12px;
-  align-items: center;
-  justify-items: center;
-  width: 72px;
+  width: 56px;
+  height: 56px;
   overflow: visible;
 }
 
-.social-rail-link,
+.social-dropdown {
+  position: relative;
+  width: 56px;
+  height: 56px;
+}
+
+.social-menu-toggle,
 .whatsapp-float {
   position: relative;
   display: grid;
@@ -2333,41 +2336,136 @@ h3 {
   transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
-.social-rail-link {
+.social-menu-toggle {
   color: var(--white);
   background: rgba(0, 43, 69, 0.92);
   border: 1px solid rgba(157, 219, 141, 0.32);
   box-shadow: 0 14px 30px rgba(0, 43, 69, 0.2);
+  cursor: pointer;
+  list-style: none;
 }
 
-.social-rail-link svg {
-  width: 31px;
-  height: 31px;
-  fill: currentColor;
+.social-menu-toggle::-webkit-details-marker {
+  display: none;
 }
 
-.social-rail-link.instagram svg {
+.social-menu-toggle svg {
+  width: 25px;
+  height: 25px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.25;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.social-rail-link:hover {
+.social-menu-toggle:hover,
+.social-dropdown[open] .social-menu-toggle {
   background: var(--green);
   box-shadow: 0 18px 36px rgba(0, 43, 69, 0.26);
-  transform: translateY(-3px);
 }
 
-.social-rail-link.linkedin:hover {
-  background: #0a66c2;
+.social-menu-toggle:focus-visible,
+.social-dropdown-link:focus-visible {
+  outline: 3px solid #9ddb8d;
+  outline-offset: 3px;
 }
 
-.social-rail-link.facebook:hover {
+.social-dropdown-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: max-content;
+  padding: 4px;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 240ms;
+}
+
+.social-dropdown-link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  color: var(--white);
+  opacity: 0;
+  transform: translateY(14px) scale(0.78);
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.28s ease, background-color 0.2s ease;
+}
+
+.social-dropdown-link svg {
+  width: 30px;
+  height: 30px;
+  fill: currentColor;
+  transform: scale(0.82);
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.social-dropdown-link.instagram svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.social-dropdown-link.instagram svg circle:last-child {
+  fill: currentColor;
+  stroke: none;
+}
+
+.social-dropdown-link.facebook {
   background: #1877f2;
 }
 
-.social-rail-link.instagram:hover {
+.social-dropdown-link.instagram {
   background: linear-gradient(135deg, #f58529, #dd2a7b 48%, #515bd4);
+}
+
+.social-dropdown-link.tiktok {
+  background: #111;
+}
+
+.social-dropdown[open] .social-dropdown-panel {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.social-dropdown[open] .social-dropdown-link {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.social-dropdown-link:nth-child(1) { transition-delay: 140ms; }
+.social-dropdown-link:nth-child(2) { transition-delay: 90ms; }
+.social-dropdown-link:nth-child(3) { transition-delay: 40ms; }
+.social-dropdown[open] .social-dropdown-link:nth-child(1) { transition-delay: 40ms; }
+.social-dropdown[open] .social-dropdown-link:nth-child(2) { transition-delay: 90ms; }
+.social-dropdown[open] .social-dropdown-link:nth-child(3) { transition-delay: 140ms; }
+.social-dropdown[open] .social-dropdown-link svg { transform: scale(1); }
+
+.social-dropdown-link span {
+  position: absolute;
+  right: calc(100% + 10px);
+  padding: 5px 9px;
+  border-radius: 6px;
+  color: var(--white);
+  background: var(--navy);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.social-dropdown-link:hover span,
+.social-dropdown-link:focus-visible span {
+  opacity: 1;
 }
 
 .whatsapp-float {
@@ -2819,18 +2917,37 @@ h3 {
 
   .floating-socials {
     right: 14px;
-    top: calc(50% - 81px);
+    top: calc(50% - 24px);
     bottom: auto;
-    gap: 9px;
-    width: 60px;
-  }
-
-  .social-rail-link {
     width: 48px;
     height: 48px;
   }
 
-  .social-rail-link svg {
+  .social-dropdown {
+    width: 48px;
+    height: 48px;
+  }
+
+  .social-menu-toggle {
+    width: 48px;
+    height: 48px;
+  }
+
+  .social-menu-toggle svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .social-dropdown-panel {
+    right: 0;
+  }
+
+  .social-dropdown-link {
+    width: 48px;
+    height: 48px;
+  }
+
+  .social-dropdown-link svg {
     width: 27px;
     height: 27px;
   }

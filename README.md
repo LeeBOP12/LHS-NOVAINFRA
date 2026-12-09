@@ -207,18 +207,13 @@ Esta solución funciona sin servidor. Para que la web envíe el formulario direc
 
 ### Cambiar redes sociales
 
-Facebook e Instagram ya enlazan a las cuentas oficiales confirmadas. LinkedIn sigue como enlace provisional a contacto hasta recibir su URL. WhatsApp se mantiene como botón flotante y como alternativa desde el formulario:
+Facebook, Instagram y TikTok enlazan a las cuentas oficiales confirmadas. El botón flotante «Redes» despliega estos enlaces; WhatsApp conserva su propio acceso flotante y también aparece en el formulario. LinkedIn no se muestra hasta que la empresa comparta su URL oficial.
 
-```html
-<a class="social-link" href="#contacto" aria-label="LinkedIn pendiente">
-```
+Los enlaces se encuentran en `index.html` y `servicio.html`. Al agregar una red:
 
-Cuando el cliente confirme LinkedIn, reemplazar el `href="#contacto"` de ese icono por su URL oficial. Recomendación:
-
-- guardar los logos en `assets/images/` o crear `assets/icons/` si serán varios;
-- usar archivos `.svg` oficiales cuando existan;
-- enlazar cada red con su URL final;
-- no publicar redes que todavía no estén activas.
+- agrega su URL oficial en el botón flotante y en el footer de ambas páginas;
+- usa un ícono accesible y un nombre visible en el desplegable;
+- no agregues redes que todavía no estén confirmadas.
 
 ## Decisiones técnicas
 
