@@ -55,38 +55,37 @@ const revealObserver = new IntersectionObserver(
 
 revealItems.forEach((item) => revealObserver.observe(item));
 
-function setupCarousel(carousel) {
-  const track = carousel.querySelector(".carousel-track, .media-carousel-track");
-  const slides = carousel.querySelectorAll(".carousel-slide, .media-slide");
-  const prevButton = carousel.querySelector(".carousel-button.prev");
-  const nextButton = carousel.querySelector(".carousel-button.next");
-  const isHorizontal = carousel.classList.contains("media-carousel");
-  let activeSlide = 0;
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  function showSlide(index) {
-    if (!slides.length) return;
+document.querySelectorAll(".media-carousel").forEach((carousel) => {
+  const track = carousel.querySelector(".media-carousel-track");
+  const count = track.querySelectorAll(".media-slide").length;
+  if (count < 2) return;
 
-    activeSlide = (index + slides.length) % slides.length;
-
-    if (isHorizontal && track) {
-      track.style.transform = `translateX(-${activeSlide * 100}%)`;
-      return;
-    }
-
-    slides.forEach((slide, slideIndex) => {
-      slide.classList.toggle("is-active", slideIndex === activeSlide);
-    });
+  let index = 0;
+  let timer;
+  function advance(step) {
+    index = (index + step + count) % count;
+    track.style.transform = `translateX(-${index * 100}%)`;
   }
 
-  if (!slides.length || !prevButton || !nextButton) return;
+  function updateTimer() {
+    clearInterval(timer);
+    if (!reduceMotion.matches && !document.hidden && !carousel.matches(":hover, :focus-within")) {
+      timer = window.setInterval(() => advance(1), 5400);
+    }
+  }
 
-  prevButton.addEventListener("click", () => showSlide(activeSlide - 1));
-  nextButton.addEventListener("click", () => showSlide(activeSlide + 1));
-  setInterval(() => showSlide(activeSlide + 1), 5400);
-  showSlide(0);
-}
-
-document.querySelectorAll(".carousel, .media-carousel").forEach(setupCarousel);
+  carousel.querySelector(".prev").addEventListener("click", () => advance(-1));
+  carousel.querySelector(".next").addEventListener("click", () => advance(1));
+  carousel.addEventListener("pointerenter", updateTimer);
+  carousel.addEventListener("pointerleave", updateTimer);
+  carousel.addEventListener("focusin", updateTimer);
+  carousel.addEventListener("focusout", () => queueMicrotask(updateTimer));
+  reduceMotion.addEventListener("change", updateTimer);
+  document.addEventListener("visibilitychange", updateTimer);
+  updateTimer();
+});
 
 const peopleCarousel = document.querySelector(".people-carousel");
 
@@ -96,9 +95,8 @@ if (peopleCarousel) {
   const controls = document.querySelector(".people-controls");
   const previous = controls.querySelector(".people-prev");
   const next = controls.querySelector(".people-next");
-  const pause = controls.querySelector(".people-pause");
+  const pause = document.querySelector(".people-pause");
   const filters = document.querySelector(".people-filters");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const copies = cards.map((card) => {
     const copy = card.cloneNode(true);
     copy.setAttribute("aria-hidden", "true");
@@ -113,16 +111,14 @@ if (peopleCarousel) {
     return copy;
   });
   let paused = reduceMotion.matches;
+  let userPaused = false;
   let inView = false;
   let loopDistance = 0;
   let position = 0;
   let lastFrame = 0;
   let manualTimer;
-
-  function updatePauseButton() {
-    pause.setAttribute("aria-label", paused ? "Reproducir carrusel" : "Pausar carrusel");
-    pause.querySelector("span").textContent = paused ? "▶" : "❚❚";
-  }
+  let interactionTimer;
+  let interacting = false;
 
   function measureLoop() {
     const previousDistance = loopDistance;
@@ -144,8 +140,12 @@ if (peopleCarousel) {
   }
 
   function pauseForInteraction() {
-    paused = true;
-    updatePauseButton();
+    interacting = true;
+    clearTimeout(interactionTimer);
+    interactionTimer = window.setTimeout(() => {
+      interacting = false;
+      position = peopleCarousel.scrollLeft;
+    }, 5000);
   }
 
   function moveCards(direction) {
@@ -171,6 +171,7 @@ if (peopleCarousel) {
   filters.addEventListener("click", (event) => {
     const selected = event.target.closest("button[data-group]");
     if (!selected) return;
+    pauseForInteraction();
     clearTimeout(manualTimer);
     filters.querySelectorAll("button").forEach((button) => {
       button.setAttribute("aria-pressed", String(button === selected));
@@ -188,20 +189,30 @@ if (peopleCarousel) {
     loopDistance = 0;
     measureLoop();
   });
-  pause.addEventListener("click", () => {
-    paused = !paused;
+  function setPaused(value) {
+    paused = value;
+    const label = paused ? "Reanudar movimiento" : "Detener movimiento";
+    pause.textContent = label;
+    pause.setAttribute("aria-label", label + " del carrusel");
+    pause.setAttribute("aria-pressed", String(paused));
     position = peopleCarousel.scrollLeft;
     lastFrame = 0;
-    updatePauseButton();
+  }
+
+  setPaused(paused);
+  pause.hidden = false;
+  pause.addEventListener("click", () => {
+    userPaused = !paused;
+    setPaused(userPaused);
   });
-  controls.addEventListener("focusin", (event) => {
-    if (event.target.matches(":focus-visible")) pauseForInteraction();
-  });
+  controls.addEventListener("focusin", pauseForInteraction);
   peopleCarousel.addEventListener("focusin", pauseForInteraction);
   peopleCarousel.addEventListener("pointerdown", pauseForInteraction);
+  peopleCarousel.addEventListener("pointerup", pauseForInteraction);
+  peopleCarousel.addEventListener("pointercancel", pauseForInteraction);
   peopleCarousel.addEventListener("wheel", pauseForInteraction, { passive: true });
   reduceMotion.addEventListener("change", (event) => {
-    if (event.matches) pauseForInteraction();
+    setPaused(event.matches || userPaused);
   });
   if ("ResizeObserver" in window) {
     new ResizeObserver(measureLoop).observe(peopleCarousel);
@@ -216,7 +227,7 @@ if (peopleCarousel) {
     if (!lastFrame) lastFrame = timestamp;
     const delta = Math.min(timestamp - lastFrame, 48);
     lastFrame = timestamp;
-    if (!paused && inView && !document.hidden && !peopleCarousel.matches(":hover") && loopDistance) {
+    if (!paused && !interacting && inView && !document.hidden && !peopleCarousel.matches(":hover") && !peopleCarousel.matches(":focus-within") && !controls.matches(":focus-within") && loopDistance) {
       position += delta * 0.035;
       if (position >= loopDistance) position -= loopDistance;
       peopleCarousel.scrollLeft = position;
@@ -225,7 +236,6 @@ if (peopleCarousel) {
   }
 
   measureLoop();
-  updatePauseButton();
   requestAnimationFrame(animate);
 }
 

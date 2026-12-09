@@ -52,18 +52,22 @@
         </div>
         <div class="hero-metrics" aria-label="Resumen empresarial">
           <div>
+            <svg class="hero-metric-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h6"/></svg>
             <strong>Planificación</strong>
             <span>Decisiones técnicas desde el inicio</span>
           </div>
           <div>
+            <svg class="hero-metric-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
             <strong>Control técnico</strong>
             <span>Calidad, seguridad y avance</span>
           </div>
           <div>
+            <svg class="hero-metric-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="12" cy="20" r="2"/><path d="m6.5 6.5 3.3 3.3m7.7-3.3-3.3 3.3M12 15v3"/></svg>
             <strong>Soluciones integrales</strong>
             <span>Consultoría, obra, BIM y sostenibilidad</span>
           </div>
           <div>
+            <svg class="hero-metric-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
             <strong>BIM</strong>
             <span>Modelado y coordinación digital del proyecto</span>
           </div>
@@ -71,7 +75,7 @@
       </div>
     </section>
 
-    <section class="section intro" id="nosotros">
+    <section class="section" id="nosotros">
       <div class="about-layout">
         <div class="about-copy reveal">
           <p class="eyebrow">Quiénes somos</p>
@@ -144,7 +148,7 @@
       </div>
     </section>
 
-    <section class="section services" id="servicios">
+    <section class="section" id="servicios">
       <div class="section-header reveal">
         <p class="eyebrow">Servicios destacados</p>
         <h2>Soluciones integrales para proyectos que necesitan control, precisión y respaldo real.</h2>
@@ -277,7 +281,7 @@
       </div>
     </section>
 
-    <section class="section projects" id="proyectos">
+    <section class="section" id="proyectos">
       <div class="projects-showcase">
         <div class="projects-copy reveal">
           <p class="eyebrow">Nuestros proyectos</p>
@@ -350,32 +354,6 @@
         </article>
       </div>
     </section>
-<!-- Clientes 
-    <section class="section clients" id="clientes">
-      <div class="section-header reveal">
-        <p class="eyebrow">Clientes</p>
-        <h2>Confianza que crece con cada proyecto.</h2>
-        <p>Espacio preparado para mostrar logos de clientes, aliados y organizaciones cuando la empresa autorice su publicación.</p>
-      </div>
-
-      <div class="client-marquee reveal" aria-label="Carrusel referencial de clientes">
-        <div class="client-track">
-          <span>Cliente 01</span>
-          <span>Cliente 02</span>
-          <span>Cliente 03</span>
-          <span>Cliente 04</span>
-          <span>Cliente 05</span>
-          <span>Cliente 06</span>
-          <span aria-hidden="true">Cliente 01</span>
-          <span aria-hidden="true">Cliente 02</span>
-          <span aria-hidden="true">Cliente 03</span>
-          <span aria-hidden="true">Cliente 04</span>
-          <span aria-hidden="true">Cliente 05</span>
-          <span aria-hidden="true">Cliente 06</span>
-        </div>
-      </div>
-    </section>
--->
     <section class="section team" id="equipo">
       <div class="team-heading reveal">
         <div>
@@ -391,14 +369,14 @@
           <button type="button" data-group="dirección" aria-pressed="false">Dirección</button>
           <button type="button" data-group="nuestro equipo" aria-pressed="false">Nuestro equipo</button>
         </div>
+        <button class="people-pause" type="button" aria-controls="people-carousel" aria-pressed="false" hidden>Detener movimiento</button>
+      </div>
+      <p class="team-carousel-note">Las imágenes identificadas como referenciales no representan necesariamente a quienes ocupan los cargos.</p>
+      <div class="people-fade-shell">
         <div class="people-controls" aria-label="Controles del carrusel de equipo">
           <button class="people-prev" type="button" aria-controls="people-carousel" aria-label="Tarjetas anteriores">&#8592;</button>
-          <button class="people-pause" type="button" aria-controls="people-carousel" aria-label="Pausar carrusel"><span aria-hidden="true">&#10074;&#10074;</span></button>
           <button class="people-next" type="button" aria-controls="people-carousel" aria-label="Tarjetas siguientes">&#8594;</button>
         </div>
-      </div>
-      <p class="team-carousel-note">Las imágenes son referenciales y no identifican a quienes ocupan los cargos.</p>
-      <div class="people-fade-shell">
         <div class="people-carousel" id="people-carousel" role="region" aria-label="Tarjetas de dirección y especialidades" tabindex="0">
           <div class="people-track">
             <article class="people-card">
@@ -433,8 +411,7 @@
             </article>
             <article class="people-card">
               <div class="team-photo">
-                <img src="assets/images/bim-tecnologia-peru.png" alt="" loading="lazy" decoding="async">
-                <span>Imagen referencial</span>
+                <img src="assets/images/jefe-de-proyectos.jpg" alt="Retrato del jefe de proyectos" loading="lazy" decoding="async">
               </div>
               <div class="people-card-body">
                 <p class="eyebrow">Nuestro equipo</p>
@@ -483,8 +460,7 @@
             </article>
             <article class="people-card">
               <div class="team-photo">
-                <img src="assets/images/supervision-obra-peru.png" alt="" loading="lazy" decoding="async">
-                <span>Imagen referencial</span>
+                <img src="assets/images/especialista-geotecnia.jpg" alt="Retrato del especialista en geotecnia" loading="lazy" decoding="async">
               </div>
               <div class="people-card-body">
                 <p class="eyebrow">Nuestro equipo</p>
@@ -600,11 +576,11 @@
         <div class="team-groups">
           <div>
             <h3>Equipo clave · Dirección</h3>
-            <p>Nuestra gerencia está liderada por un equipo directivo de alto nivel, forjado en la excelencia, la innovación y la precisión técnica. Tomamos el control total de cada desafío con solidez, agilidad operativa y rigor profesional, garantizando soluciones integrales que transforman la complejidad en resultados concretos de máxima calidad y eficiencia.</p>
+            <p>La dirección coordina las decisiones y la gestión de cada proyecto con rigor técnico y visión integral.</p>
           </div>
           <div>
             <h3>Nuestro equipo · Especialidades</h3>
-            <p>Nuestro equipo está conformado por especialistas de élite que fusionan experiencia en campo, dominio tecnológico y rigor técnico. Trabajamos en sinergia absoluta con disciplina, innovación constante y agilidad operativa, transformando la planificación en una ejecución impecable que garantiza soluciones integrales de máxima calidad en cada proyecto.</p>
+            <p>Profesionales de distintas especialidades integran experiencia en campo y herramientas técnicas para desarrollar cada proyecto.</p>
           </div>
         </div>
       </details>
@@ -853,6 +829,8 @@
       </svg>
     </a>
     <a class="whatsapp-float" href="#contacto" aria-label="Ir al formulario de contacto por WhatsApp">
+      <span class="whatsapp-wave" aria-hidden="true"></span>
+      <span class="whatsapp-wave" aria-hidden="true"></span>
       <img src="assets/images/whatsapp-icon.svg" alt="">
     </a>
   </div>
