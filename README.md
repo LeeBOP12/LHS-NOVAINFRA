@@ -347,3 +347,11 @@ git status
 git add .
 git commit -m "Mejora los detalles de servicios"
 ```
+
+## Avance de esta rama
+
+**Objetivo:** Aplicar las observaciones más recientes del cliente.
+
+**Avance:** Se sustituyó el rompecabezas por tarjetas interactivas, se ajustó el contenido indicado para servicios, y se mejoraron la navegación, los iconos y las imágenes del equipo. Se incorporaron dos ondas al botón flotante de WhatsApp y dos anillos estáticos cuando se solicita movimiento reducido.
+
+**Commits destacados:** bbe3b36, 177d15a.
