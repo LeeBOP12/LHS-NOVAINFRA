@@ -92,6 +92,8 @@ const peopleCarousel = document.querySelector(".people-carousel");
 if (peopleCarousel) {
   const track = peopleCarousel.querySelector(".people-track");
   const cards = Array.from(track.children);
+  const directionGroup = document.querySelector(".people-direction-group");
+  const specialtyGroup = document.querySelector(".people-specialty-group");
   const controls = document.querySelector(".people-controls");
   const previous = controls.querySelector(".people-prev");
   const next = controls.querySelector(".people-next");
@@ -101,12 +103,6 @@ if (peopleCarousel) {
     const copy = card.cloneNode(true);
     copy.setAttribute("aria-hidden", "true");
     copy.setAttribute("inert", "");
-    track.appendChild(copy);
-    return copy;
-  });
-  const directionCopies = copies.slice(0, 3).map((card) => {
-    const copy = card.cloneNode(true);
-    copy.hidden = true;
     track.appendChild(copy);
     return copy;
   });
@@ -121,10 +117,14 @@ if (peopleCarousel) {
   let interacting = false;
 
   function measureLoop() {
+    if (specialtyGroup.hidden || !cards.length) {
+      loopDistance = 0;
+      return;
+    }
     const previousDistance = loopDistance;
     const previousPosition = peopleCarousel.scrollLeft;
-    const firstVisible = cards.findIndex((card) => !card.hidden);
-    loopDistance = copies[firstVisible].offsetLeft - cards[firstVisible].offsetLeft;
+    loopDistance = copies[0].offsetLeft - cards[0].offsetLeft;
+    if (!loopDistance) return;
     if (previousDistance && loopDistance) {
       const progress = (previousPosition % previousDistance) / previousDistance;
       peopleCarousel.scrollLeft = progress * loopDistance;
@@ -176,14 +176,9 @@ if (peopleCarousel) {
     filters.querySelectorAll("button").forEach((button) => {
       button.setAttribute("aria-pressed", String(button === selected));
     });
-    cards.forEach((card, index) => {
-      const group = card.querySelector(".eyebrow").textContent.trim().toLowerCase();
-      const hidden = selected.dataset.group !== "todos" && selected.dataset.group !== group;
-      card.hidden = hidden;
-      copies[index].hidden = hidden;
-    });
-    directionCopies.forEach((copy) => { copy.hidden = selected.dataset.group !== "dirección"; });
-    peopleCarousel.dataset.group = selected.dataset.group;
+    directionGroup.hidden = selected.dataset.group !== "dirección";
+    specialtyGroup.hidden = selected.dataset.group !== "nuestro equipo";
+    pause.hidden = specialtyGroup.hidden;
     peopleCarousel.scrollLeft = 0;
     position = 0;
     loopDistance = 0;
@@ -200,10 +195,10 @@ if (peopleCarousel) {
   }
 
   setPaused(paused);
-  pause.hidden = false;
+  pause.hidden = specialtyGroup.hidden;
   pause.addEventListener("click", () => {
-    userPaused = !paused;
-    setPaused(userPaused);
+    userPaused = !userPaused;
+    setPaused(reduceMotion.matches || userPaused);
   });
   controls.addEventListener("focusin", pauseForInteraction);
   peopleCarousel.addEventListener("focusin", pauseForInteraction);
