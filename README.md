@@ -352,6 +352,6 @@ git commit -m "Mejora los detalles de servicios"
 
 **Objetivo:** Aplicar las observaciones más recientes del cliente.
 
-**Avance:** Se sustituyó el rompecabezas por tarjetas interactivas, se ajustó el contenido indicado para servicios, y se mejoraron la navegación, los iconos y las imágenes del equipo. Se incorporaron dos ondas al botón flotante de WhatsApp y dos anillos estáticos cuando se solicita movimiento reducido. Se añadieron las fotografías proporcionadas del gerente general y del gerente de proyectos a sus tarjetas correspondientes. Dirección se muestra en tres tarjetas fijas; al cambiar a «Nuestro equipo» aparece el carrusel de las 16 especialidades.
+**Avance:** Se sustituyó el rompecabezas por tarjetas interactivas, se ajustó el contenido indicado para servicios, y se mejoraron la navegación, los iconos y las imágenes del equipo. Se incorporaron dos ondas al botón flotante de WhatsApp y dos anillos estáticos cuando se solicita movimiento reducido. Se añadieron fotografías de integrantes, se organizó Dirección en tres tarjetas fijas y el carrusel quedó dedicado a las 16 especialidades. Los footers usan el logo actualizado con sostenibilidad y contorno blanco; se retiraron tres logos antiguos sin referencias.
 
 **Commits destacados:** bbe3b36, 177d15a.
