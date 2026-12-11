@@ -27,7 +27,6 @@
       <a href="#nosotros">Nosotros</a>
       <a href="#servicios">Servicios</a>
       <a href="#areas">Áreas</a>
-      <a href="#proyectos">Proyectos</a>
       <a href="#equipo">Equipo</a>
       <a href="#contacto" class="nav-cta">Contacto</a>
     </nav>
@@ -97,31 +96,38 @@
         </figure>
       </div>
 
-      <div class="mission-grid">
-        <article class="mission-card reveal">
-          <span class="mission-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M4 19h16"></path><path d="M6 16l6-11 6 11"></path><path d="M9 12h6"></path><path d="M8 19l2-4"></path><path d="M16 19l-2-4"></path></svg>
-          </span>
-          <p class="eyebrow">Misión</p>
-          <h3>Convertir ideas en soluciones reales.</h3>
-          <p>Experiencia, metodología BIM y gestión eficiente para desarrollar proyectos con calidad, seguridad y responsabilidad.</p>
-        </article>
-        <article class="mission-card dark reveal">
-          <span class="mission-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"></path><path d="M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"></path></svg>
-          </span>
-          <p class="eyebrow">Visión</p>
-          <h3>Ser referentes por confianza y resultados.</h3>
-          <p>Impulsar infraestructura que transforme positivamente ciudades, comunidades y la vida de las personas.</p>
-        </article>
-        <article class="mission-card reveal">
-          <span class="mission-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="M7 16l4-4 3 3 6-7"></path><path d="M16 8h4v4"></path></svg>
-          </span>
-          <p class="eyebrow">Enfoque</p>
-          <h3>Menos incertidumbre, más control.</h3>
-          <p>Planificación, supervisión y comunicación clara para reducir riesgos desde las primeras decisiones.</p>
-        </article>
+      <div class="mission-tabs reveal">
+        <div class="mission-tab-list" role="tablist" aria-label="Misión, visión y enfoque">
+          <button id="mission-tab-mision" type="button" role="tab" aria-selected="true" aria-controls="mission-panel-mision" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 16l6-11 6 11M9 12h6M8 19l2-4m6 4-2-4"/></svg><span>Misión</span></button>
+          <button id="mission-tab-vision" type="button" role="tab" aria-selected="false" aria-controls="mission-panel-vision" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="3"/></svg><span>Visión</span></button>
+          <button id="mission-tab-enfoque" type="button" role="tab" aria-selected="false" aria-controls="mission-panel-enfoque" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M7 16l4-4 3 3 6-7M16 8h4v4"/></svg><span>Enfoque</span></button>
+        </div>
+        <div class="mission-tab-panels">
+          <article class="mission-panel" id="mission-panel-mision" role="tabpanel" aria-labelledby="mission-tab-mision" tabindex="0">
+            <div class="mission-panel-intro">
+              <p class="eyebrow">Misión</p>
+              <h3>Convertir ideas en soluciones reales.</h3>
+            </div>
+            <span class="mission-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16"></path><path d="M6 16l6-11 6 11"></path><path d="M9 12h6"></path><path d="M8 19l2-4"></path><path d="M16 19l-2-4"></path></svg></span>
+            <p class="mission-panel-description">Experiencia, metodología BIM y gestión eficiente para desarrollar proyectos con calidad, seguridad y responsabilidad.</p>
+          </article>
+          <article class="mission-panel" id="mission-panel-vision" role="tabpanel" aria-labelledby="mission-tab-vision" tabindex="0" hidden>
+            <div class="mission-panel-intro">
+              <p class="eyebrow">Visión</p>
+              <h3>Ser referentes por confianza y resultados.</h3>
+            </div>
+            <span class="mission-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"></path><path d="M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"></path></svg></span>
+            <p class="mission-panel-description">Impulsar infraestructura que transforme positivamente ciudades, comunidades y la vida de las personas.</p>
+          </article>
+          <article class="mission-panel" id="mission-panel-enfoque" role="tabpanel" aria-labelledby="mission-tab-enfoque" tabindex="0" hidden>
+            <div class="mission-panel-intro">
+              <p class="eyebrow">Enfoque</p>
+              <h3>Menos incertidumbre, más control.</h3>
+            </div>
+            <span class="mission-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="M7 16l4-4 3 3 6-7"></path><path d="M16 8h4v4"></path></svg></span>
+            <p class="mission-panel-description">Planificación, supervisión y comunicación clara para reducir riesgos desde las primeras decisiones.</p>
+          </article>
+        </div>
       </div>
 
     </section>
@@ -130,16 +136,17 @@
       <div class="process-grid">
         <div class="process-copy reveal">
           <p class="eyebrow">Ingeniería en movimiento</p>
-          <h2>Un metodo claro para que cada proyecto avance con orden.</h2>
+          <h2>Un método claro para que cada proyecto avance con orden.</h2>
           <p>
             Las grandes decisiones de obra se ganan antes de iniciar campo: con diagnóstico, diseño, control y seguimiento. Nuestro enfoque prioriza orden, trazabilidad y comunicación clara en cada etapa.
           </p>
-          <div class="process-steps">
-            <span>01 Diagnóstico</span>
-            <span>02 Diseño técnico</span>
-            <span>03 Ejecución controlada</span>
-            <span>04 Entrega y mejora</span>
+          <div class="process-steps" role="group" aria-label="Etapas del proceso">
+            <button type="button" class="process-step is-active" aria-pressed="true" aria-controls="process-active-stage"><span class="process-step-number">01</span><span>Diagnóstico</span></button>
+            <button type="button" class="process-step" aria-pressed="false" aria-controls="process-active-stage"><span class="process-step-number">02</span><span>Diseño técnico</span></button>
+            <button type="button" class="process-step" aria-pressed="false" aria-controls="process-active-stage"><span class="process-step-number">03</span><span>Ejecución controlada</span></button>
+            <button type="button" class="process-step" aria-pressed="false" aria-controls="process-active-stage"><span class="process-step-number">04</span><span>Entrega y mejora</span></button>
           </div>
+          <p class="process-active-stage" id="process-active-stage" aria-live="polite">Etapa seleccionada: Diagnóstico</p>
         </div>
         <figure class="process-image reveal">
           <img src="assets/images/supervision-obra-peru.png" alt="Supervisión técnica de obra civil" loading="lazy" decoding="async">
@@ -237,123 +244,46 @@
     </section>
     <section class="section areas" id="areas">
       <div class="section-header reveal">
-        <p class="eyebrow">Nuestras principales areas</p>
-        <h2>Especialidades organizadas por lo que el cliente necesita resolver.</h2>
+        <p class="eyebrow">Nuestras principales áreas</p>
+        <h2>Soluciones de ingeniería adaptadas a las necesidades de cada sector</h2>
       </div>
 
-      <div class="media-carousel area-carousel reveal" aria-label="Carrusel visual de areas principales">
-        <button class="carousel-button prev" type="button" aria-label="Area anterior">‹</button>
-        <div class="media-carousel-track">
-          <article class="media-slide">
-            <img src="assets/images/energia-hidrocarburos-peru.png" alt="Ingenieros en zona de energía e hidrocarburos" loading="lazy" decoding="async">
-            <div>
-              <span>Ingeniería y consultoría</span>
-              <h3>Decisiones técnicas antes de invertir, construir o ampliar.</h3>
-              <p>Consultoría, diseño, supervisión, gestión de proyectos y acompañamiento técnico para reducir incertidumbre.</p>
-            </div>
-          </article>
-          <article class="media-slide">
-            <img src="assets/images/bim-tecnologia-peru.png" alt="Profesionales revisando modelos BIM en oficina técnica" loading="lazy" decoding="async">
-            <div>
-              <span>BIM y gestión de proyectos</span>
-              <h3>Información clara para coordinar mejor y construir con menos riesgo.</h3>
-              <p>Modelado BIM, revisión digital, compatibilización y soporte visual para equipos técnicos y clientes.</p>
-            </div>
-          </article>
-          <article class="media-slide">
-            <img src="assets/images/mineria-industria-peru.png" alt="Infraestructura industrial y minera en Perú" loading="lazy" decoding="async">
-            <div>
-              <span>Infraestructura civil, industrial y minera</span>
-              <h3>Capacidad para proyectos que exigen orden, seguridad y continuidad.</h3>
-              <p>Minería, hidrocarburos, construcción electromecánica, mantenimiento de activos e infraestructura crítica.</p>
-            </div>
-          </article>
-          <article class="media-slide">
-            <img src="assets/images/sostenibilidad-ambiental-peru.png" alt="Proyecto de infraestructura con enfoque ambiental" loading="lazy" decoding="async">
-            <div>
-              <span>Sostenibilidad y cumplimiento</span>
-              <h3>Ingeniería responsable para operar con confianza.</h3>
-              <p>Ingeniería ambiental, sostenibilidad, seguridad, calidad y cumplimiento técnico-normativo.</p>
-            </div>
-          </article>
-        </div>
-        <button class="carousel-button next" type="button" aria-label="Area siguiente">›</button>
+      <div class="areas-mosaic reveal" aria-label="Áreas de actividad de LHS NovaInfra">
+        <button class="area-panel" type="button" aria-label="Infraestructura civil" aria-expanded="false" aria-controls="area-description-civil">
+          <img class="area-panel-image" src="assets/images/areas-infraestructura-civil.webp" alt="" loading="lazy" decoding="async">
+          <span class="area-panel-copy">
+            <span class="area-panel-index" aria-hidden="true">01</span>
+            <span class="area-panel-title" role="heading" aria-level="3">Infraestructura civil</span>
+            <span class="area-panel-description" id="area-description-civil" aria-hidden="true">Infraestructura y obras civiles para distintos entornos y necesidades.</span>
+          </span>
+        </button>
+        <button class="area-panel" type="button" aria-label="Minería" aria-expanded="false" aria-controls="area-description-mineria">
+          <img class="area-panel-image" src="assets/images/areas-mineria.webp" alt="" loading="lazy" decoding="async">
+          <span class="area-panel-copy">
+            <span class="area-panel-index" aria-hidden="true">02</span>
+            <span class="area-panel-title" role="heading" aria-level="3">Minería</span>
+            <span class="area-panel-description" id="area-description-mineria" aria-hidden="true">Atención técnica orientada a las necesidades de infraestructura del sector minero.</span>
+          </span>
+        </button>
+        <button class="area-panel" type="button" aria-label="Energía e hidrocarburos" aria-expanded="false" aria-controls="area-description-energia">
+          <img class="area-panel-image" src="assets/images/areas-energia.webp" alt="" loading="lazy" decoding="async">
+          <span class="area-panel-copy">
+            <span class="area-panel-index" aria-hidden="true">03</span>
+            <span class="area-panel-title" role="heading" aria-level="3">Energía e hidrocarburos</span>
+            <span class="area-panel-description" id="area-description-energia" aria-hidden="true">Infraestructura vinculada a instalaciones de energía e hidrocarburos.</span>
+          </span>
+        </button>
+        <button class="area-panel" type="button" aria-label="Industria" aria-expanded="false" aria-controls="area-description-industria">
+          <img class="area-panel-image" src="assets/images/areas-industria.webp" alt="" loading="lazy" decoding="async">
+          <span class="area-panel-copy">
+            <span class="area-panel-index" aria-hidden="true">04</span>
+            <span class="area-panel-title" role="heading" aria-level="3">Industria</span>
+            <span class="area-panel-description" id="area-description-industria" aria-hidden="true">Ingeniería e infraestructura para entornos industriales.</span>
+          </span>
+        </button>
       </div>
     </section>
 
-    <section class="section" id="proyectos">
-      <div class="projects-showcase">
-        <div class="projects-copy reveal">
-          <p class="eyebrow">Nuestros proyectos</p>
-          <h2>Proyectos pensados para mostrar alcance, control y resultados.</h2>
-          <p>
-            Casos de infraestructura, supervisión y consultoría organizados para comunicar qué se ejecutó, cómo se controló y qué valor generó cada intervención.
-          </p>
-        </div>
-      </div>
-
-      <div class="project-card-grid reveal" aria-label="Galería de proyectos destacados">
-        <article class="project-card">
-          <figure>
-            <img src="assets/images/hero-peru-infraestructura.png" alt="Infraestructura civil en ejecución" loading="lazy" decoding="async">
-          </figure>
-          <div class="project-card-body">
-            <span class="project-category">Infraestructura civil</span>
-            <h3>Obras y frentes de ejecución</h3>
-            <p>Intervenciones civiles, industriales o urbanas presentadas con una lectura clara del alcance, avance y resultado.</p>
-            <details class="project-detail">
-              <summary>Ver detalle</summary>
-              <ul>
-                <li>Ficha del proyecto, ubicación y periodo.</li>
-                <li>Alcance, especialidades y entregables principales.</li>
-                <li>Registro visual de avance y resultado final.</li>
-              </ul>
-            </details>
-            <a href="#contacto" class="project-cta">Solicitar propuesta</a>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <figure>
-            <img src="assets/images/supervision-obra-peru.png" alt="Supervisión de obra civil" loading="lazy" decoding="async">
-          </figure>
-          <div class="project-card-body">
-            <span class="project-category">Supervisión y control</span>
-            <h3>Seguimiento de obra y calidad</h3>
-            <p>Control de avance, coordinación en campo, seguridad, calidad y cumplimiento de hitos para obras en ejecución.</p>
-            <details class="project-detail">
-              <summary>Ver detalle</summary>
-              <ul>
-                <li>Actividades supervisadas y criterios de control.</li>
-                <li>Reportes, trazabilidad y registro fotográfico.</li>
-                <li>Indicadores de avance, restricciones y cierre.</li>
-              </ul>
-            </details>
-            <a href="#contacto" class="project-cta">Solicitar propuesta</a>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <figure>
-            <img src="assets/images/equipo-ingenieria-peru.png" alt="Equipo técnico coordinando proyecto" loading="lazy" decoding="async">
-          </figure>
-          <div class="project-card-body">
-            <span class="project-category">Consultoría y BIM</span>
-            <h3>Diseño, coordinación y soporte</h3>
-            <p>Estudios, modelado BIM, coordinación de especialidades y soporte para decisiones previas a la ejecución.</p>
-            <details class="project-detail">
-              <summary>Ver detalle</summary>
-              <ul>
-                <li>Alcance de consultoría, diseño o coordinación BIM.</li>
-                <li>Entregables desarrollados y restricciones resueltas.</li>
-                <li>Soporte visual con planos, modelos o reportes.</li>
-              </ul>
-            </details>
-            <a href="#contacto" class="project-cta">Solicitar propuesta</a>
-          </div>
-        </article>
-      </div>
-    </section>
     <section class="section team" id="equipo">
       <div class="team-heading reveal">
         <div>
@@ -389,6 +319,7 @@
             </div>
             <div class="people-card-body">
               <p class="eyebrow">Dirección</p>
+              <p class="people-name">Bryan Bautista Quispe</p>
               <h4>Gerente general</h4>
             </div>
           </article>
@@ -484,11 +415,11 @@
             </article>
             <article class="people-card">
               <div class="team-photo">
-                <img src="assets/images/bim-tecnologia-peru.png" alt="" loading="lazy" decoding="async">
-                <span>Imagen referencial</span>
+                <img src="assets/images/topografo-angelo-gilian.jpg" alt="Fotografía de Angelo Gilian, especialista en Topografía, Geodesia y Fotogrametría con Drones" loading="lazy" decoding="async">
               </div>
               <div class="people-card-body">
                 <p class="eyebrow">Nuestro equipo</p>
+                <p class="people-name">Angelo Gilian</p>
                 <h4>Especialista en Topografía, Geodesia y Fotogrametría con Drones</h4>
               </div>
             </article>
@@ -508,6 +439,7 @@
               </div>
               <div class="people-card-body">
                 <p class="eyebrow">Nuestro equipo</p>
+                <p class="people-name">Jonathan Leiva</p>
                 <h4>Especialista Ambiental</h4>
               </div>
             </article>
@@ -611,8 +543,12 @@
               <input type="text" name="nombre" placeholder="Tu nombre o empresa" required>
             </label>
             <label>
-              Teléfono o correo
-              <input type="text" name="contacto" placeholder="+51 999 999 999 / correo@empresa.com" required>
+              Teléfono
+              <input type="tel" name="telefono" inputmode="tel" autocomplete="tel" pattern="[+]?[0-9\s()-]{7,20}" title="Ingresa un teléfono válido, con código de país si corresponde." placeholder="+51 999 999 999" required>
+            </label>
+            <label>
+              Correo electrónico
+              <input type="email" name="correo" autocomplete="email" placeholder="nombre@correo.com" required>
             </label>
           </div>
           <div class="form-row">
@@ -626,11 +562,12 @@
                 <option data-service="industria">Minería, hidrocarburos, energía e industria</option>
                 <option data-service="mantenimiento">Mantenimiento, suministro y equipamiento</option>
                 <option data-service="ambiental">Ingeniería ambiental, residuos y sostenibilidad</option>
+                <option>Necesito asesoramiento técnico</option>
               </select>
             </label>
             <label>
               Etapa del proyecto
-              <select name="etapa" required>
+              <select name="etapa">
                 <option value="">Seleccionar etapa</option>
                 <option>Idea inicial</option>
                 <option>Diseño o expediente</option>
@@ -647,10 +584,20 @@
             Mensaje
             <textarea name="mensaje" rows="5" placeholder="Cuéntanos brevemente sobre tu proyecto" required></textarea>
           </label>
-          <button class="button primary form-button" type="submit">Preparar consulta por correo</button>
-          <small>Se abrirá tu aplicación de correo con los datos listos. Revisa el mensaje y pulsa Enviar.</small>
+          <fieldset class="contact-channel">
+            <legend>¿Cómo prefieres enviar tu consulta?</legend>
+            <label class="channel-option">
+              <input type="radio" name="canal" value="whatsapp" checked>
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.7a8.2 8.2 0 0 1-12.1 7.2L4 20l1.1-3.7A8.2 8.2 0 1 1 20 11.7Z"/><path d="M9 8.5c.4 2.7 2.2 4.5 5 5l1.1-1.1 2 1c-.3 1.3-1.1 2-2.4 2.1-3.5-.4-6.8-3.5-7.2-7 0-1.1.7-2.1 2-2.4l1 2L9 8.5Z"/></svg>WhatsApp</span>
+            </label>
+            <label class="channel-option">
+              <input type="radio" name="canal" value="correo">
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Correo electrónico</span>
+            </label>
+          </fieldset>
+          <button class="button primary form-button" type="submit"><span class="form-button-icon" aria-hidden="true"></span><span class="form-button-label">Continuar por WhatsApp</span></button>
+          <small class="form-channel-hint">Se abrirá WhatsApp con el mensaje listo para revisar y enviar.</small>
           <small>Usaremos la información para responder tu consulta y coordinar el contacto.</small>
-          <a class="form-whatsapp-link" href="https://wa.me/51918779144" target="_blank" rel="noopener noreferrer">¿Prefieres WhatsApp? Escríbenos aquí.</a>
         </form>
       </div>
     </section>
@@ -715,7 +662,6 @@
         <a href="#nosotros">Nosotros</a>
         <a href="#servicios">Servicios</a>
         <a href="#areas">Áreas principales</a>
-        <a href="#proyectos">Proyectos</a>
         <a href="#contacto">Contacto</a>
       </div>
 

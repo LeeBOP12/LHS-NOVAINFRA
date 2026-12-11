@@ -57,35 +57,111 @@ revealItems.forEach((item) => revealObserver.observe(item));
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-document.querySelectorAll(".media-carousel").forEach((carousel) => {
-  const track = carousel.querySelector(".media-carousel-track");
-  const count = track.querySelectorAll(".media-slide").length;
-  if (count < 2) return;
+const missionTabList = document.querySelector(".mission-tab-list");
+if (missionTabList) {
+  const tabs = Array.from(missionTabList.querySelectorAll('[role="tab"]'));
+  const activateTab = (activeTab, moveFocus = false) => {
+    tabs.forEach((tab) => {
+      const selected = tab === activeTab;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      const panel = document.getElementById(tab.getAttribute("aria-controls"));
+      if (panel) panel.hidden = !selected;
+    });
 
-  let index = 0;
-  let timer;
-  function advance(step) {
-    index = (index + step + count) % count;
-    track.style.transform = `translateX(-${index * 100}%)`;
+    if (moveFocus) activeTab.focus();
+  };
+
+  missionTabList.addEventListener("click", (event) => {
+    const tab = event.target.closest('[role="tab"]');
+    if (tab) activateTab(tab);
+  });
+  missionTabList.addEventListener("keydown", (event) => {
+    const current = tabs.indexOf(document.activeElement);
+    if (current < 0) return;
+    let next = current;
+    if (event.key === "ArrowRight") next = (current + 1) % tabs.length;
+    else if (event.key === "ArrowLeft") next = (current - 1 + tabs.length) % tabs.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = tabs.length - 1;
+    else return;
+    event.preventDefault();
+    activateTab(tabs[next], true);
+  });
+}
+
+const processSteps = document.querySelector(".process-steps");
+if (processSteps) {
+  const steps = Array.from(processSteps.querySelectorAll(".process-step"));
+  const activeStage = document.querySelector("#process-active-stage");
+  steps.forEach((step, index) => {
+    step.addEventListener("click", () => {
+      steps.forEach((item, itemIndex) => {
+        const active = item === step;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
+        item.classList.toggle("is-complete", itemIndex < index);
+      });
+      if (activeStage) activeStage.textContent = `Etapa seleccionada: ${step.lastElementChild.textContent.trim()}`;
+    });
+  });
+}
+
+const areasMosaic = document.querySelector(".areas-mosaic");
+
+if (areasMosaic) {
+  const areaPanels = Array.from(areasMosaic.querySelectorAll(".area-panel"));
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+  function setAreaExpanded(panel, expanded) {
+    panel.classList.toggle("is-active", expanded);
+    panel.setAttribute("aria-expanded", String(expanded));
+    const description = panel.querySelector(".area-panel-description");
+    description.setAttribute("aria-hidden", String(!expanded));
   }
 
-  function updateTimer() {
-    clearInterval(timer);
-    if (!reduceMotion.matches && !document.hidden && !carousel.matches(":hover, :focus-within")) {
-      timer = window.setInterval(() => advance(1), 5400);
-    }
+  function closeOtherAreas(activePanel) {
+    areaPanels.forEach((panel) => {
+      if (panel === activePanel) return;
+      panel.dataset.pinned = "false";
+      setAreaExpanded(panel, false);
+    });
   }
 
-  carousel.querySelector(".prev").addEventListener("click", () => advance(-1));
-  carousel.querySelector(".next").addEventListener("click", () => advance(1));
-  carousel.addEventListener("pointerenter", updateTimer);
-  carousel.addEventListener("pointerleave", updateTimer);
-  carousel.addEventListener("focusin", updateTimer);
-  carousel.addEventListener("focusout", () => queueMicrotask(updateTimer));
-  reduceMotion.addEventListener("change", updateTimer);
-  document.addEventListener("visibilitychange", updateTimer);
-  updateTimer();
-});
+  areaPanels.forEach((panel) => {
+    panel.addEventListener("pointerenter", (event) => {
+      if (!finePointer.matches || event.pointerType !== "mouse") return;
+      closeOtherAreas(panel);
+      setAreaExpanded(panel, true);
+    });
+
+    panel.addEventListener("pointerleave", (event) => {
+      if (event.pointerType !== "mouse" || panel.dataset.pinned === "true") return;
+      setAreaExpanded(panel, false);
+    });
+
+    panel.addEventListener("click", (event) => {
+      const keyboardActivation = event.detail === 0;
+      if (finePointer.matches && !keyboardActivation) return;
+
+      const expanded = panel.dataset.pinned === "true"
+        ? false
+        : !panel.classList.contains("is-active");
+      closeOtherAreas(panel);
+      panel.dataset.pinned = String(expanded);
+      setAreaExpanded(panel, expanded);
+    });
+
+    panel.addEventListener("blur", () => {
+      if (panel.dataset.pinned === "true") {
+        panel.dataset.pinned = "false";
+        setAreaExpanded(panel, false);
+      } else if (!panel.matches(":hover")) {
+        setAreaExpanded(panel, false);
+      }
+    });
+  });
+}
 
 const peopleCarousel = document.querySelector(".people-carousel");
 
@@ -243,20 +319,49 @@ if (contactForm) {
   const matchedOption = Array.from(serviceSelect.options).find((option) => option.dataset.service === requestedService);
   if (requestedService && matchedOption) matchedOption.selected = true;
 
+  const channelInputs = contactForm.querySelectorAll('[name="canal"]');
+  const phoneInput = contactForm.elements.telefono;
+  const emailInput = contactForm.elements.correo;
+  const buttonLabel = contactForm.querySelector(".form-button-label");
+  const buttonIcon = contactForm.querySelector(".form-button-icon");
+  const channelHint = contactForm.querySelector(".form-channel-hint");
+  const updateChannel = () => {
+    const channel = contactForm.elements.canal.value;
+    phoneInput.required = channel === "whatsapp";
+    emailInput.required = channel === "correo";
+    contactForm.classList.toggle("is-email-channel", channel === "correo");
+    buttonLabel.textContent = channel === "whatsapp" ? "Continuar por WhatsApp" : "Preparar correo electrónico";
+    channelHint.textContent = channel === "whatsapp"
+      ? "Se abrirá WhatsApp con el mensaje listo para revisar y enviar."
+      : "Se abrirá tu aplicación de correo con el mensaje listo para revisar y enviar.";
+    buttonIcon.innerHTML = channel === "whatsapp"
+      ? '<svg viewBox="0 0 24 24"><path d="M20 11.7a8.2 8.2 0 0 1-12.1 7.2L4 20l1.1-3.7A8.2 8.2 0 1 1 20 11.7Z"/><path d="M9 8.5c.4 2.7 2.2 4.5 5 5l1.1-1.1 2 1c-.3 1.3-1.1 2-2.4 2.1-3.5-.4-6.8-3.5-7.2-7 0-1.1.7-2.1 2-2.4l1 2L9 8.5Z"/></svg>'
+      : '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>';
+  };
+  channelInputs.forEach((input) => input.addEventListener("change", updateChannel));
+  updateChannel();
+
   contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
     const formData = new FormData(contactForm);
     const emailRecipient = contactForm.dataset.email || "proyectos@lhsnovainfra.com";
+    const telefono = String(formData.get("telefono") || "").trim();
+    const correo = String(formData.get("correo") || "").trim();
     const ubicacion = String(formData.get("ubicacion") || "").trim();
+    const etapa = String(formData.get("etapa") || "").trim();
     const messageLines = [
       "Consulta enviada desde la web de LHS NOVA INFRA.",
       "",
       `Nombre: ${formData.get("nombre")}`,
-      `Contacto: ${formData.get("contacto")}`,
-      `Servicio de interés: ${formData.get("servicio")}`,
-      `Etapa del proyecto: ${formData.get("etapa")}`
     ];
+
+    if (telefono) messageLines.push(`Teléfono: ${telefono}`);
+    if (correo) messageLines.push(`Correo: ${correo}`);
+
+    messageLines.push(`Servicio de interés: ${formData.get("servicio")}`);
+
+    if (etapa) messageLines.push(`Etapa del proyecto: ${etapa}`);
 
     if (ubicacion) {
       messageLines.push(`Ubicación aproximada: ${ubicacion}`);
@@ -264,9 +369,12 @@ if (contactForm) {
 
     messageLines.push(`Mensaje: ${formData.get("mensaje")}`);
 
-    const subject = `Consulta web LHS NovaInfra | ${formData.get("nombre")}`;
-    const mailtoUrl = `mailto:${emailRecipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(messageLines.join("\n"))}`;
-
-    window.location.href = mailtoUrl;
+    const body = messageLines.join("\n");
+    if (formData.get("canal") === "whatsapp") {
+      window.open(`https://wa.me/51918779144?text=${encodeURIComponent(body)}`, "_blank", "noopener,noreferrer");
+    } else {
+      const subject = `Consulta web LHS NovaInfra | ${formData.get("nombre")}`;
+      window.location.href = `mailto:${emailRecipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
   });
 }
