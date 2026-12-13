@@ -242,43 +242,50 @@
         </a>
       </div>
     </section>
-    <section class="section areas" id="areas">
+    <section class="section areas" id="areas" aria-labelledby="areas-title">
       <div class="section-header reveal">
-        <p class="eyebrow">Nuestras principales áreas</p>
-        <h2>Soluciones de ingeniería adaptadas a las necesidades de cada sector</h2>
+        <h2 id="areas-title">Las 4 áreas que abarca LHS NOVAINFRA</h2>
       </div>
 
-      <div class="areas-mosaic reveal" aria-label="Áreas de actividad de LHS NovaInfra">
-        <button class="area-panel" type="button" aria-label="Infraestructura civil" aria-expanded="false" aria-controls="area-description-civil">
-          <img class="area-panel-image" src="assets/images/areas-infraestructura-civil.webp" alt="" loading="lazy" decoding="async">
+      <div class="areas-mosaic reveal">
+        <button class="area-panel" type="button" aria-labelledby="area-title-ingenieria-bim" aria-expanded="false" aria-controls="area-description-ingenieria-bim">
+          <img class="area-panel-image" src="assets/images/nosotros-bim-coordinacion-peru.png" alt="" loading="lazy" decoding="async">
           <span class="area-panel-copy">
             <span class="area-panel-index" aria-hidden="true">01</span>
-            <span class="area-panel-title" role="heading" aria-level="3">Infraestructura civil</span>
-            <span class="area-panel-description" id="area-description-civil" aria-hidden="true">Infraestructura y obras civiles para distintos entornos y necesidades.</span>
+            <span class="area-panel-title" id="area-title-ingenieria-bim">Ingeniería, Consultoría y BIM</span>
+            <span class="area-panel-description" id="area-description-ingenieria-bim" aria-hidden="true">
+              <span>Diseño, análisis, asesoría especializada, gestión de proyectos, BIM y transformación digital.</span>
+            </span>
           </span>
         </button>
-        <button class="area-panel" type="button" aria-label="Minería" aria-expanded="false" aria-controls="area-description-mineria">
-          <img class="area-panel-image" src="assets/images/areas-mineria.webp" alt="" loading="lazy" decoding="async">
+        <button class="area-panel" type="button" aria-labelledby="area-title-construccion" aria-expanded="false" aria-controls="area-description-construccion">
+          <img class="area-panel-image" src="assets/images/areas-infraestructura-civil.webp" alt="" loading="lazy" decoding="async">
           <span class="area-panel-copy">
             <span class="area-panel-index" aria-hidden="true">02</span>
-            <span class="area-panel-title" role="heading" aria-level="3">Minería</span>
-            <span class="area-panel-description" id="area-description-mineria" aria-hidden="true">Atención técnica orientada a las necesidades de infraestructura del sector minero.</span>
+            <span class="area-panel-title" id="area-title-construccion">Construcción, Infraestructura y Mantenimiento</span>
+            <span class="area-panel-description" id="area-description-construccion" aria-hidden="true">
+              <span>Construcción, infraestructura vial, edificaciones, infraestructura industrial y minera, estaciones de servicio y mantenimiento de infraestructura y activos.</span>
+            </span>
           </span>
         </button>
-        <button class="area-panel" type="button" aria-label="Energía e hidrocarburos" aria-expanded="false" aria-controls="area-description-energia">
+        <button class="area-panel" type="button" aria-labelledby="area-title-energia" aria-expanded="false" aria-controls="area-description-energia">
           <img class="area-panel-image" src="assets/images/areas-energia.webp" alt="" loading="lazy" decoding="async">
           <span class="area-panel-copy">
             <span class="area-panel-index" aria-hidden="true">03</span>
-            <span class="area-panel-title" role="heading" aria-level="3">Energía e hidrocarburos</span>
-            <span class="area-panel-description" id="area-description-energia" aria-hidden="true">Infraestructura vinculada a instalaciones de energía e hidrocarburos.</span>
+            <span class="area-panel-title" id="area-title-energia">Electromecánica, Energía e Hidrocarburos</span>
+            <span class="area-panel-description" id="area-description-energia" aria-hidden="true">
+              <span>Diseño e integración de soluciones electromecánicas, energía e hidrocarburos.</span>
+            </span>
           </span>
         </button>
-        <button class="area-panel" type="button" aria-label="Industria" aria-expanded="false" aria-controls="area-description-industria">
-          <img class="area-panel-image" src="assets/images/areas-industria.webp" alt="" loading="lazy" decoding="async">
+        <button class="area-panel" type="button" aria-labelledby="area-title-sostenibilidad" aria-expanded="false" aria-controls="area-description-sostenibilidad">
+          <img class="area-panel-image" src="assets/images/seguridad-calidad-peru.png" alt="" loading="lazy" decoding="async">
           <span class="area-panel-copy">
             <span class="area-panel-index" aria-hidden="true">04</span>
-            <span class="area-panel-title" role="heading" aria-level="3">Industria</span>
-            <span class="area-panel-description" id="area-description-industria" aria-hidden="true">Ingeniería e infraestructura para entornos industriales.</span>
+            <span class="area-panel-title" id="area-title-sostenibilidad">Sostenibilidad y SSOMA</span>
+            <span class="area-panel-description" id="area-description-sostenibilidad" aria-hidden="true">
+              <span>Sostenibilidad, ingeniería ambiental, seguridad, salud ocupacional y medio ambiente.</span>
+            </span>
           </span>
         </button>
       </div>
@@ -510,8 +517,6 @@
               Correo electrónico
               <input type="email" name="correo" autocomplete="email" placeholder="nombre@correo.com" required>
             </label>
-          </div>
-          <div class="form-row">
             <label>
               Servicio de interés
               <select name="servicio" required>
@@ -535,12 +540,12 @@
                 <option>Mantenimiento o mejora</option>
               </select>
             </label>
+            <label>
+              Ubicación aproximada
+              <input type="text" name="ubicacion" placeholder="Ciudad, región o zona del proyecto">
+            </label>
           </div>
-          <label>
-            Ubicación aproximada
-            <input type="text" name="ubicacion" placeholder="Ciudad, región o zona del proyecto">
-          </label>
-          <label>
+          <label class="contact-message">
             Mensaje
             <textarea name="mensaje" rows="5" placeholder="Cuéntanos brevemente sobre tu proyecto" required></textarea>
           </label>
