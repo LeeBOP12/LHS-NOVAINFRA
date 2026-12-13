@@ -3,27 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="LHS NOVA INFRA - Ingeniería, consultoría, construcción e infraestructura sostenible.">
-  <title>LHS NOVA INFRA | Ingeniería, Consultoría y Construcción</title>
+  <meta name="description" content="Ingeniería, consultoría, BIM, construcción, mantenimiento y sostenibilidad. Conoce los servicios de LHS NOVA INFRA y solicita información.">
+  <title>LHS NOVA INFRA | Ingeniería, BIM y Construcción</title>
+  <link rel="canonical" href="https://leebop12.github.io/LHS-NOVAINFRA/">
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="16x16 32x32 48x48">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:site_name" content="LHS NOVA INFRA">
+  <meta property="og:title" content="LHS NOVA INFRA | Ingeniería, BIM y Construcción">
+  <meta property="og:description" content="Ingeniería, consultoría, BIM, construcción, mantenimiento y sostenibilidad. Conoce los servicios de LHS NOVA INFRA y solicita información.">
+  <meta property="og:url" content="https://leebop12.github.io/LHS-NOVAINFRA/">
+  <meta property="og:image" content="https://leebop12.github.io/LHS-NOVAINFRA/assets/images/compartir-lhs.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Imagen referencial de ingeniería e infraestructura">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#contenido">Ir al contenido principal</a>
   <header class="site-header">
     <a class="brand logo-card" href="#inicio" aria-label="Ir al inicio">
-      <img class="brand-symbol" src="assets/images/logo-lhs-symbol.png" alt="">
-      <img class="brand-wordmark" src="assets/images/logo-lhs-header-clean.png" alt="Logo LHS NOVA INFRA">
+      <img class="brand-symbol" src="assets/images/logo-lhs-symbol.webp" alt="">
+      <img class="brand-wordmark" src="assets/images/logo-lhs-header-clean.webp" alt="Logo LHS NOVA INFRA">
     </a>
 
-    <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+    <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-navigation">
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
     </button>
 
-    <nav class="site-nav" aria-label="Navegación principal">
+    <nav class="site-nav" id="site-navigation" aria-label="Navegación principal">
       <a href="#nosotros">Nosotros</a>
       <a href="#servicios">Servicios</a>
       <a href="#areas">Áreas</a>
@@ -32,9 +46,9 @@
     </nav>
   </header>
 
-  <main>
+  <main id="contenido" tabindex="-1">
     <section class="hero" id="inicio">
-      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/images/hero-peru-infraestructura.png">
+      <video class="hero-video" id="hero-video" muted loop playsinline preload="none" aria-hidden="true" poster="assets/images/hero-peru-infraestructura.webp">
         <source src="assets/videos/Video-Ingenieros caminando por OBRA.mp4" type="video/mp4">
       </video>
       <div class="hero-overlay"></div>
@@ -71,6 +85,7 @@
             <span>Modelado y coordinación digital del proyecto</span>
           </div>
         </div>
+        <button class="hero-motion-control" type="button" aria-controls="hero-video" hidden>Pausar video de fondo</button>
       </div>
     </section>
 
@@ -91,7 +106,7 @@
         </div>
 
         <figure class="about-image reveal">
-          <img src="assets/images/equipo-lhs-referencial.png" alt="Imagen referencial de un equipo de ingeniería coordinando un proyecto con BIM" width="1672" height="941" loading="lazy" decoding="async">
+          <img src="assets/images/equipo-lhs-referencial.webp" alt="Imagen referencial de un equipo de ingeniería coordinando un proyecto con BIM" width="1672" height="941" loading="lazy" decoding="async">
           <figcaption>Imagen referencial</figcaption>
         </figure>
       </div>
@@ -149,7 +164,7 @@
           <p class="process-active-stage" id="process-active-stage" aria-live="polite">Etapa seleccionada: Diagnóstico</p>
         </div>
         <figure class="process-image reveal">
-          <img src="assets/images/supervision-obra-peru.png" alt="Supervisión técnica de obra civil" loading="lazy" decoding="async">
+          <img src="assets/images/supervision-obra-peru.webp" alt="Supervisión técnica de obra civil" loading="lazy" decoding="async">
           <span class="scan-line" aria-hidden="true"></span>
         </figure>
       </div>
@@ -163,7 +178,7 @@
 
       <div class="services-interactive reveal" aria-label="Servicios destacados interactivos">
         <a class="service-card" href="servicio.html?servicio=consultoria" aria-label="Ver alcance de Ingeniería, consultoría y topografía">
-          <img src="assets/images/energia-hidrocarburos-peru.png" alt="Equipo técnico revisando planos y levantamiento en campo" loading="lazy" decoding="async">
+          <img src="assets/images/energia-hidrocarburos-peru.webp" alt="Equipo técnico revisando planos y levantamiento en campo" loading="lazy" decoding="async">
           <div>
             <div class="service-card-heading">
               <span class="service-icon" aria-hidden="true">
@@ -176,7 +191,7 @@
           </div>
         </a>
         <a class="service-card" href="servicio.html?servicio=bim" aria-label="Ver alcance de BIM, gestión y dirección de proyectos">
-          <img src="assets/images/bim-tecnologia-peru.png" alt="Equipo trabajando con modelos BIM" loading="lazy" decoding="async">
+          <img src="assets/images/bim-tecnologia-peru.webp" alt="Equipo trabajando con modelos BIM" loading="lazy" decoding="async">
           <div>
             <div class="service-card-heading">
               <span class="service-icon" aria-hidden="true">
@@ -189,7 +204,7 @@
           </div>
         </a>
         <a class="service-card" href="servicio.html?servicio=infraestructura" aria-label="Ver alcance de Diseño, construcción e infraestructura">
-          <img src="assets/images/diseno-construccion-peru.png" alt="Ingenieros revisando diseño y construcción" loading="lazy" decoding="async">
+          <img src="assets/images/diseno-construccion-peru.webp" alt="Ingenieros revisando diseño y construcción" loading="lazy" decoding="async">
           <div>
             <div class="service-card-heading">
               <span class="service-icon" aria-hidden="true">
@@ -202,7 +217,7 @@
           </div>
         </a>
         <a class="service-card" href="servicio.html?servicio=industria" aria-label="Ver alcance de Minería, hidrocarburos, energía e industria">
-          <img src="assets/images/mineria-industria-peru.png" alt="Infraestructura industrial y minera" loading="lazy" decoding="async">
+          <img src="assets/images/mineria-industria-peru.webp" alt="Infraestructura industrial y minera" loading="lazy" decoding="async">
           <div>
             <div class="service-card-heading">
               <span class="service-icon" aria-hidden="true">
@@ -215,7 +230,7 @@
           </div>
         </a>
         <a class="service-card" href="servicio.html?servicio=mantenimiento" aria-label="Ver alcance de Mantenimiento, suministro y equipamiento">
-          <img src="assets/images/electromecanica-mantenimiento-peru.png" alt="Mantenimiento electromecánico en infraestructura" loading="lazy" decoding="async">
+          <img src="assets/images/electromecanica-mantenimiento-peru.webp" alt="Mantenimiento electromecánico en infraestructura" loading="lazy" decoding="async">
           <div>
             <div class="service-card-heading">
               <span class="service-icon" aria-hidden="true">
@@ -228,7 +243,7 @@
           </div>
         </a>
         <a class="service-card" href="servicio.html?servicio=ambiental" aria-label="Ver alcance de Ingeniería ambiental, residuos y sostenibilidad">
-          <img src="assets/images/sostenibilidad-ambiental-peru.png" alt="Infraestructura con enfoque ambiental" loading="lazy" decoding="async">
+          <img src="assets/images/sostenibilidad-ambiental-peru.webp" alt="Infraestructura con enfoque ambiental" loading="lazy" decoding="async">
           <div>
             <div class="service-card-heading">
               <span class="service-icon" aria-hidden="true">
@@ -249,7 +264,7 @@
 
       <div class="areas-mosaic reveal">
         <button class="area-panel" type="button" aria-labelledby="area-title-ingenieria-bim" aria-expanded="false" aria-controls="area-description-ingenieria-bim">
-          <img class="area-panel-image" src="assets/images/nosotros-bim-coordinacion-peru.png" alt="" loading="lazy" decoding="async">
+          <img class="area-panel-image" src="assets/images/nosotros-bim-coordinacion-peru.webp" alt="" loading="lazy" decoding="async">
           <span class="area-panel-copy">
             <span class="area-panel-index" aria-hidden="true">01</span>
             <span class="area-panel-title" id="area-title-ingenieria-bim">Ingeniería, Consultoría y BIM</span>
@@ -279,7 +294,7 @@
           </span>
         </button>
         <button class="area-panel" type="button" aria-labelledby="area-title-sostenibilidad" aria-expanded="false" aria-controls="area-description-sostenibilidad">
-          <img class="area-panel-image" src="assets/images/seguridad-calidad-peru.png" alt="" loading="lazy" decoding="async">
+          <img class="area-panel-image" src="assets/images/seguridad-calidad-peru.webp" alt="" loading="lazy" decoding="async">
           <span class="area-panel-copy">
             <span class="area-panel-index" aria-hidden="true">04</span>
             <span class="area-panel-title" id="area-title-sostenibilidad">Sostenibilidad y SSOMA</span>
@@ -322,7 +337,7 @@
           </article>
           <article class="people-card">
             <div class="team-photo">
-              <img src="assets/images/gerente-general.png" alt="Fotografía del gerente general de LHS NovaInfra" loading="lazy" decoding="async">
+              <img src="assets/images/gerente-general.webp" alt="Fotografía del gerente general de LHS NovaInfra" loading="lazy" decoding="async">
             </div>
             <div class="people-card-body">
               <p class="eyebrow">Dirección</p>
@@ -503,19 +518,19 @@
           </div>
         </div>
 
-        <form class="contact-form contact-form-panel" data-email="proyectos@lhsnovainfra.com">
+        <form class="contact-form contact-form-panel" method="post" data-email="proyectos@lhsnovainfra.com" data-whatsapp="51918779144">
           <div class="form-row">
             <label>
               Nombre
-              <input type="text" name="nombre" placeholder="Tu nombre o empresa" required>
+              <input type="text" name="nombre" autocomplete="name" placeholder="Tu nombre o empresa" required>
             </label>
             <label>
               Teléfono
-              <input type="tel" name="telefono" inputmode="tel" autocomplete="tel" pattern="[+]?[0-9\s()-]{7,20}" title="Ingresa un teléfono válido, con código de país si corresponde." placeholder="+51 999 999 999" required>
+              <input type="tel" name="telefono" inputmode="tel" autocomplete="tel" pattern="\+?[\s\(\)\-]*(?:[0-9][\s\(\)\-]*){7,15}" maxlength="32" title="Ingresa entre 7 y 15 dígitos. Puedes incluir el código de país, espacios, guiones y paréntesis." placeholder="+51 999 999 999" required>
             </label>
             <label>
               Correo electrónico
-              <input type="email" name="correo" autocomplete="email" placeholder="nombre@correo.com" required>
+              <input type="email" name="correo" autocomplete="email" placeholder="nombre@correo.com">
             </label>
             <label>
               Servicio de interés
@@ -542,17 +557,17 @@
             </label>
             <label>
               Ubicación aproximada
-              <input type="text" name="ubicacion" placeholder="Ciudad, región o zona del proyecto">
+              <input type="text" name="ubicacion" placeholder="Ciudad, región o zona">
             </label>
           </div>
-          <label class="contact-message">
+          <label>
             Mensaje
-            <textarea name="mensaje" rows="5" placeholder="Cuéntanos brevemente sobre tu proyecto" required></textarea>
+            <textarea name="mensaje" rows="3" placeholder="Cuéntanos brevemente sobre tu proyecto" required></textarea>
           </label>
           <fieldset class="contact-channel">
             <legend>¿Cómo prefieres enviar tu consulta?</legend>
             <label class="channel-option">
-              <input type="radio" name="canal" value="whatsapp" checked>
+              <input type="radio" name="canal" value="whatsapp" checked required>
               <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.7a8.2 8.2 0 0 1-12.1 7.2L4 20l1.1-3.7A8.2 8.2 0 1 1 20 11.7Z"/><path d="M9 8.5c.4 2.7 2.2 4.5 5 5l1.1-1.1 2 1c-.3 1.3-1.1 2-2.4 2.1-3.5-.4-6.8-3.5-7.2-7 0-1.1.7-2.1 2-2.4l1 2L9 8.5Z"/></svg>WhatsApp</span>
             </label>
             <label class="channel-option">
@@ -560,9 +575,19 @@
               <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Correo electrónico</span>
             </label>
           </fieldset>
-          <button class="button primary form-button" type="submit"><span class="form-button-icon" aria-hidden="true"></span><span class="form-button-label">Continuar por WhatsApp</span></button>
-          <small class="form-channel-hint">Se abrirá WhatsApp con el mensaje listo para revisar y enviar.</small>
-          <small>Usaremos la información para responder tu consulta y coordinar el contacto.</small>
+          <div class="contact-privacy">
+            <p id="form-privacy-note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4v5c0 4.8-3.4 7.5-8 9-4.6-1.5-8-4.2-8-9V7z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Usaremos tus datos para responder y coordinar tu consulta. <a href="politica-de-privacidad.html" target="_blank" rel="noopener" aria-label="Política de privacidad (abre en otra pestaña)">Política de privacidad</a>.</span>
+            </p>
+            <label class="privacy-consent">
+              <input type="checkbox" name="consentimiento" value="aceptado" aria-describedby="form-privacy-note" required>
+              <span>Autorizo el uso de mis datos para atender esta consulta.</span>
+            </label>
+          </div>
+          <button class="button primary form-button" type="submit" aria-describedby="form-channel-hint" disabled><span class="form-button-icon" aria-hidden="true"></span><span class="form-button-label">Continuar por WhatsApp</span></button>
+          <small class="form-channel-hint" id="form-channel-hint" aria-live="polite">Se abrirá WhatsApp con el mensaje listo para revisar y enviar.</small>
+          <noscript><small>Activa JavaScript para preparar tu mensaje o usa los datos de contacto de esta sección.</small></noscript>
         </form>
       </div>
     </section>
@@ -615,7 +640,7 @@
     <div class="footer-accent" aria-hidden="true"></div>
     <div class="footer-grid">
       <div class="footer-brand">
-        <img class="footer-logo" src="assets/images/logo-lhs-sostenibilidad.png" alt="Logo LHS NOVA INFRA: ingeniería, consultoría, construcción, BIM y sostenibilidad" loading="lazy" decoding="async">
+        <img class="footer-logo" src="assets/images/logo-lhs-sostenibilidad.webp" alt="Logo LHS NOVA INFRA: ingeniería, consultoría, construcción, BIM y sostenibilidad" loading="lazy" decoding="async">
         <p>
           Ingeniería, consultoría, construcción e ingeniería ambiental para proyectos de infraestructura con enfoque técnico, seguro y sostenible.
         </p>
@@ -672,6 +697,7 @@
 
     <div class="footer-bottom">
       <small>© 2026 LHS NOVA INFRA. Todos los derechos reservados.</small>
+      <a class="footer-privacy-link" href="politica-de-privacidad.html">Política de privacidad</a>
       <small>Ingeniería con visión técnica, sostenible y confiable.</small>
     </div>
   </footer>

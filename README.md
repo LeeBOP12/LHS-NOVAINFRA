@@ -1,352 +1,113 @@
-# LHS NOVA INFRA - Sitio web corporativo
+# LHS NOVA INFRA
 
-Sitio web corporativo para LHS NOVA INFRA, desarrollado con HTML, CSS y JavaScript puro. La página principal reúne las secciones de la empresa y una página reutilizable muestra los detalles de cada servicio.
+Sitio corporativo estático de ingeniería, consultoría, BIM, construcción, mantenimiento y sostenibilidad. El proyecto usa HTML, CSS y JavaScript con módulos. Se puede servir directamente con GitHub Pages.
 
-No usa React, Angular, Vue, Bootstrap ni Tailwind. La idea es mantener una web clara, profesional, rápida y fácil de mantener.
+La URL pública usada para el SEO es [GitHub Pages](https://leebop12.github.io/LHS-NOVAINFRA/). Los cambios técnicos de este cierre se trabajan en la rama **mejora-visua-v1**.
 
-## Objetivo
+## Ejecutar en local
 
-Presentar la empresa, sus servicios, áreas principales, enfoque técnico, proyectos, equipo, clientes y canales de contacto.
+Ejecuta en la carpeta del proyecto:
 
-## Estructura actual
+~~~powershell
+python -m http.server 8000
+~~~
 
-```text
-LHS NOVAINFRA/
-├── index.html
-├── servicio.html
-├── README.md
-├── assets/
-│   ├── docs/
-│   │   └── brochure-lhs-novainfra-2026.pdf
-│   ├── icons/
-│   ├── images/
-│   └── videos/
-├── css/
-│   └── styles.css
-└── js/
-    ├── main.js
-    ├── service-detail.js
-    └── modules/
-        ├── navigation.js
-        └── service-modal.js
-```
+Abre [la página de inicio](http://localhost:8000/) o [un detalle de ejemplo](http://localhost:8000/servicio.html?servicio=consultoria). El servidor HTTP permite que el navegador cargue los módulos JavaScript.
 
-## Archivos principales
+## Estructura
 
-### `index.html`
+| Archivo o carpeta | Función |
+| --- | --- |
+| [index.html](index.html) | Portada, Nosotros, proceso, servicios, cuatro áreas, equipo, contacto, preguntas frecuentes y pie de página. |
+| [servicio.html](servicio.html) | Plantilla pública para las seis fichas de servicio. |
+| [politica-de-privacidad.html](politica-de-privacidad.html) | Borrador del aviso de privacidad, accesible desde Contacto y el pie de página. |
+| [css/styles.css](css/styles.css) | Identidad corporativa, diseño adaptable, estados de foco y preferencias de movimiento. |
+| [js/main.js](js/main.js) | Portada y animaciones, pestañas, proceso, paneles de áreas, carrusel de especialidades y contacto. |
+| [js/modules/navigation.js](js/modules/navigation.js) | Menú compartido, sección activa y cierre con Escape. |
+| [js/service-detail.js](js/service-detail.js) | Contenido, navegación interna, solicitud del servicio y metadatos de cada ficha. |
+| [js/modules/service-modal.js](js/modules/service-modal.js) | Catálogo central de servicios y sus actividades. El nombre del archivo se conserva del diseño anterior. |
+| [assets/](assets/) | Imágenes, símbolo y favicon, video y brochure PDF. |
+| [sitemap.xml](sitemap.xml) / [robots.txt](robots.txt) | URLs públicas y configuración de rastreo para la publicación. |
+| [netlify.toml](netlify.toml) / [scripts/preparar-netlify.mjs](scripts/preparar-netlify.mjs) | Compilación estática para Netlify con el dominio definitivo. |
 
-Contiene la estructura general de la web:
+## Contenido y mantenimiento
 
-- header y navegación;
-- hero;
-- nosotros;
-- preguntas tipo rompecabezas;
-- servicios;
-- áreas;
-- proyectos;
-- clientes;
-- equipo;
-- contacto;
-- footer.
+### Inicio y equipo
 
-Cada tarjeta de servicio enlaza a `servicio.html` con su clave en la dirección.
-
-### `servicio.html` y `js/service-detail.js`
-
-La página reutilizable muestra la imagen, descripción y categorías del servicio seleccionado. La navegación permite ir a cada categoría y regresar al listado o al formulario de contacto. Al solicitar un servicio, el formulario selecciona la opción correspondiente. La descripción para buscadores se actualiza con los datos existentes del servicio; aún depende de JavaScript.
-
-### `css/styles.css`
-
-Contiene el diseño visual:
-
-- colores corporativos;
-- layout responsive;
-- tarjetas;
-- carruseles;
-- página de detalles de servicios;
-- formulario;
-- footer;
-- animaciones;
-- estados hover y active.
-
-Por ahora no se dividio el CSS porque todavía es manejable y mantenerlo junto ayuda a controlar el diseño general.
-
-### `js/main.js`
-
-Es el punto de entrada principal del JavaScript.
-
-Controla:
-
-- menú responsive;
-- video del hero;
-- efectos al hacer scroll;
-- animaciones reveal;
-- carruseles;
-- puzzle de preguntas;
-- carrusel automático del equipo;
-- formulario que prepara un correo y ofrece WhatsApp como alternativa.
-
-El script en `index.html` se carga así:
-
-```html
-<script type="module" src="js/main.js"></script>
-```
-
-### Equipo y confianza
-
-La sección presenta una tarjeta por cargo con imágenes referenciales. El carrusel avanza lentamente y cuenta con controles para detenerlo o desplazarse; si el dispositivo solicita movimiento reducido, comienza pausado.
-
-Para actualizar un integrante, busca su cargo en `index.html` dentro de `#equipo`. Cuando el cliente proporcione su nombre y autorice la fotografía, agrega el nombre como `<p class="people-name">Nombre confirmado</p>` antes del cargo y actualiza el `src` y el texto alternativo de la imagen. Retira la etiqueta «Imagen referencial» solo cuando corresponda.
-
-### `js/modules/navigation.js`
-
-Controla el menú adaptable y la barra de navegación compartidos por ambas páginas.
-
-### `js/modules/service-modal.js`
-
-Conserva los datos de los servicios y los iconos de las categorías:
-
-- datos de cada servicio;
-- subtitulos y actividades internas;
-- iconos SVG de las categorías.
-
-## Detalles de servicios
-
-Se usa una sola página `servicio.html` para los seis servicios. Por ejemplo, `servicio.html?servicio=consultoria` muestra Ingeniería, consultoría y topografía. Si la clave no existe, la página ofrece volver al listado.
-
-El archivo `js/service-detail.js` lee la clave, selecciona la imagen y muestra las categorías e ítems definidos en `js/modules/service-modal.js`. El nombre de este último se conserva por compatibilidad con la estructura anterior.
-
-## Cómo agregar o editar un servicio
-
-Editar:
-
-```text
-js/modules/service-modal.js
-```
-
-Buscar:
-
-```js
-export const serviceDetails = { ... }
-```
-
-Cada servicio tiene está forma:
-
-```js
-consultoria: {
-  number: "01",
-  title: "Nombre del servicio",
-  text: "Descripcion general.",
-  groups: [
-    {
-      title: "Subtitulo",
-      items: [
-        "Actividad 1.",
-        "Actividad 2."
-      ]
-    }
-  ]
-}
-```
-
-La clave debe coincidir con el parámetro `servicio` del enlace de la tarjeta en `index.html` y con la imagen de `js/service-detail.js`.
-
-Ejemplo:
-
-```html
-<a class="service-card" href="servicio.html?servicio=consultoria">
-```
-
-Debe existir:
-
-```js
-consultoria: { ... }
-```
-
-## Cómo cambiar contenido frecuente
-
-### Cambiar imágenes
-
-Las imágenes están en:
-
-```text
-assets/images/
-```
-
-Si cambias el nombre de una imagen, también debes actualizar su ruta en `index.html` o `css/styles.css`.
-
-### Cambiar video del inicio
-
-Editar en `index.html`:
-
-```html
-<source src="assets/videos/Video-Ingenieros caminando por OBRA.mp4" type="video/mp4">
-```
-
-### Cambiar brochure
-
-Reemplazar:
-
-```text
-assets/docs/brochure-lhs-novainfra-2026.pdf
-```
-
-Si mantienes ese nombre, no necesitas cambiar rutas.
-
-### Destino del formulario de contacto
-
-El formulario prepara un correo dirigido a `proyectos@lhsnovainfra.com`. Al enviarlo, abre la aplicación de correo configurada en el dispositivo con los campos del formulario en el asunto y el mensaje. El visitante debe revisar el borrador y pulsar Enviar.
-
-El destinatario se define en `index.html`:
-
-```html
-<form class="contact-form contact-form-panel" data-email="proyectos@lhsnovainfra.com">
-```
-
-Esta solución funciona sin servidor. Para que la web envíe el formulario directamente sin abrir una aplicación de correo, se necesitaría conectar un servicio de formularios o un backend.
-
-### Cambiar redes sociales
-
-Facebook, Instagram y TikTok enlazan a las cuentas oficiales confirmadas. El botón flotante «Redes» despliega estos enlaces; WhatsApp conserva su propio acceso flotante y también aparece en el formulario. LinkedIn no se muestra hasta que la empresa comparta su URL oficial.
-
-Los enlaces se encuentran en `index.html` y `servicio.html`. Al agregar una red:
-
-- agrega su URL oficial en el botón flotante y en el footer de ambas páginas;
-- usa un ícono accesible y un nombre visible en el desplegable;
-- no agregues redes que todavía no estén confirmadas.
-
-## Decisiones técnicas
-
-### Organización de los servicios
-
-La información de los seis servicios está en un solo módulo. La página de detalles reutiliza esos datos y muestra solo las actividades disponibles; los servicios que aún tienen 15 ítems se completarán cuando el cliente entregue los restantes.
-
-`index.html` conserva las secciones principales y `servicio.html` ofrece una vista más amplia para leer cada servicio. La misma página sirve para los seis, sin duplicar su contenido.
-
-### Por qué no se dividio `styles.css`
-
-El CSS es grande, pero aun se entiende como un sistema visual completo. Por ahora es mejor mantenerlo centralizado.
-
-## Publicación en internet
-
-La estructura funciona correctamente en HTTPS y hosting estático.
-
-Compatible con:
-
-- GitHub Pages;
-- Netlify;
-- Vercel;
-- hosting tradicional;
-- cualquier servidor que publique archivos estáticos.
-
-Importante:
-
-- subir `index.html`, `servicio.html`, `css/`, `js/` y `assets/`;
-- conservar las rutas relativas;
-- publicar desde la raíz del proyecto;
-- probar con Live Server o servidor local, no solo con doble clic al HTML.
-
-## Datos confirmados por el cliente
-
-- WhatsApp: `+51 918 779 144`.
-- Teléfono: `+51 910 326 494`.
-- Correos: `lhsnovainfra@gmail.com` y `proyectos@lhsnovainfra.com`.
-- Dirección: Cal. 6, Mza. C, Lote 5, Alameda 1, Lurigancho, Lima.
-- RUC: `20616696336`.
-- Facebook: `https://www.facebook.com/share/1KS5e29gyu/`.
-- Instagram: `https://www.instagram.com/proyectos.novainfra/`.
-
-## Datos que faltan pedir al cliente
-
-Estos datos reemplazan placeholders o información provisional de la web.
-
-### Identidad y marca
-
-- Confirmar si el logo y la paleta actual son los definitivos: azul `#002B45`, verde `#2E7D32` y blanco `#FFFFFF`.
-- Confirmar si el nombre se escribe siempre como `LHS NOVA INFRA` o `LHS NOVAINFRA`.
-- Favicon o isotipo para la pestaña del navegador.
-
-### Contacto real
-
-- Confirmar el horario provisional: lunes a viernes, de 9:00 a. m. a 6:00 p. m.
-- Persona o área que recibirá los mensajes del formulario.
-
-### Redes sociales
-
-- URL oficial de LinkedIn y confirmar si se publicará.
-- Confirmar que Facebook e Instagram se pueden mostrar públicamente.
-- Confirmar las redes adicionales que sí usarán, si las hubiera.
-
-### Clientes y proyectos
-
-- Logos reales de clientes o aliados autorizados para publicación.
-- Fotos reales de obras, supervisión, equipo, maquinaria o campo.
-- Nombres de proyectos que sí se puedan mencionar.
-- Breve descripción de cada proyecto: ubicación, servicio realizado y resultado.
-- Confirmar si se deben ocultar clientes o proyectos por confidencialidad.
-
-### Equipo
-
-- Fotos reales de gerentes, ingenieros o responsables principales.
-- Nombre, cargo y una frase corta por persona.
-- Confirmar si quieren mostrar personas reales o solo equipo general.
+- Misión, Visión y Enfoque se exploran con pestañas. Las áreas aprobadas se muestran en un mosaico que se activa con el cursor, teclado o toque.
+- Dirección muestra tres tarjetas fijas. Nuestro equipo muestra siete tarjetas con retrato en un carrusel con flechas y control de pausa.
+- Las preguntas frecuentes presentan respuestas visibles en tarjetas.
+- El brochure vigente en la web se sirve desde [assets/docs/brochure-lhs-novainfra-2026.pdf](assets/docs/brochure-lhs-novainfra-2026.pdf).
+- Facebook, Instagram y TikTok están enlazados en el pie de página y en el acceso flotante. WhatsApp conserva su acceso independiente al formulario.
 
 ### Servicios
 
-- Confirmar lista final de servicios.
-- Actividades específicas que quieren ofrecer en cada servicio.
-- Servicios más importantes para poner primero.
-- Servicios que todavía no quieren publicar.
+Las tarjetas enlazan a servicio.html con un parámetro de consulta. Para editar una ficha, actualiza serviceDetails en [js/modules/service-modal.js](js/modules/service-modal.js).
 
-### Documentos y publicación
+| Clave | Ficha | Actividades |
+| --- | --- | ---: |
+| consultoria | Ingeniería, consultoría y topografía | 30 |
+| bim | BIM, gestión y dirección de proyectos | 30 |
+| infraestructura | Diseño, construcción e infraestructura | 30 |
+| industria | Minería, hidrocarburos, energía e industria | 30 |
+| mantenimiento | Mantenimiento, suministro y equipamiento | 15 |
+| ambiental | Ingeniería ambiental, residuos y sostenibilidad | 15 |
 
-- Mantener actualizado el brochure PDF de 2026 cuando el cliente entregue una nueva versión.
-- Dominio deseado, por ejemplo `lhsnovainfra.com`.
-- Hosting elegido o presupuesto para hosting.
-- Confirmar si desean correo corporativo con dominio propio.
-- Confirmar textos legales básicos: privacidad, uso de datos y copyright.
+Si se agrega un servicio, actualiza sus enlaces, la opción del formulario, el catálogo, el mapa de imágenes de la ficha y el sitemap. Cada ficha conserva su propia URL y sus anclas de categorías.
 
-## Pendientes recomendados
+### Contacto
 
-### Prioridad alta
+- Siempre se solicitan nombre o empresa, servicio de interés y mensaje. La etapa y la ubicación son opcionales.
+- **WhatsApp** viene seleccionado y requiere teléfono. **Correo** requiere una dirección de correo válida. Si se completa el dato opcional del otro canal, también se valida. Cambiar de canal conserva los valores.
+- El enlace de WhatsApp abre un borrador mediante wa.me. El enlace de correo prepara un borrador mediante mailto. El visitante revisa y envía el mensaje desde su aplicación.
+- Ambos canales requieren marcar la autorización de privacidad. El enlace al aviso se abre en otra pestaña y deja los campos intactos en la página original.
+- El sitio carece de un servidor de formulario y de almacenamiento de consultas. Tampoco registra una copia de la selección de la casilla. Los destinos se editan en los atributos data-email y data-whatsapp del formulario y se mantienen alineados con los enlaces de contacto visibles.
+- La ficha enlaza al formulario con la misma clave del servicio. Por ejemplo, index.html?servicio=bim#contacto preselecciona BIM.
 
-- Confirmar LinkedIn, horario y responsable de atender mensajes.
-- Reemplazar clientes placeholder por logos reales.
-- Reemplazar imágenes referenciales por fotos reales cuando existan.
-- Confirmar los cargos de dirección de la web frente al organigrama del brochure.
+## Medios y accesibilidad
 
-### Prioridad media
+| Recurso | Antes | Después | Reducción |
+| --- | ---: | ---: | ---: |
+| 15 imágenes en uso convertidas a WebP | 27,16 MB | 3,07 MB | 88,7 % |
+| Video de portada | 10,62 MB | 5,35 MB | 49,7 % |
 
-- Optimizar imágenes pesadas a `.webp`.
-- Preparar favicon oficial.
-- Agregar Open Graph cuando exista dominio final.
+Las imágenes conservan su resolución. Los logotipos convertidos usan WebP sin pérdida. El video conserva sus ocho segundos, 1280 × 720 px, 24 fps y el formato MP4 con H.264. Se agregó una imagen de 1200 × 630 px para compartir y un favicon generado a partir del símbolo corporativo original.
 
-### Prioridad baja
+La navegación incluye un enlace para saltar al contenido, estados visibles de foco y controles con teclado. Con movimiento reducido, el video queda pausado y se muestra la imagen de portada. Las animaciones también se reducen en tarjetas y en el carrusel.
 
-- Dividir CSS si el proyecto crece más.
-- Crear más módulos JS solo si aparecen nuevas funciones grandes.
-- Evaluar páginas adicionales solo cuando el contenido lo justifique.
+## SEO y publicación
 
-## Validación rápida
+- Inicio incluye URL canónica, título, descripción y metadatos Open Graph en el HTML. Cada ficha válida añade su título, descripción y URL canónica al renderizarse con JavaScript.
+- El sitemap contiene inicio y las seis URLs de servicio. Las fichas sin clave o con una clave inválida muestran un mensaje de salida y añaden noindex.
+- Los rastreadores que no ejecutan JavaScript reciben metadatos genéricos de Servicios. Tras publicar, revisa una ficha renderizada en la herramienta de inspección de Search Console. Si las fichas presentan problemas de indexación o requieren vistas previas individuales, la evolución sugerida es prerenderizar sus seis URLs desde el mismo catálogo. [Google Search Central sobre JavaScript](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
+- En GitHub Pages el proyecto vive en una subcarpeta. Los buscadores consultan robots.txt en la raíz del host, no en la subcarpeta del repositorio. Envía el sitemap directamente desde Search Console o incorpora la referencia al robots.txt del host si puedes administrarlo. La compilación de Netlify genera el robots.txt para la raíz del dominio propio y actualiza las URLs absolutas de los HTML, js/service-detail.js y sitemap.xml. [Ubicación del robots.txt](https://developers.google.com/crawling/docs/robots-txt/create-robots-txt)
+- El despliegue sigue la rama configurada en GitHub Pages. Los cambios de una rama local se reflejan en la URL pública cuando se publican en la fuente configurada.
 
-```bash
-node --check js/main.js
-node --check js/modules/service-modal.js
-node --check js/service-detail.js
-```
+## Preparar Netlify y el dominio
 
-## Git
+Ejecuta `node scripts/preparar-netlify.mjs` para generar la salida estática en dist/. Los archivos de origen conservan las referencias a GitHub Pages. La salida de Netlify usa https://lhsnovainfra.com/ para las URL canónicas, Open Graph, el sitemap y el robots.txt. Las vistas previas y despliegues de rama de Netlify incluyen noindex en sus páginas HTML.
 
-```bash
-git status
-git add .
-git commit -m "Mejora los detalles de servicios"
-```
+Antes de poner en producción la web:
 
-## Avance de esta rama
+1. Conecta el repositorio a Netlify y selecciona la rama autorizada para publicar. La compilación y la carpeta pública se toman de netlify.toml. No se requiere instalar paquetes.
+2. Cuando se apruebe el aviso, sustituye los datos pendientes, retira su marca de borrador y su noindex, y añade su URL al sitemap.
+3. Añade lhsnovainfra.com en la configuración de dominio de Netlify. Con autorización, aplica en GoDaddy solo los registros web que indique Netlify. Conserva los registros del correo de Microsoft 365, incluidos MX, los registros TXT de autenticación y los CNAME de correo que estén configurados. [Dominios con DNS externo en Netlify](https://docs.netlify.com/manage/domains/configure-domains/configure-external-dns/)
+4. Comprueba HTTPS, el dominio primario y las redirecciones. Envía el sitemap del dominio definitivo a Search Console y revisa una ficha de servicio renderizada.
 
-**Objetivo:** Aplicar las observaciones más recientes del cliente.
+### Privacidad y servicios externos
 
-**Avance:** Se sustituyó el rompecabezas por tarjetas interactivas, se ajustó el contenido indicado para servicios, y se mejoraron la navegación, los iconos y las imágenes del equipo. Se incorporaron dos ondas al botón flotante de WhatsApp y dos anillos estáticos cuando se solicita movimiento reducido. Se añadieron fotografías de integrantes, se organizó Dirección en tres tarjetas fijas y el carrusel quedó dedicado a las 16 especialidades. Los footers usan el logo actualizado con sostenibilidad y contorno blanco; se retiraron tres logos antiguos sin referencias.
+El sitio carga Poppins mediante Google Fonts y ofrece enlaces externos a WhatsApp y redes sociales. El correo se prepara en la aplicación del visitante. La inspección del código no mostró cookies propias, scripts de analítica ni almacenamiento local de consultas. El borrador distingue estos servicios de la información que la empresa recibe cuando el visitante contacta.
 
-**Commits destacados:** bbe3b36, 177d15a.
+## Comprobación antes de publicar
+
+1. Abre el inicio y una ficha de servicio en móvil y escritorio. Recorre el menú, las pestañas y los paneles de áreas con Tab, Enter y Escape.
+2. Desde cada ficha, pulsa Solicitar este servicio y comprueba la opción preseleccionada. Verifica los requisitos de WhatsApp y correo, el rechazo del formulario con la casilla desmarcada y la conservación de los campos al abrir la política en otra pestaña.
+3. Prueba el control de pausa del video y activa movimiento reducido para comprobar la portada estática. Revisa la consola y las solicitudes de red del navegador.
+4. Tras el despliegue, abre sitemap.xml y revisa el rastreo de una ficha válida. Confirma la recepción de una consulta con el equipo responsable.
+
+## Pendientes de aprobación
+
+- Completar las 15 actividades faltantes de Mantenimiento y las 15 de Ingeniería ambiental.
+- Confirmar quién ocupa Jefe de Proyectos: comparte la fotografía publicada en Gerencia de proyecto.
+- Confirmar los canales, el horario de atención y la persona responsable de recibir consultas. Probar la recepción con esa persona.
+- Aprobar el aviso y confirmar razón social y domicilio, canal para ejercer derechos, conservación, medidas aplicadas, proveedores, transferencias y registro del banco de datos si corresponde.

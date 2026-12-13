@@ -3,25 +3,45 @@ import { serviceDetails, createServiceGroupIcon } from "./modules/service-modal.
 
 // Las claves coinciden con los enlaces de las tarjetas en index.html.
 const serviceImages = {
-  consultoria: "assets/images/energia-hidrocarburos-peru.png",
-  bim: "assets/images/bim-tecnologia-peru.png",
-  infraestructura: "assets/images/diseno-construccion-peru.png",
-  industria: "assets/images/mineria-industria-peru.png",
-  mantenimiento: "assets/images/electromecanica-mantenimiento-peru.png",
-  ambiental: "assets/images/sostenibilidad-ambiental-peru.png",
+  consultoria: "assets/images/energia-hidrocarburos-peru.webp",
+  bim: "assets/images/bim-tecnologia-peru.webp",
+  infraestructura: "assets/images/diseno-construccion-peru.webp",
+  industria: "assets/images/mineria-industria-peru.webp",
+  mantenimiento: "assets/images/electromecanica-mantenimiento-peru.webp",
+  ambiental: "assets/images/sostenibilidad-ambiental-peru.webp",
 };
 
 const serviceKey = new URLSearchParams(window.location.search).get("servicio");
 const service = Object.hasOwn(serviceDetails, serviceKey) ? serviceDetails[serviceKey] : null;
+const publicBase = "https://leebop12.github.io/LHS-NOVAINFRA/";
 const content = document.querySelector("#service-page-content");
 const error = document.querySelector("#service-page-error");
 
+function setSocialMeta(property, value) {
+  const tag = document.querySelector(`meta[property="${property}"]`) || document.createElement("meta");
+  tag.setAttribute("property", property);
+  tag.content = value;
+  if (!tag.isConnected) document.head.appendChild(tag);
+}
+
 if (!service) {
   error.hidden = false;
+  const robots = document.createElement("meta");
+  robots.name = "robots";
+  robots.content = "noindex";
+  document.head.appendChild(robots);
 } else {
   document.title = `${service.title} | LHS NovaInfra`;
   document.querySelector('meta[name="description"]').content = `${service.title}. ${service.text}`;
   const contactParams = new URLSearchParams({ servicio: serviceKey });
+  const publicUrl = new URL(`servicio.html?${contactParams}`, publicBase).href;
+  const canonical = document.createElement("link");
+  canonical.rel = "canonical";
+  canonical.href = publicUrl;
+  document.head.appendChild(canonical);
+  setSocialMeta("og:title", document.title);
+  setSocialMeta("og:description", service.text);
+  setSocialMeta("og:url", publicUrl);
   document.querySelectorAll("[data-service-contact]").forEach((link) => {
     link.href = `index.html?${contactParams}#contacto`;
   });

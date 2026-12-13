@@ -3,20 +3,32 @@ const siteNav = document.querySelector(".site-nav");
 const siteHeader = document.querySelector(".site-header");
 
 if (navToggle && siteNav) {
-  navToggle.addEventListener("click", () => {
-    const isOpen = siteNav.classList.toggle("is-open");
-    navToggle.setAttribute("aria-expanded", String(isOpen));
-    navToggle.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
-  });
+  function setMenuOpen(open) {
+    siteNav.classList.toggle("is-open", open);
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  }
 
+  navToggle.addEventListener("click", () => setMenuOpen(!siteNav.classList.contains("is-open")));
   siteNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      siteNav.classList.remove("is-open");
-      navToggle.setAttribute("aria-expanded", "false");
-      navToggle.setAttribute("aria-label", "Abrir menú");
-    });
+    link.addEventListener("click", () => setMenuOpen(false));
   });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !siteNav.classList.contains("is-open")) return;
+    setMenuOpen(false);
+    navToggle.focus();
+  });
+  window.matchMedia("(max-width: 900px)").addEventListener("change", () => setMenuOpen(false));
 }
+
+document.querySelectorAll(".social-dropdown").forEach((menu) => {
+  menu.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !menu.open) return;
+    event.stopPropagation();
+    menu.open = false;
+    menu.querySelector("summary").focus();
+  });
+});
 
 function updateHeader() {
   siteHeader?.classList.toggle("is-scrolled", window.scrollY > 45);

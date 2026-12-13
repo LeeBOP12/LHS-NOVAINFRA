@@ -1,61 +1,69 @@
 import "./modules/navigation.js";
 
-const hero = document.querySelector(".hero");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const heroContent = document.querySelector(".hero-content");
 const heroVideo = document.querySelector(".hero-video");
+const motionControl = document.querySelector(".hero-motion-control");
 
-function playHeroVideo() {
-  if (!heroVideo) return;
+if (heroVideo && motionControl) {
+  let userPaused = false;
 
-  heroVideo.muted = true;
-  heroVideo.play().catch(() => {
-    heroVideo.setAttribute("controls", "");
+  function updateVideo() {
+    motionControl.hidden = reduceMotion.matches;
+    if (reduceMotion.matches || userPaused || document.hidden) {
+      heroVideo.pause();
+    } else {
+      heroVideo.play().catch(() => {});
+    }
+  }
+
+  function updateVideoControl() {
+    motionControl.textContent = heroVideo.paused ? "Reproducir video de fondo" : "Pausar video de fondo";
+  }
+
+  heroVideo.addEventListener("play", updateVideoControl);
+  heroVideo.addEventListener("pause", updateVideoControl);
+  motionControl.addEventListener("click", () => {
+    userPaused = !heroVideo.paused;
+    updateVideo();
   });
+  document.addEventListener("visibilitychange", updateVideo);
+  reduceMotion.addEventListener("change", updateVideo);
+  updateVideoControl();
+  updateVideo();
 }
-playHeroVideo();
-window.addEventListener("load", playHeroVideo);
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) playHeroVideo();
-});
-document.addEventListener("click", playHeroVideo, { once: true });
 
 function updateScrollEffects() {
-  const scrollTop = window.scrollY;
-  const progress = Math.min(scrollTop / 420, 1);
-
-  if (heroContent) {
-    const scale = 1 - progress * 0.05;
-    const move = progress * -24;
-    const opacity = 1 - progress * 0.18;
-    heroContent.style.transform = `translateY(${move}px) scale(${scale})`;
-    heroContent.style.opacity = opacity.toFixed(2);
+  if (!heroContent) return;
+  if (reduceMotion.matches) {
+    heroContent.style.removeProperty("transform");
+    heroContent.style.removeProperty("opacity");
+    return;
   }
 
-  if (hero) {
-    hero.style.backgroundPosition = `center ${progress * 32}px`;
-  }
+  const progress = Math.min(window.scrollY / 420, 1);
+  const scale = 1 - progress * 0.05;
+  const move = progress * -24;
+  heroContent.style.transform = `translateY(${move}px) scale(${scale})`;
+  heroContent.style.opacity = (1 - progress * 0.18).toFixed(2);
 }
 
 window.addEventListener("scroll", updateScrollEffects, { passive: true });
+reduceMotion.addEventListener("change", updateScrollEffects);
 updateScrollEffects();
 
-const revealItems = document.querySelectorAll(".reveal");
-
-const revealObserver = new IntersectionObserver(
-  (entries) => {
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("motion-ready");
+  const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      }
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      revealObserver.unobserve(entry.target);
     });
-  },
-  { threshold: 0.16 }
-);
+  }, { threshold: 0.16 });
 
-revealItems.forEach((item) => revealObserver.observe(item));
-
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  document.querySelectorAll(".reveal").forEach((item) => revealObserver.observe(item));
+}
 
 const missionTabList = document.querySelector(".mission-tab-list");
 if (missionTabList) {
@@ -141,15 +149,20 @@ if (areasMosaic) {
     });
 
     panel.addEventListener("click", (event) => {
-      const keyboardActivation = event.detail === 0;
-      if (finePointer.matches && !keyboardActivation) return;
+      const pointerType = event.pointerType || (event.detail > 0 ? "mouse" : "");
+      if (finePointer.matches && pointerType === "mouse") return;
 
-      const expanded = panel.dataset.pinned === "true"
-        ? false
-        : !panel.classList.contains("is-active");
+      const expanded = panel.dataset.pinned !== "true";
       closeOtherAreas(panel);
       panel.dataset.pinned = String(expanded);
       setAreaExpanded(panel, expanded);
+    });
+
+    panel.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !panel.classList.contains("is-active")) return;
+      event.stopPropagation();
+      panel.dataset.pinned = "false";
+      setAreaExpanded(panel, false);
     });
 
     panel.addEventListener("blur", () => {
@@ -319,9 +332,12 @@ if (contactForm) {
   const matchedOption = Array.from(serviceSelect.options).find((option) => option.dataset.service === requestedService);
   if (requestedService && matchedOption) matchedOption.selected = true;
 
+  const submitButton = contactForm.querySelector('[type="submit"]');
   const channelInputs = contactForm.querySelectorAll('[name="canal"]');
   const phoneInput = contactForm.elements.telefono;
   const emailInput = contactForm.elements.correo;
+  const nameInput = contactForm.elements.nombre;
+  const messageInput = contactForm.elements.mensaje;
   const buttonLabel = contactForm.querySelector(".form-button-label");
   const buttonIcon = contactForm.querySelector(".form-button-icon");
   const channelHint = contactForm.querySelector(".form-channel-hint");
@@ -341,19 +357,33 @@ if (contactForm) {
   channelInputs.forEach((input) => input.addEventListener("change", updateChannel));
   updateChannel();
 
+  const requiredTextFields = [
+    [nameInput, "Ingresa tu nombre o el de tu empresa."],
+    [messageInput, "Escribe un mensaje para continuar."],
+  ];
+  requiredTextFields.forEach(([input]) => {
+    input.addEventListener("input", () => input.setCustomValidity(""));
+  });
+
   contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
+    requiredTextFields.forEach(([input, feedback]) => {
+      input.setCustomValidity(input.value.trim() ? "" : feedback);
+    });
+    if (!contactForm.reportValidity()) return;
+
     const formData = new FormData(contactForm);
-    const emailRecipient = contactForm.dataset.email || "proyectos@lhsnovainfra.com";
+    const channel = formData.get("canal");
+    const emailRecipient = contactForm.dataset.email;
     const telefono = String(formData.get("telefono") || "").trim();
     const correo = String(formData.get("correo") || "").trim();
     const ubicacion = String(formData.get("ubicacion") || "").trim();
     const etapa = String(formData.get("etapa") || "").trim();
     const messageLines = [
-      "Consulta enviada desde la web de LHS NOVA INFRA.",
+      "Consulta desde la web de LHS NOVA INFRA.",
       "",
-      `Nombre: ${formData.get("nombre")}`,
+      `Nombre: ${nameInput.value.trim()}`,
     ];
 
     if (telefono) messageLines.push(`Teléfono: ${telefono}`);
@@ -367,14 +397,15 @@ if (contactForm) {
       messageLines.push(`Ubicación aproximada: ${ubicacion}`);
     }
 
-    messageLines.push(`Mensaje: ${formData.get("mensaje")}`);
+    messageLines.push(`Mensaje: ${messageInput.value.trim()}`);
 
-    const body = messageLines.join("\n");
-    if (formData.get("canal") === "whatsapp") {
-      window.open(`https://wa.me/51918779144?text=${encodeURIComponent(body)}`, "_blank", "noopener,noreferrer");
+    const body = messageLines.join(channel === "correo" ? "\r\n" : "\n");
+    if (channel === "whatsapp") {
+      window.open(`https://wa.me/${contactForm.dataset.whatsapp}?text=${encodeURIComponent(body)}`, "_blank", "noopener,noreferrer");
     } else {
-      const subject = `Consulta web LHS NovaInfra | ${formData.get("nombre")}`;
+      const subject = `Consulta web LHS NovaInfra | ${nameInput.value.trim()}`;
       window.location.href = `mailto:${emailRecipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
   });
+  submitButton.disabled = false;
 }
