@@ -2803,6 +2803,65 @@ h3 {
   }
 }
 
+@media (max-width: 1279px) {
+  .has-floating-shortcuts {
+    --floating-inset: 12px;
+    --floating-whatsapp-size: 52px;
+    --floating-clearance: 84px;
+  }
+
+  .has-floating-shortcuts :is(.hero, main > .section, .service-page-hero-content, .service-page-layout, .service-page-contact, .service-page-error, .site-footer) {
+    padding-inline-end: max(var(--page-gutter), var(--floating-clearance));
+  }
+
+  .has-floating-shortcuts .floating-socials {
+    right: var(--floating-inset);
+    left: auto;
+    width: 48px;
+    height: 48px;
+  }
+
+  .has-floating-shortcuts :is(.social-dropdown, .social-menu-toggle, .social-dropdown-link) {
+    width: 48px;
+    height: 48px;
+  }
+
+  .has-floating-shortcuts .social-dropdown-panel {
+    right: 0;
+    left: auto;
+  }
+
+  .has-floating-shortcuts .social-dropdown-link span {
+    right: calc(100% + 10px);
+    left: auto;
+  }
+
+  .has-floating-shortcuts .whatsapp-float {
+    right: var(--floating-inset);
+    bottom: var(--floating-inset);
+    width: var(--floating-whatsapp-size);
+    height: var(--floating-whatsapp-size);
+  }
+}
+
+@media (max-width: 560px) {
+  .has-floating-shortcuts {
+    --floating-whatsapp-size: 48px;
+    --floating-clearance: 72px;
+  }
+
+  .has-floating-shortcuts .floating-socials {
+    top: auto;
+    bottom: calc(var(--floating-inset) + var(--floating-whatsapp-size) + 16px);
+  }
+}
+
+@media (max-width: 900px) {
+  .has-floating-shortcuts:has(.site-nav.is-open) :is(.floating-socials, .whatsapp-float) {
+    display: none;
+  }
+}
+
 @media (max-height: 780px) and (min-width: 901px) {
   .site-header {
     min-height: 78px;
