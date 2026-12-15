@@ -61,13 +61,13 @@ if (heroVideo && motionControl) {
 }
 
 let scrollFrame = 0;
-let previousProgress = -1;
+let previousProgress = 0;
 
 function updateScrollEffects() {
   scrollFrame = 0;
   if (!heroContent) return;
   if (reduceMotion.matches) {
-    previousProgress = -1;
+    previousProgress = 0;
     heroContent.style.removeProperty("transform");
     heroContent.style.removeProperty("opacity");
     return;
@@ -83,27 +83,27 @@ function updateScrollEffects() {
 }
 
 function scheduleScrollEffects() {
+  if (reduceMotion.matches || (previousProgress === 1 && window.scrollY >= 420)) return;
   if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollEffects);
 }
 window.addEventListener("scroll", scheduleScrollEffects, { passive: true });
-reduceMotion.addEventListener("change", scheduleScrollEffects);
+reduceMotion.addEventListener("change", updateScrollEffects);
 updateScrollEffects();
 
 const scanLine = document.querySelector(".scan-line");
 if ("IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("is-visible");
-      revealObserver.unobserve(entry.target);
-    });
+    for (const { target, isIntersecting, boundingClientRect, rootBounds } of entries) {
+      if (isIntersecting || boundingClientRect.top < (rootBounds?.bottom ?? window.innerHeight)) {
+        target.classList.add("is-visible");
+        revealObserver.unobserve(target);
+      } else {
+        target.classList.add("reveal-pending");
+      }
+    }
   }, { threshold: 0.16 });
 
-  document.querySelectorAll(".reveal").forEach((item) => {
-    if (item.getBoundingClientRect().top < window.innerHeight) return;
-    item.classList.add("reveal-pending");
-    revealObserver.observe(item);
-  });
+  document.querySelectorAll(".reveal").forEach((item) => revealObserver.observe(item));
   if (scanLine) {
     new IntersectionObserver(([entry]) => {
       scanLine.classList.toggle("is-visible", entry.isIntersecting);
@@ -168,6 +168,7 @@ if (areasMosaic) {
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
   function setAreaExpanded(panel, expanded) {
+    if (panel.getAttribute("aria-expanded") === String(expanded)) return;
     panel.classList.toggle("is-active", expanded);
     panel.setAttribute("aria-expanded", String(expanded));
     const description = panel.querySelector(".area-panel-description");
@@ -234,13 +235,7 @@ if (peopleCarousel) {
   const next = controls.querySelector(".people-next");
   const pause = document.querySelector(".people-pause");
   const filters = document.querySelector(".people-filters");
-  const copies = cards.map((card) => {
-    const copy = card.cloneNode(true);
-    copy.setAttribute("aria-hidden", "true");
-    copy.setAttribute("inert", "");
-    track.appendChild(copy);
-    return copy;
-  });
+  let firstCopy;
   let paused = reduceMotion.matches;
   let userPaused = false;
   let inView = !("IntersectionObserver" in window);
@@ -254,14 +249,14 @@ if (peopleCarousel) {
   let frame = 0;
 
   function measureLoop() {
-    if (specialtyGroup.hidden || !cards.length) {
+    if (specialtyGroup.hidden || !firstCopy) {
       loopDistance = 0;
       syncTicker();
       return;
     }
     const previousDistance = loopDistance;
     const previousPosition = peopleCarousel.scrollLeft;
-    loopDistance = copies[0].offsetLeft - cards[0].offsetLeft;
+    loopDistance = firstCopy.offsetLeft - cards[0].offsetLeft;
     if (previousDistance && loopDistance && previousDistance !== loopDistance) {
       const progress = (previousPosition % previousDistance) / previousDistance;
       peopleCarousel.scrollLeft = progress * loopDistance;
@@ -318,6 +313,16 @@ if (peopleCarousel) {
     });
     directionGroup.hidden = selected.dataset.group !== "dirección";
     specialtyGroup.hidden = selected.dataset.group !== "nuestro equipo";
+    if (!specialtyGroup.hidden && !firstCopy && cards.length) {
+      const copies = cards.map((card) => {
+        const copy = card.cloneNode(true);
+        copy.setAttribute("aria-hidden", "true");
+        copy.setAttribute("inert", "");
+        return copy;
+      });
+      [firstCopy] = copies;
+      track.append(...copies);
+    }
     pause.hidden = specialtyGroup.hidden;
     peopleCarousel.scrollLeft = 0;
     position = 0;

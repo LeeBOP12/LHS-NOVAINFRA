@@ -54,17 +54,18 @@ const sectionLinks = Array.from(document.querySelectorAll('.site-nav a[href^="#"
 
 if ("IntersectionObserver" in window && sectionLinks.length) {
   const linksBySection = new Map(sectionLinks.map(({ link, section }) => [section, link]));
+  let activeLink;
   const sectionObserver = new IntersectionObserver((entries) => {
     const visibleSections = entries.filter((entry) => entry.isIntersecting);
     if (!visibleSections.length) return;
     const current = visibleSections.reduce((closest, entry) =>
       Math.abs(entry.boundingClientRect.top) < Math.abs(closest.boundingClientRect.top) ? entry : closest
     );
-    sectionLinks.forEach(({ link }) => {
-      link.classList.remove("is-active");
-      link.removeAttribute("aria-current");
-    });
-    const activeLink = linksBySection.get(current.target);
+    const nextLink = linksBySection.get(current.target);
+    if (nextLink === activeLink) return;
+    activeLink?.classList.remove("is-active");
+    activeLink?.removeAttribute("aria-current");
+    activeLink = nextLink;
     activeLink?.classList.add("is-active");
     activeLink?.setAttribute("aria-current", "location");
   }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });

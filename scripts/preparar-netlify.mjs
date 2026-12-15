@@ -1,4 +1,5 @@
-import { cpSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { minify as minifyHtml } from "html-minifier-terser";
@@ -14,12 +15,20 @@ const isPreview = Boolean((CONTEXT && CONTEXT !== "production") || (CF_PAGES && 
 
 rmSync(destination, { recursive: true, force: true });
 
-for (const folder of ["assets", "css", "js"]) {
+for (const folder of ["assets", "js"]) {
   cpSync(resolve(root, folder), resolve(destination, folder), {
     recursive: true,
     filter: (path) => !path.endsWith(".gitkeep") && path !== resolve(root, "assets/images/logo-lhs-symbol.png"),
   });
 }
+
+const cssSource = resolve(root, "css/styles.css");
+const { code } = minifyCss({ filename: cssSource, code: readFileSync(cssSource), minify: true });
+const stylesheet = code.toString();
+const revision = createHash("sha256").update(stylesheet).digest("hex").slice(0, 12);
+const stylesheetUrl = `css/styles-${revision}.css`;
+mkdirSync(resolve(destination, "css"));
+writeFileSync(resolve(destination, stylesheetUrl), stylesheet);
 
 const files = [
   "_headers",
@@ -37,6 +46,7 @@ for (const file of files) {
     text = text.replace("</head>", '  <meta name="robots" content="noindex, follow">\n</head>');
   }
   if (file.endsWith(".html")) {
+    text = text.replace('<link rel="stylesheet" href="css/styles.css">', `<link rel="stylesheet" href="${stylesheetUrl}">`);
     text = await minifyHtml(text, {
       collapseWhitespace: true,
       conservativeCollapse: true,
@@ -44,13 +54,6 @@ for (const file of files) {
     });
   }
   writeFileSync(output, text);
-}
-
-for (const file of readdirSync(resolve(destination, "css"), { recursive: true })) {
-  if (!file.endsWith(".css")) continue;
-  const output = resolve(destination, "css", file);
-  const { code } = minifyCss({ filename: file, code: readFileSync(output), minify: true });
-  writeFileSync(output, code);
 }
 
 for (const file of readdirSync(resolve(destination, "js"), { recursive: true })) {
