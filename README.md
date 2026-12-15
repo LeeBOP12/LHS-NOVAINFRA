@@ -28,7 +28,7 @@ Abre [la página de inicio](http://localhost:8000/) o [un detalle de ejemplo](ht
 | [js/modules/service-modal.js](js/modules/service-modal.js) | Catálogo central de servicios y sus actividades. El nombre del archivo se conserva del diseño anterior. |
 | [assets/](assets/) | Imágenes, símbolo y favicon, video y brochure PDF. |
 | [sitemap.xml](sitemap.xml) / [robots.txt](robots.txt) | URLs públicas y configuración de rastreo para la publicación. |
-| [netlify.toml](netlify.toml) / [scripts/preparar-netlify.mjs](scripts/preparar-netlify.mjs) | Compilación estática para Netlify con el dominio definitivo. |
+| [netlify.toml](netlify.toml) / [scripts/preparar-netlify.mjs](scripts/preparar-netlify.mjs) | Configuración y compilación estática de producción. |
 
 ## Contenido y mantenimiento
 
@@ -64,16 +64,16 @@ Si se agrega un servicio, actualiza sus enlaces, la opción del formulario, el c
 - El sitio carece de un servidor de formulario y de almacenamiento de consultas. Tampoco registra una copia de la selección de la casilla. Los destinos se editan en los atributos data-email y data-whatsapp del formulario y se mantienen alineados con los enlaces de contacto visibles.
 - La ficha enlaza al formulario con la misma clave del servicio. Por ejemplo, index.html?servicio=bim#contacto preselecciona BIM.
 
-## Medios y accesibilidad
+## Rendimiento y accesibilidad
 
-| Recurso | Antes | Después | Reducción |
-| --- | ---: | ---: | ---: |
-| 15 imágenes en uso convertidas a WebP | 27,16 MB | 3,07 MB | 88,7 % |
-| Video de portada | 10,62 MB | 5,35 MB | 49,7 % |
+- La portada muestra primero una imagen WebP adaptable y prioritaria. El video H.264 sin audio se solicita cuando la portada está a la vista, después de la carga inicial. Se usa 360p en pantallas pequeñas y 720p en escritorio.
+- El ahorro de datos, las conexiones 3G o más lentas y la preferencia de movimiento reducido conservan la portada estática por defecto. En los dos primeros casos se puede iniciar el video manualmente. El reproductor se pausa al salir de la portada o al ocultar la pestaña.
+- Las fotografías de servicios y áreas tienen variantes adaptables. Los retratos del equipo, logos y fotos debajo del primer pantallazo usan WebP, dimensiones intrínsecas y carga diferida donde corresponde. El PNG original del símbolo queda como recurso de edición. El favicon y la imagen de Open Graph conservan su propio formato.
+- Poppins se sirve en WOFF2 desde el sitio con solo los pesos utilizados. Se prioriza el peso del titular de inicio y se usa `font-display: swap`. La licencia está en [assets/fonts/poppins-5.2.7/OFL.txt](assets/fonts/poppins-5.2.7/OFL.txt).
+- El carrusel suspende su bucle cuando está fuera de pantalla, al ocultar la pestaña y durante las pausas de interacción. La navegación incluye un enlace para saltar al contenido, estados de foco y controles de teclado.
+- El brochure se revisa como descarga independiente. Su peso no incide en la carga inicial de las páginas.
 
-Las imágenes conservan su resolución. Los logotipos convertidos usan WebP sin pérdida. El video conserva sus ocho segundos, 1280 × 720 px, 24 fps y el formato MP4 con H.264. Se agregó una imagen de 1200 × 630 px para compartir y un favicon generado a partir del símbolo corporativo original.
-
-La navegación incluye un enlace para saltar al contenido, estados visibles de foco y controles con teclado. Con movimiento reducido, el video queda pausado y se muestra la imagen de portada. Las animaciones también se reducen en tarjetas y en el carrusel.
+En Lighthouse 12.8.2, la mediana de tres cargas frías del inicio móvil pasó de 71 a 92 en rendimiento y de 7,63 MB a 0,88 MB transferidos. El LCP bajó de 7,30 s a 3,18 s. La meta de 2,5 s sigue pendiente para el inicio móvil. Estas cifras corresponden a un servidor local con red y CPU simuladas. El INP queda pendiente de medición con usuarios reales.
 
 ## SEO y publicación
 
@@ -83,20 +83,36 @@ La navegación incluye un enlace para saltar al contenido, estados visibles de f
 - En GitHub Pages el proyecto vive en una subcarpeta. Los buscadores consultan robots.txt en la raíz del host, no en la subcarpeta del repositorio. Envía el sitemap directamente desde Search Console o incorpora la referencia al robots.txt del host si puedes administrarlo. La compilación de Netlify genera el robots.txt para la raíz del dominio propio y actualiza las URLs absolutas de los HTML, js/service-detail.js y sitemap.xml. [Ubicación del robots.txt](https://developers.google.com/crawling/docs/robots-txt/create-robots-txt)
 - El despliegue sigue la rama configurada en GitHub Pages. Los cambios de una rama local se reflejan en la URL pública cuando se publican en la fuente configurada.
 
-## Preparar Netlify y el dominio
+## Compilación local y alojamiento
 
-Ejecuta `node scripts/preparar-netlify.mjs` para generar la salida estática en dist/. Los archivos de origen conservan las referencias a GitHub Pages. La salida de Netlify usa https://lhsnovainfra.com/ para las URL canónicas, Open Graph, el sitemap y el robots.txt. Las vistas previas y despliegues de rama de Netlify incluyen noindex en sus páginas HTML.
+Usa Node.js 22. Desde la raíz, instala las herramientas de compilación y genera el sitio estático.
 
-Antes de poner en producción la web:
+```sh
+npm ci
+npm run build
+python -m http.server 8080 --directory dist
+```
 
-1. Conecta el repositorio a Netlify y selecciona la rama autorizada para publicar. La compilación y la carpeta pública se toman de netlify.toml. No se requiere instalar paquetes.
-2. Cuando se apruebe el aviso, sustituye los datos pendientes, retira su marca de borrador y su noindex, y añade su URL al sitemap.
-3. Añade lhsnovainfra.com en la configuración de dominio de Netlify. Con autorización, aplica en GoDaddy solo los registros web que indique Netlify. Conserva los registros del correo de Microsoft 365, incluidos MX, los registros TXT de autenticación y los CNAME de correo que estén configurados. [Dominios con DNS externo en Netlify](https://docs.netlify.com/manage/domains/configure-domains/configure-external-dns/)
-4. Comprueba HTTPS, el dominio primario y las redirecciones. Envía el sitemap del dominio definitivo a Search Console y revisa una ficha de servicio renderizada.
+Abre `http://localhost:8080`. La compilación minifica HTML, CSS y JavaScript en `dist/` y usa `https://lhsnovainfra.com/` en las URLs públicas. Se puede seguir sirviendo la raíz para editar el HTML, CSS y JavaScript originales. Vuelve a compilar después de cambiar de rama para actualizar `dist/`.
+
+| Alojamiento | Configuración |
+| --- | --- |
+| Netlify | `netlify.toml` fija Node.js 22, `npm run build` y el directorio `dist`. La variable `CONTEXT` distingue despliegues de producción y vistas previas. |
+| Cloudflare Pages | Configura Node.js 22, el comando `npm run build` y el directorio de salida `dist`. Define `SITE_INDEXABLE=1` solo para el entorno de producción cuando se apruebe el dominio. Las vistas previas mantienen `noindex`. |
+| Otros alojamientos estáticos | Sirve `dist/` en la raíz del dominio aprobado. Si el servidor ignora `_headers`, configura sus reglas equivalentes y la compresión de texto en el servidor. Para una vista previa, compila con `CONTEXT=deploy-preview`. |
+
+`_headers` lo leen Netlify y Cloudflare Pages. Las fuentes en la ruta versionada se guardan un año en caché. Las imágenes, el video y el PDF se vuelven a validar tras una hora. CSS y JavaScript se revalidan en cada visita. El servidor de pruebas negoció Gzip o Brotli para HTML, CSS y JavaScript. Comprueba `Content-Encoding` y `Cache-Control` en las respuestas del dominio cuando se autorice su publicación. [Netlify](https://docs.netlify.com/manage/routing/headers/) · [Cloudflare Pages](https://developers.cloudflare.com/pages/configuration/headers/)
+
+Antes de poner la web en producción:
+
+1. Confirma el dominio y los accesos, y elige la rama autorizada en el proveedor.
+2. Cuando el cliente apruebe la política de privacidad, sustituye los datos pendientes, retira la marca de borrador y `noindex`, y añade la página al sitemap.
+3. Con autorización, aplica en GoDaddy los registros web que indique el proveedor. Conserva los registros del correo de Microsoft 365 y sus registros de autenticación. [Dominios con DNS externo en Netlify](https://docs.netlify.com/manage/domains/configure-domains/configure-external-dns/)
+4. Comprueba HTTPS, el dominio primario, las redirecciones, el caché y la compresión. Envía el sitemap definitivo a Search Console y revisa el contenido renderizado de las fichas.
 
 ### Privacidad y servicios externos
 
-El sitio carga Poppins mediante Google Fonts y ofrece enlaces externos a WhatsApp y redes sociales. El correo se prepara en la aplicación del visitante. La inspección del código no mostró cookies propias, scripts de analítica ni almacenamiento local de consultas. El borrador distingue estos servicios de la información que la empresa recibe cuando el visitante contacta.
+El sitio sirve Poppins localmente y ofrece enlaces externos a WhatsApp y redes sociales. El correo se prepara en la aplicación del visitante. La inspección del código no mostró cookies propias, scripts de analítica ni almacenamiento local de consultas. El borrador distingue estos servicios de la información que la empresa recibe cuando el visitante contacta.
 
 ## Comprobación antes de publicar
 

@@ -47,7 +47,13 @@ if (!service) {
   });
   document.querySelector("#service-page-title").textContent = service.title;
   document.querySelector("#service-page-description").textContent = service.text;
-  document.querySelector("#service-page-image").src = serviceImages[serviceKey];
+  const image = document.querySelector("#service-page-image");
+  const imageSource = serviceImages[serviceKey];
+  const smallImage = imageSource.replace(".webp", "-640.webp");
+  document.querySelector("#service-page-image-mobile").srcset = smallImage;
+  image.sizes = "100vw";
+  image.srcset = `${smallImage} 640w, ${imageSource} 1280w`;
+  image.src = imageSource;
 
   const navigation = document.querySelector("#service-page-navigation");
   const groups = document.querySelector("#service-page-groups");

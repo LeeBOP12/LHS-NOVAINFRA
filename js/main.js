@@ -6,15 +6,25 @@ const heroVideo = document.querySelector(".hero-video");
 const motionControl = document.querySelector(".hero-motion-control");
 
 if (heroVideo && motionControl) {
+  const smallScreen = window.matchMedia("(max-width: 768px)");
+  const connection = navigator.connection;
+  let inView = !("IntersectionObserver" in window);
+  let ready = false;
   let userPaused = false;
+  let userStarted = false;
 
   function updateVideo() {
     motionControl.hidden = reduceMotion.matches;
-    if (reduceMotion.matches || userPaused || document.hidden) {
+    const conserveData = connection?.saveData || ["slow-2g", "2g", "3g"].includes(connection?.effectiveType);
+    if (reduceMotion.matches || userPaused || document.hidden || !inView || (!userStarted && (!ready || conserveData))) {
       heroVideo.pause();
-    } else {
-      heroVideo.play().catch(() => {});
+      return;
     }
+
+    if (!heroVideo.hasAttribute("src")) {
+      heroVideo.src = smallScreen.matches || conserveData ? heroVideo.dataset.mobile : heroVideo.dataset.desktop;
+    }
+    heroVideo.play().catch(() => {});
   }
 
   function updateVideoControl() {
@@ -23,37 +33,64 @@ if (heroVideo && motionControl) {
 
   heroVideo.addEventListener("play", updateVideoControl);
   heroVideo.addEventListener("pause", updateVideoControl);
+  heroVideo.addEventListener("playing", () => heroVideo.classList.add("has-frame"), { once: true });
   motionControl.addEventListener("click", () => {
     userPaused = !heroVideo.paused;
+    userStarted = !userPaused;
     updateVideo();
   });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      updateVideo();
+    }, { threshold: 0.05 }).observe(heroVideo.closest(".hero"));
+  }
+  function scheduleVideo() {
+    window.setTimeout(() => {
+      ready = true;
+      updateVideo();
+    }, 4000);
+  }
+  if (document.readyState === "complete") scheduleVideo();
+  else window.addEventListener("load", scheduleVideo, { once: true });
   document.addEventListener("visibilitychange", updateVideo);
+  connection?.addEventListener("change", updateVideo);
   reduceMotion.addEventListener("change", updateVideo);
   updateVideoControl();
   updateVideo();
 }
 
+let scrollFrame = 0;
+let previousProgress = -1;
+
 function updateScrollEffects() {
+  scrollFrame = 0;
   if (!heroContent) return;
   if (reduceMotion.matches) {
+    previousProgress = -1;
     heroContent.style.removeProperty("transform");
     heroContent.style.removeProperty("opacity");
     return;
   }
 
-  const progress = Math.min(window.scrollY / 420, 1);
+  const progress = Math.max(0, Math.min(window.scrollY / 420, 1));
+  if (progress === previousProgress) return;
+  previousProgress = progress;
   const scale = 1 - progress * 0.05;
   const move = progress * -24;
   heroContent.style.transform = `translateY(${move}px) scale(${scale})`;
   heroContent.style.opacity = (1 - progress * 0.18).toFixed(2);
 }
 
-window.addEventListener("scroll", updateScrollEffects, { passive: true });
-reduceMotion.addEventListener("change", updateScrollEffects);
+function scheduleScrollEffects() {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollEffects);
+}
+window.addEventListener("scroll", scheduleScrollEffects, { passive: true });
+reduceMotion.addEventListener("change", scheduleScrollEffects);
 updateScrollEffects();
 
+const scanLine = document.querySelector(".scan-line");
 if ("IntersectionObserver" in window) {
-  document.documentElement.classList.add("motion-ready");
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -62,7 +99,16 @@ if ("IntersectionObserver" in window) {
     });
   }, { threshold: 0.16 });
 
-  document.querySelectorAll(".reveal").forEach((item) => revealObserver.observe(item));
+  document.querySelectorAll(".reveal").forEach((item) => {
+    if (item.getBoundingClientRect().top < window.innerHeight) return;
+    item.classList.add("reveal-pending");
+    revealObserver.observe(item);
+  });
+  if (scanLine) {
+    new IntersectionObserver(([entry]) => {
+      scanLine.classList.toggle("is-visible", entry.isIntersecting);
+    }).observe(scanLine.parentElement);
+  }
 }
 
 const missionTabList = document.querySelector(".mission-tab-list");
@@ -197,28 +243,31 @@ if (peopleCarousel) {
   });
   let paused = reduceMotion.matches;
   let userPaused = false;
-  let inView = false;
+  let inView = !("IntersectionObserver" in window);
   let loopDistance = 0;
   let position = 0;
   let lastFrame = 0;
   let manualTimer;
   let interactionTimer;
   let interacting = false;
+  let hovered = false;
+  let frame = 0;
 
   function measureLoop() {
     if (specialtyGroup.hidden || !cards.length) {
       loopDistance = 0;
+      syncTicker();
       return;
     }
     const previousDistance = loopDistance;
     const previousPosition = peopleCarousel.scrollLeft;
     loopDistance = copies[0].offsetLeft - cards[0].offsetLeft;
-    if (!loopDistance) return;
-    if (previousDistance && loopDistance) {
+    if (previousDistance && loopDistance && previousDistance !== loopDistance) {
       const progress = (previousPosition % previousDistance) / previousDistance;
       peopleCarousel.scrollLeft = progress * loopDistance;
     }
     position = peopleCarousel.scrollLeft;
+    syncTicker();
   }
 
   function normalizeScroll() {
@@ -230,10 +279,12 @@ if (peopleCarousel) {
 
   function pauseForInteraction() {
     interacting = true;
+    syncTicker();
     clearTimeout(interactionTimer);
     interactionTimer = window.setTimeout(() => {
       interacting = false;
       position = peopleCarousel.scrollLeft;
+      syncTicker();
     }, 5000);
   }
 
@@ -281,6 +332,7 @@ if (peopleCarousel) {
     pause.setAttribute("aria-pressed", String(paused));
     position = peopleCarousel.scrollLeft;
     lastFrame = 0;
+    syncTicker();
   }
 
   setPaused(paused);
@@ -295,6 +347,18 @@ if (peopleCarousel) {
   peopleCarousel.addEventListener("pointerup", pauseForInteraction);
   peopleCarousel.addEventListener("pointercancel", pauseForInteraction);
   peopleCarousel.addEventListener("wheel", pauseForInteraction, { passive: true });
+  peopleCarousel.addEventListener("pointerenter", (event) => {
+    if (event.pointerType !== "mouse") return;
+    hovered = true;
+    syncTicker();
+  });
+  peopleCarousel.addEventListener("pointerleave", () => {
+    hovered = false;
+    syncTicker();
+  });
+  peopleCarousel.addEventListener("focusout", () => queueMicrotask(syncTicker));
+  controls.addEventListener("focusout", () => queueMicrotask(syncTicker));
+  document.addEventListener("visibilitychange", syncTicker);
   reduceMotion.addEventListener("change", (event) => {
     setPaused(event.matches || userPaused);
   });
@@ -303,24 +367,34 @@ if (peopleCarousel) {
   } else {
     window.addEventListener("resize", measureLoop);
   }
-  new IntersectionObserver((entries) => {
-    inView = entries[0].isIntersecting;
-  }, { threshold: 0.05 }).observe(peopleCarousel);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncTicker();
+    }, { threshold: 0.05 }).observe(peopleCarousel);
+  }
+
+  function syncTicker() {
+    const canMove = !paused && !interacting && inView && !document.hidden && loopDistance
+      && !hovered && !peopleCarousel.matches(":focus-within") && !controls.matches(":focus-within");
+    if (canMove && !frame) frame = requestAnimationFrame(animate);
+    else if (!canMove && frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      lastFrame = 0;
+    }
+  }
 
   function animate(timestamp) {
-    if (!lastFrame) lastFrame = timestamp;
-    const delta = Math.min(timestamp - lastFrame, 48);
+    const delta = lastFrame ? Math.min(timestamp - lastFrame, 48) : 0;
     lastFrame = timestamp;
-    if (!paused && !interacting && inView && !document.hidden && !peopleCarousel.matches(":hover") && !peopleCarousel.matches(":focus-within") && !controls.matches(":focus-within") && loopDistance) {
-      position += delta * 0.035;
-      if (position >= loopDistance) position -= loopDistance;
-      peopleCarousel.scrollLeft = position;
-    }
-    requestAnimationFrame(animate);
+    position += delta * 0.035;
+    if (position >= loopDistance) position -= loopDistance;
+    peopleCarousel.scrollLeft = position;
+    frame = requestAnimationFrame(animate);
   }
 
   measureLoop();
-  requestAnimationFrame(animate);
 }
 
 const contactForm = document.querySelector(".contact-form");

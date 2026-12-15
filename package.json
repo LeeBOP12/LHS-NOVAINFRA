@@ -1,0 +1,12 @@
+{
+  "name": "lhs-nova-infra",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/preparar-netlify.mjs"
+  },
+  "devDependencies": {
+    "html-minifier-terser": "7.2.0",
+    "lightningcss": "1.32.0",
+    "terser": "5.48.0"
+  }
+}

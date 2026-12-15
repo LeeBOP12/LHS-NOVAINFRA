@@ -16,17 +16,17 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Imagen referencial de ingeniería e infraestructura">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="modulepreload" href="js/service-detail.js">
+  <link rel="modulepreload" href="js/modules/service-modal.js">
+  <link rel="modulepreload" href="js/modules/navigation.js">
 </head>
 <body class="service-page">
   <a class="skip-link" href="#contenido">Ir al contenido principal</a>
   <header class="site-header">
     <a class="brand logo-card" href="index.html#inicio" aria-label="Ir al inicio">
-      <img class="brand-symbol" src="assets/images/logo-lhs-symbol.webp" alt="">
-      <img class="brand-wordmark" src="assets/images/logo-lhs-header-clean.webp" alt="Logo LHS NOVA INFRA">
+      <img class="brand-symbol" src="assets/images/logo-lhs-symbol.webp" alt="" width="260" height="155">
+      <img class="brand-wordmark" src="assets/images/logo-lhs-header-clean.webp" alt="Logo LHS NOVA INFRA" width="650" height="59">
     </a>
 
     <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-navigation">
@@ -47,7 +47,10 @@
   <main id="contenido" tabindex="-1">
     <div id="service-page-content" hidden>
       <section class="service-page-hero" aria-labelledby="service-page-title">
-        <img class="service-page-hero-image" id="service-page-image" alt="">
+        <picture>
+          <source id="service-page-image-mobile" media="(max-width: 560px)">
+          <img class="service-page-hero-image" id="service-page-image" alt="" width="1280" height="720" fetchpriority="high">
+        </picture>
         <div class="service-page-hero-content">
           <a class="service-page-back" href="index.html#servicios">← Volver a servicios</a>
           <p class="eyebrow">Servicios destacados</p>
@@ -92,7 +95,7 @@
     <div class="footer-accent" aria-hidden="true"></div>
     <div class="footer-grid">
       <div class="footer-brand">
-        <img class="footer-logo" src="assets/images/logo-lhs-sostenibilidad.webp" alt="Logo LHS NOVA INFRA: ingeniería, consultoría, construcción, BIM y sostenibilidad">
+        <img class="footer-logo" src="assets/images/logo-lhs-sostenibilidad.webp" alt="Logo LHS NOVA INFRA: ingeniería, consultoría, construcción, BIM y sostenibilidad" width="960" height="516" srcset="assets/images/logo-lhs-sostenibilidad-480.webp 480w, assets/images/logo-lhs-sostenibilidad.webp 960w" sizes="(max-width: 380px) 85vw, 340px" loading="lazy" decoding="async">
         <p>
           Ingeniería, consultoría, construcción e ingeniería ambiental para proyectos de infraestructura con enfoque técnico, seguro y sostenible.
         </p>
@@ -173,7 +176,7 @@
     <a class="whatsapp-float" href="index.html#contacto" aria-label="Ir al formulario de contacto por WhatsApp">
       <span class="whatsapp-wave" aria-hidden="true"></span>
       <span class="whatsapp-wave" aria-hidden="true"></span>
-      <img src="assets/images/whatsapp-icon.svg" alt="">
+      <img src="assets/images/whatsapp-icon.svg" alt="" width="48" height="48">
     </a>
   </div>
 

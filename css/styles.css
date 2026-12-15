@@ -1,3 +1,51 @@
+@font-face {
+  font-family: "Poppins";
+  src: url("../assets/fonts/poppins-5.2.7/poppins-latin-400-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../assets/fonts/poppins-5.2.7/poppins-latin-500-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../assets/fonts/poppins-5.2.7/poppins-latin-600-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../assets/fonts/poppins-5.2.7/poppins-latin-700-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../assets/fonts/poppins-5.2.7/poppins-latin-800-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../assets/fonts/poppins-5.2.7/poppins-latin-900-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+
 :root {
   --page-gutter: clamp(16px, 5vw, 96px);
   --section-space: clamp(36px, 5vw, 76px);
@@ -6,7 +54,7 @@
   --green: #2E7D32;
   --white: #FFFFFF;
   --ink: #08283b;
-  --muted: #667783;
+  --muted: #5e6f7b;
   --line: #d8e2e4;
   --soft: #f3f7f6;
   --shadow: 0 22px 50px rgba(0, 43, 69, 0.16);
@@ -279,23 +327,27 @@ svg {
   padding: clamp(102px, 12vh, 136px) var(--page-gutter) var(--section-space);
   color: var(--white);
   overflow: hidden;
-  background: url("../assets/images/hero-peru-infraestructura.webp");
-  background-position: center;
-  background-size: cover;
+  background: var(--navy);
 }
 
+.hero-poster,
 .hero-video,
 .hero-overlay {
   position: absolute;
   inset: 0;
 }
 
+.hero-poster,
 .hero-video {
   z-index: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
+}
+
+.hero-video:not(.has-frame) {
+  visibility: hidden;
 }
 
 .hero-overlay {
@@ -491,6 +543,10 @@ h3 {
 
 .service-page .site-header {
   position: sticky;
+}
+
+.service-page main {
+  min-height: calc(100svh - 82px);
 }
 
 .service-page-back:hover {
@@ -1320,6 +1376,11 @@ h3 {
   height: 100%;
   background: linear-gradient(180deg, transparent, rgba(46, 125, 50, 0.18), transparent);
   animation: scanMove 4.2s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.scan-line.is-visible {
+  animation-play-state: running;
 }
 
 .process-section {
@@ -1355,14 +1416,31 @@ h3 {
 }
 
 .contact-aside {
+  position: relative;
+  isolation: isolate;
   display: grid;
   padding: 34px;
   color: var(--white);
-  background:
-    linear-gradient(135deg, rgba(0, 43, 69, 0.94), rgba(0, 26, 42, 0.94)),
-    url("../assets/images/diseno-construccion-peru.webp");
-  background-position: center;
-  background-size: cover;
+  background: var(--navy);
+}
+
+.contact-aside-image,
+.contact-aside::before {
+  position: absolute;
+  inset: 0;
+}
+
+.contact-aside-image {
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.contact-aside::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(135deg, rgba(0, 43, 69, 0.94), rgba(0, 26, 42, 0.94));
 }
 
 .contact-aside p:not(.eyebrow) {
@@ -2398,13 +2476,18 @@ h3 {
   }
 }
 
-.motion-ready .reveal {
+.tab-is-hidden .scan-line,
+.tab-is-hidden .whatsapp-wave {
+  animation-play-state: paused;
+}
+
+.reveal-pending {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
-.motion-ready .reveal.is-visible {
+.reveal-pending.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -3450,7 +3533,7 @@ h3 {
     animation: none;
   }
 
-  .motion-ready .reveal {
+  .reveal-pending {
     opacity: 1;
     transform: none;
   }

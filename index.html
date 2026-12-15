@@ -18,17 +18,15 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Imagen referencial de ingeniería e infraestructura">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/poppins-5.2.7/poppins-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Ir al contenido principal</a>
   <header class="site-header">
     <a class="brand logo-card" href="#inicio" aria-label="Ir al inicio">
-      <img class="brand-symbol" src="assets/images/logo-lhs-symbol.webp" alt="">
-      <img class="brand-wordmark" src="assets/images/logo-lhs-header-clean.webp" alt="Logo LHS NOVA INFRA">
+      <img class="brand-symbol" src="assets/images/logo-lhs-symbol.webp" alt="" width="260" height="155">
+      <img class="brand-wordmark" src="assets/images/logo-lhs-header-clean.webp" alt="Logo LHS NOVA INFRA" width="650" height="59">
     </a>
 
     <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-navigation">
@@ -48,11 +46,11 @@
 
   <main id="contenido" tabindex="-1">
     <section class="hero" id="inicio">
-      <video class="hero-video" id="hero-video" muted loop playsinline preload="none" aria-hidden="true" poster="assets/images/hero-peru-infraestructura.webp">
-        <source src="assets/videos/Video-Ingenieros caminando por OBRA.mp4" type="video/mp4">
-      </video>
+      <img class="hero-poster" src="assets/images/hero-peru-infraestructura.webp" alt="" fetchpriority="high" width="1672" height="941" srcset="assets/images/hero-peru-infraestructura-720.webp 720w, assets/images/hero-peru-infraestructura-1120.webp 1120w, assets/images/hero-peru-infraestructura.webp 1672w" sizes="100vw">
+      <video class="hero-video" id="hero-video" muted loop playsinline preload="none" aria-hidden="true"
+        data-desktop="assets/videos/portada-720p.mp4" data-mobile="assets/videos/portada-360p.mp4"></video>
       <div class="hero-overlay"></div>
-      <div class="hero-content reveal">
+      <div class="hero-content">
         <p class="eyebrow">Ingeniería | BIM | Consultoría | Construcción | Sostenibilidad</p>
         <h1>Infraestructura con visión técnica, sostenible y confiable.</h1>
         <p class="hero-text">
@@ -106,7 +104,7 @@
         </div>
 
         <figure class="about-image reveal">
-          <img src="assets/images/equipo-lhs-referencial.webp" alt="Imagen referencial de un equipo de ingeniería coordinando un proyecto con BIM" width="1672" height="941" loading="lazy" decoding="async">
+          <img src="assets/images/equipo-lhs-referencial.webp" alt="Imagen referencial de un equipo de ingeniería coordinando un proyecto con BIM" loading="lazy" decoding="async" width="1120" height="630" srcset="assets/images/equipo-lhs-referencial-640.webp 640w, assets/images/equipo-lhs-referencial.webp 1120w" sizes="(max-width: 900px) 90vw, 46vw">
           <figcaption>Imagen referencial</figcaption>
         </figure>
       </div>
@@ -164,7 +162,7 @@
           <p class="process-active-stage" id="process-active-stage" aria-live="polite">Etapa seleccionada: Diagnóstico</p>
         </div>
         <figure class="process-image reveal">
-          <img src="assets/images/supervision-obra-peru.webp" alt="Supervisión técnica de obra civil" loading="lazy" decoding="async">
+          <img src="assets/images/supervision-obra-peru.webp" alt="Supervisión técnica de obra civil" loading="lazy" decoding="async" width="1120" height="630" srcset="assets/images/supervision-obra-peru-640.webp 640w, assets/images/supervision-obra-peru.webp 1120w" sizes="(max-width: 900px) 90vw, 46vw">
           <span class="scan-line" aria-hidden="true"></span>
         </figure>
       </div>
@@ -178,7 +176,7 @@
 
       <div class="services-interactive reveal" aria-label="Servicios destacados interactivos">
         <a class="service-card" href="servicio.html?servicio=consultoria" aria-label="Ver alcance de Ingeniería, consultoría y topografía">
-          <img src="assets/images/energia-hidrocarburos-peru.webp" alt="Equipo técnico revisando planos y levantamiento en campo" loading="lazy" decoding="async">
+          <img src="assets/images/energia-hidrocarburos-peru.webp" alt="Equipo técnico revisando planos y levantamiento en campo" loading="lazy" decoding="async" width="1280" height="720" srcset="assets/images/energia-hidrocarburos-peru-640.webp 640w, assets/images/energia-hidrocarburos-peru.webp 1280w" sizes="(max-width: 560px) 90vw, (max-width: 1050px) 45vw, 28vw">
           <div>
             <div class="service-card-heading">
               <span class="service-icon" aria-hidden="true">
@@ -191,7 +189,7 @@
           </div>
         </a>
         <a class="service-card" href="servicio.html?servicio=bim" aria-label="Ver alcance de BIM, gestión y dirección de proyectos">
-          <img src="assets/images/bim-tecnologia-peru.webp" alt="Equipo trabajando con modelos BIM" loading="lazy" decoding="async">
+          <img src="assets/images/bim-tecnologia-peru.webp" alt="Equipo trabajando con modelos BIM" loading="lazy" decoding="async" width="1280" height="720" srcset="assets/images/bim-tecnologia-peru-640.webp 640w, assets/images/bim-tecnologia-peru.webp 1280w" sizes="(max-width: 560px) 90vw, (max-width: 1050px) 45vw, 28vw">
           <div>
             <div class="service-card-heading">
               <span class="service-icon" aria-hidden="true">
@@ -204,7 +202,7 @@
           </div>
         </a>
         <a class="service-card" href="servicio.html?servicio=infraestructura" aria-label="Ver alcance de Diseño, construcción e infraestructura">
-          <img src="assets/images/diseno-construccion-peru.webp" alt="Ingenieros revisando diseño y construcción" loading="lazy" decoding="async">
+          <img src="assets/images/diseno-construccion-peru.webp" alt="Ingenieros revisando diseño y construcción" loading="lazy" decoding="async" width="1280" height="720" srcset="assets/images/diseno-construccion-peru-640.webp 640w, assets/images/diseno-construccion-peru.webp 1280w" sizes="(max-width: 560px) 90vw, (max-width: 1050px) 45vw, 28vw">
           <div>
             <div class="service-card-heading">
               <span class="service-icon" aria-hidden="true">
@@ -217,7 +215,7 @@
           </div>
         </a>
         <a class="service-card" href="servicio.html?servicio=industria" aria-label="Ver alcance de Minería, hidrocarburos, energía e industria">
-          <img src="assets/images/mineria-industria-peru.webp" alt="Infraestructura industrial y minera" loading="lazy" decoding="async">
+          <img src="assets/images/mineria-industria-peru.webp" alt="Infraestructura industrial y minera" loading="lazy" decoding="async" width="1280" height="720" srcset="assets/images/mineria-industria-peru-640.webp 640w, assets/images/mineria-industria-peru.webp 1280w" sizes="(max-width: 560px) 90vw, (max-width: 1050px) 45vw, 28vw">
           <div>
             <div class="service-card-heading">
               <span class="service-icon" aria-hidden="true">
@@ -230,7 +228,7 @@
           </div>
         </a>
         <a class="service-card" href="servicio.html?servicio=mantenimiento" aria-label="Ver alcance de Mantenimiento, suministro y equipamiento">
-          <img src="assets/images/electromecanica-mantenimiento-peru.webp" alt="Mantenimiento electromecánico en infraestructura" loading="lazy" decoding="async">
+          <img src="assets/images/electromecanica-mantenimiento-peru.webp" alt="Mantenimiento electromecánico en infraestructura" loading="lazy" decoding="async" width="1280" height="720" srcset="assets/images/electromecanica-mantenimiento-peru-640.webp 640w, assets/images/electromecanica-mantenimiento-peru.webp 1280w" sizes="(max-width: 560px) 90vw, (max-width: 1050px) 45vw, 28vw">
           <div>
             <div class="service-card-heading">
               <span class="service-icon" aria-hidden="true">
@@ -243,7 +241,7 @@
           </div>
         </a>
         <a class="service-card" href="servicio.html?servicio=ambiental" aria-label="Ver alcance de Ingeniería ambiental, residuos y sostenibilidad">
-          <img src="assets/images/sostenibilidad-ambiental-peru.webp" alt="Infraestructura con enfoque ambiental" loading="lazy" decoding="async">
+          <img src="assets/images/sostenibilidad-ambiental-peru.webp" alt="Infraestructura con enfoque ambiental" loading="lazy" decoding="async" width="1280" height="720" srcset="assets/images/sostenibilidad-ambiental-peru-640.webp 640w, assets/images/sostenibilidad-ambiental-peru.webp 1280w" sizes="(max-width: 560px) 90vw, (max-width: 1050px) 45vw, 28vw">
           <div>
             <div class="service-card-heading">
               <span class="service-icon" aria-hidden="true">
@@ -264,7 +262,7 @@
 
       <div class="areas-mosaic reveal">
         <button class="area-panel" type="button" aria-labelledby="area-title-ingenieria-bim" aria-expanded="false" aria-controls="area-description-ingenieria-bim">
-          <img class="area-panel-image" src="assets/images/nosotros-bim-coordinacion-peru.webp" alt="" loading="lazy" decoding="async">
+          <img class="area-panel-image" src="assets/images/nosotros-bim-coordinacion-peru.webp" alt="" loading="lazy" decoding="async" width="1120" height="560" srcset="assets/images/nosotros-bim-coordinacion-peru-640.webp 640w, assets/images/nosotros-bim-coordinacion-peru.webp 1120w" sizes="(max-width: 760px) 90vw, (max-width: 1050px) 48vw, 38vw">
           <span class="area-panel-copy">
             <span class="area-panel-index" aria-hidden="true">01</span>
             <span class="area-panel-title" id="area-title-ingenieria-bim">Ingeniería, Consultoría y BIM</span>
@@ -274,7 +272,7 @@
           </span>
         </button>
         <button class="area-panel" type="button" aria-labelledby="area-title-construccion" aria-expanded="false" aria-controls="area-description-construccion">
-          <img class="area-panel-image" src="assets/images/areas-infraestructura-civil.webp" alt="" loading="lazy" decoding="async">
+          <img class="area-panel-image" src="assets/images/areas-infraestructura-civil.webp" alt="" loading="lazy" decoding="async" width="1120" height="747" srcset="assets/images/areas-infraestructura-civil-640.webp 640w, assets/images/areas-infraestructura-civil.webp 1120w" sizes="(max-width: 760px) 90vw, (max-width: 1050px) 48vw, 38vw">
           <span class="area-panel-copy">
             <span class="area-panel-index" aria-hidden="true">02</span>
             <span class="area-panel-title" id="area-title-construccion">Construcción, Infraestructura y Mantenimiento</span>
@@ -284,7 +282,7 @@
           </span>
         </button>
         <button class="area-panel" type="button" aria-labelledby="area-title-energia" aria-expanded="false" aria-controls="area-description-energia">
-          <img class="area-panel-image" src="assets/images/areas-energia.webp" alt="" loading="lazy" decoding="async">
+          <img class="area-panel-image" src="assets/images/areas-energia.webp" alt="" loading="lazy" decoding="async" width="1120" height="747" srcset="assets/images/areas-energia-640.webp 640w, assets/images/areas-energia.webp 1120w" sizes="(max-width: 760px) 90vw, (max-width: 1050px) 48vw, 38vw">
           <span class="area-panel-copy">
             <span class="area-panel-index" aria-hidden="true">03</span>
             <span class="area-panel-title" id="area-title-energia">Electromecánica, Energía e Hidrocarburos</span>
@@ -294,7 +292,7 @@
           </span>
         </button>
         <button class="area-panel" type="button" aria-labelledby="area-title-sostenibilidad" aria-expanded="false" aria-controls="area-description-sostenibilidad">
-          <img class="area-panel-image" src="assets/images/seguridad-calidad-peru.webp" alt="" loading="lazy" decoding="async">
+          <img class="area-panel-image" src="assets/images/seguridad-calidad-peru.webp" alt="" loading="lazy" decoding="async" width="1120" height="630" srcset="assets/images/seguridad-calidad-peru-640.webp 640w, assets/images/seguridad-calidad-peru.webp 1120w" sizes="(max-width: 760px) 90vw, (max-width: 1050px) 48vw, 38vw">
           <span class="area-panel-copy">
             <span class="area-panel-index" aria-hidden="true">04</span>
             <span class="area-panel-title" id="area-title-sostenibilidad">Sostenibilidad y SSOMA</span>
@@ -327,7 +325,7 @@
         <div class="people-direction-grid">
           <article class="people-card">
             <div class="team-photo">
-              <img src="assets/images/gerente-proyecto.jpg" alt="Fotografía del gerente de proyectos de LHS NovaInfra" loading="lazy" decoding="async">
+              <img src="assets/images/gerente-proyecto.webp" alt="Fotografía del gerente de proyectos de LHS NovaInfra" loading="lazy" decoding="async" width="640" height="768">
             </div>
             <div class="people-card-body">
               <p class="eyebrow">Dirección</p>
@@ -337,7 +335,7 @@
           </article>
           <article class="people-card">
             <div class="team-photo">
-              <img src="assets/images/gerente-general.webp" alt="Fotografía del gerente general de LHS NovaInfra" loading="lazy" decoding="async">
+              <img src="assets/images/gerente-general.webp" alt="Fotografía del gerente general de LHS NovaInfra" loading="lazy" decoding="async" width="896" height="1072">
             </div>
             <div class="people-card-body">
               <p class="eyebrow">Dirección</p>
@@ -347,7 +345,7 @@
           </article>
           <article class="people-card">
             <div class="team-photo">
-              <img src="assets/images/gerente-finanzas.jpg" alt="Fotografía del gerente de administración y finanzas" loading="lazy" decoding="async">
+              <img src="assets/images/gerente-finanzas.webp" alt="Fotografía del gerente de administración y finanzas" loading="lazy" decoding="async" width="640" height="853">
             </div>
             <div class="people-card-body">
               <p class="eyebrow">Dirección</p>
@@ -368,7 +366,7 @@
             <div class="people-track">
             <article class="people-card">
               <div class="team-photo">
-                <img src="assets/images/jefe-de-proyectos.jpg" alt="Retrato del jefe de proyectos" loading="lazy" decoding="async">
+                <img src="assets/images/gerente-proyecto.webp" alt="Retrato del jefe de proyectos" loading="lazy" decoding="async" width="640" height="768">
               </div>
               <div class="people-card-body">
                 <p class="eyebrow">Nuestro equipo</p>
@@ -377,7 +375,7 @@
             </article>
             <article class="people-card">
               <div class="team-photo">
-                <img src="assets/images/administradora.jpg" alt="Fotografía de la administradora de LHS NovaInfra" loading="lazy" decoding="async">
+                <img src="assets/images/administradora.webp" alt="Fotografía de la administradora de LHS NovaInfra" loading="lazy" decoding="async" width="640" height="848">
               </div>
               <div class="people-card-body">
                 <p class="eyebrow">Nuestro equipo</p>
@@ -387,7 +385,7 @@
             </article>
             <article class="people-card">
               <div class="team-photo">
-                <img src="assets/images/arquitecta.jpg" alt="Fotografía de la arquitecta del equipo de LHS NovaInfra" loading="lazy" decoding="async">
+                <img src="assets/images/arquitecta.webp" alt="Fotografía de la arquitecta del equipo de LHS NovaInfra" loading="lazy" decoding="async" width="640" height="853">
               </div>
               <div class="people-card-body">
                 <p class="eyebrow">Nuestro equipo</p>
@@ -397,7 +395,7 @@
             </article>
             <article class="people-card">
               <div class="team-photo">
-                <img src="assets/images/especialista-geotecnia.jpg" alt="Retrato del especialista en geotecnia" loading="lazy" decoding="async">
+                <img src="assets/images/especialista-geotecnia.webp" alt="Retrato del especialista en geotecnia" loading="lazy" decoding="async" width="640" height="768">
               </div>
               <div class="people-card-body">
                 <p class="eyebrow">Nuestro equipo</p>
@@ -407,7 +405,7 @@
             </article>
             <article class="people-card">
               <div class="team-photo">
-                <img src="assets/images/bim-leonel-huisa.jpg" alt="Fotografía de Leonel Huisa" loading="lazy" decoding="async">
+                <img src="assets/images/bim-leonel-huisa.webp" alt="Fotografía de Leonel Huisa" loading="lazy" decoding="async" width="640" height="848">
               </div>
               <div class="people-card-body">
                 <p class="eyebrow">Nuestro equipo</p>
@@ -417,7 +415,7 @@
             </article>
             <article class="people-card">
               <div class="team-photo">
-                <img src="assets/images/topografo-angelo-gilian.jpg" alt="Fotografía de Angelo Gilian, especialista en Topografía, Geodesia y Fotogrametría con Drones" loading="lazy" decoding="async">
+                <img src="assets/images/topografo-angelo-gilian.webp" alt="Fotografía de Angelo Gilian, especialista en Topografía, Geodesia y Fotogrametría con Drones" loading="lazy" decoding="async" width="640" height="848">
               </div>
               <div class="people-card-body">
                 <p class="eyebrow">Nuestro equipo</p>
@@ -427,7 +425,7 @@
             </article>
             <article class="people-card">
               <div class="team-photo">
-                <img src="assets/images/especialista-ambiental.jpg" alt="Fotografía del especialista ambiental del equipo de LHS NovaInfra" loading="lazy" decoding="async">
+                <img src="assets/images/especialista-ambiental.webp" alt="Fotografía del especialista ambiental del equipo de LHS NovaInfra" loading="lazy" decoding="async" width="640" height="848">
               </div>
               <div class="people-card-body">
                 <p class="eyebrow">Nuestro equipo</p>
@@ -482,6 +480,7 @@
     <section class="section contact" id="contacto">
       <div class="contact-shell reveal">
         <div class="contact-aside">
+          <img class="contact-aside-image" src="assets/images/diseno-construccion-peru.webp" alt="" loading="lazy" decoding="async" width="1280" height="720" srcset="assets/images/diseno-construccion-peru-640.webp 640w, assets/images/diseno-construccion-peru.webp 1280w" sizes="(max-width: 900px) 90vw, 46vw">
           <p class="eyebrow">Contacto</p>
           <h2>Conversemos sobre el siguiente paso del proyecto.</h2>
           <p>
@@ -640,7 +639,7 @@
     <div class="footer-accent" aria-hidden="true"></div>
     <div class="footer-grid">
       <div class="footer-brand">
-        <img class="footer-logo" src="assets/images/logo-lhs-sostenibilidad.webp" alt="Logo LHS NOVA INFRA: ingeniería, consultoría, construcción, BIM y sostenibilidad" loading="lazy" decoding="async">
+        <img class="footer-logo" src="assets/images/logo-lhs-sostenibilidad.webp" alt="Logo LHS NOVA INFRA: ingeniería, consultoría, construcción, BIM y sostenibilidad" loading="lazy" decoding="async" width="960" height="516" srcset="assets/images/logo-lhs-sostenibilidad-480.webp 480w, assets/images/logo-lhs-sostenibilidad.webp 960w" sizes="(max-width: 380px) 85vw, 340px">
         <p>
           Ingeniería, consultoría, construcción e ingeniería ambiental para proyectos de infraestructura con enfoque técnico, seguro y sostenible.
         </p>
@@ -722,7 +721,7 @@
     <a class="whatsapp-float" href="#contacto" aria-label="Ir al formulario de contacto por WhatsApp">
       <span class="whatsapp-wave" aria-hidden="true"></span>
       <span class="whatsapp-wave" aria-hidden="true"></span>
-      <img src="assets/images/whatsapp-icon.svg" alt="">
+      <img src="assets/images/whatsapp-icon.svg" alt="" width="48" height="48">
     </a>
   </div>
 

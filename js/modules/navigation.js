@@ -30,12 +30,23 @@ document.querySelectorAll(".social-dropdown").forEach((menu) => {
   });
 });
 
-function updateHeader() {
-  siteHeader?.classList.toggle("is-scrolled", window.scrollY > 45);
+if (siteHeader) {
+  let scrolled;
+  function updateHeader() {
+    const next = window.scrollY > 45;
+    if (next === scrolled) return;
+    scrolled = next;
+    siteHeader.classList.toggle("is-scrolled", scrolled);
+  }
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  updateHeader();
 }
 
-window.addEventListener("scroll", updateHeader, { passive: true });
-updateHeader();
+function updateVisibility() {
+  document.documentElement.classList.toggle("tab-is-hidden", document.hidden);
+}
+document.addEventListener("visibilitychange", updateVisibility);
+updateVisibility();
 
 const sectionLinks = Array.from(document.querySelectorAll('.site-nav a[href^="#"]'))
   .map((link) => ({ link, section: document.querySelector(link.getAttribute("href")) }))
