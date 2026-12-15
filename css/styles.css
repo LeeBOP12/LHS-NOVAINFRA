@@ -3312,6 +3312,21 @@ h3 {
   filter: saturate(.9);
 }
 
+.service-card > picture {
+  display: block;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+}
+
+.service-card > picture > img {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.service-card > img {
+  height: auto;
+}
+
 .service-card:hover img,
 .service-card:focus-visible img {
   filter: saturate(1.08);
